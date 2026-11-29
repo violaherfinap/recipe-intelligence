@@ -7,7 +7,7 @@ from recipe_qa.retrieval.types import Hit
 from recipe_qa.verify.nli import NliScores
 
 
-def _hit(text: str = "Bake the apples with sugar for one hour.") -> Hit:
+def _hit(text: str = "Bake the apples with sugar for 15 to 20 minutes.") -> Hit:
     return Hit(
         passage_id="p1",
         doc_id="doc:p1",
