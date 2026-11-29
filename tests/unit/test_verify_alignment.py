@@ -96,3 +96,19 @@ def test_violation_rejects_number_absent_from_evidence():
     question = "How long is the cake baked?"
     claim = "The cake is baked for 45 minutes."
     assert violation(claim, question, [_hit("Bake for one hour.")]) == "ungrounded_number"
+
+
+def test_violation_rejects_one_sided_comparison():
+    question = "How did the scalloped clams differ between the 1871 and 1887 recipes?"
+    claim = "The 1871 recipe involved chopping the clams finely."
+    hits = [
+        _hit("1. Chop the clams finely.", year=1871, doc_id="doc:a"),
+        _hit("2. Add minced celery and bacon.", year=1887, doc_id="doc:b"),
+    ]
+    assert violation(claim, question, hits) == "single_side"
+
+
+def test_violation_rejects_serialized_list_claim():
+    question = "Which two 1851 recipes use both cloves and nutmeg?"
+    claim = "['Boil nutmeg and cloves in wine', 'Mix two ounces of sugar']"
+    assert violation(claim, question, [_hit("Boil nutmeg and cloves in wine.")]) == "not_a_claim"
