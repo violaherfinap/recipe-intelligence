@@ -1,4 +1,4 @@
-# B4 final - train-65 seed 1
+# B4 train-65 - semua era
 
 - **Tanggal:** 2026-11-28
 - **Owner report:** B (Anin)
@@ -13,7 +13,18 @@
   - `summary.json` SHA-256: `07bfe0fa9a455f842b673f31a7eaeecf552082a9eb4acceb3e6f1e8012e64fee`
 
 Report ini ditulis dari artefak run A; tidak ada run duplikat. Angka train-65
-adalah angka split kalibrasi, bukan angka final test.
+adalah angka split kalibrasi, bukan angka final test. Satu file ini memuat
+semua era yang diminta handoff Stage 2; angka antar-era tidak boleh dicampur.
+
+## Daftar era
+
+| Era | Sumber | Artefak | Status |
+| --- | --- | --- | --- |
+| `03cf7e5` | `configs/b4.yaml` freeze `w3-config-frozen` | `artifacts/runs/b4-train65-s1` | baseline awal |
+| verifier-only Stage 2 | `configs/b4.yaml` (`gate: legacy`, tau 0,17) | `artifacts/runs/b4-train65-stage2-verifier` | fix verifier |
+| r2 Stage 3 | config r2 + tag `w3-config-frozen-r2` | belum ada | placeholder A |
+
+## Era 03cf7e5 - B4 final seed 1
 
 ## Freeze yang diuji
 
@@ -144,3 +155,112 @@ Get-FileHash artifacts/runs/b4-train65-s1/summary.json -Algorithm SHA256
 - Tidak ada parameter yang dipilih dari angka di report ini.
 - Config, thresholds, dan seed sama dengan `w3-config-frozen`.
 - Passage test tidak dipakai; report ini hanya membaca query train-65.
+
+## Era verifier-only Stage 2
+
+- **Tanggal:** 2026-11-30
+- **Branch:** `feat/w3-b-stage2-anin` (base `a129e30` + `03cf7e5..780a110`)
+- **Config:** `configs/b4.yaml` (SHA-256 `57339e7b...`, tidak diubah)
+  dengan `abstain.gate: legacy` eksplisit + tau 0,17
+- **Artefak:** `artifacts/runs/b4-train65-stage2-verifier/` (lokal, gitignored)
+  - `results.jsonl` SHA-256:
+    `9c0f076331e3a80775412bfdc6e031e35b0280718e1eb266cde9dff3519420d8`
+  - `summary.json` SHA-256:
+    `2d43453ac60774a4ca742322064c09721d2d975c34de68c076bc6e0632aa1e97`
+- **Seed:** 1; 65 query train, tanpa test-50.
+
+Run ini adalah **matched verifier-only**: hanya fix verifier Stage 2 yang
+berbeda dari era `03cf7e5`; tau, gate, NLI threshold, retriever, dan prompt
+sama.
+
+### Ringkasan overall
+
+| Item | Era `03cf7e5` | Stage 2 verifier-only |
+| --- | ---: | ---: |
+| Query | 65 | 65 |
+| Schema valid | 61 (0,9385) | 61 (0,9385) |
+| Abstain | 48 (0,7385) | **54 (0,8308)** |
+| Latency p50 | 40.081,7 ms | 28.211,2 ms |
+| Latency p95 | 128.439,7 ms | 71.855,9 ms |
+| Latency mean | 45.914,2 ms | 33.631,5 ms |
+
+Verifikasi:
+
+| Item | Era `03cf7e5` | Stage 2 verifier-only |
+| --- | ---: | ---: |
+| Query dengan metadata verification | 38 | 38 |
+| Klaim SUPPORTED | 17 | 11 |
+| Klaim REFUTED | 12 | 18 |
+| Klaim dropped | 33 | 39 |
+| Query abstain karena verifikasi | 21 | 27 |
+
+### Per slice
+
+| Slice | n | Schema valid | Abstain | p50 ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| easy | 20 | 20 | 10 (0,5000) | 37.343,0 | 66.085,5 |
+| multi-hop | 14 | 11 | 14 (1,0000) | 28.211,2 | 73.667,5 |
+| no-evidence | 14 | 13 | 14 (1,0000) | 13.867,9 | 23.730,2 |
+| temporal | 17 | 17 | 16 (0,9412) | 29.464,7 | 54.195,0 |
+
+### Sumber abstain
+
+| Sumber | Jumlah |
+| --- | ---: |
+| Sufficiency `abstained=true` | 22 |
+| Verifikasi NLI (`abstained`) | 27 |
+| `format_error` | 4 |
+| Generator abstain sendiri | 1 |
+| **Total** | **54** |
+
+Per slice:
+
+| Slice | Dijawab | Sufficiency | Verifikasi | format_error | Generator |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| easy | 10 | 1 | 8 | 0 | 1 |
+| multi-hop | 0 | 2 | 9 | 3 | 0 |
+| no-evidence | 0 | 12 | 1 | 1 | 0 |
+| temporal | 1 | 7 | 9 | 0 | 0 |
+
+### Jawaban yang tidak abstain
+
+11 query: `q010`, `q013`, `q016`, `q020`, `q021`, `q023`, `q024`, `q029`,
+`q032`, `q034`, `q083`.
+
+6 query berubah dari dijawab menjadi abstain: `q003`, `q009`, `q044`, `q070`,
+`q086`, `q090`. Tidak ada query yang berubah dari abstain menjadi dijawab.
+
+### False refusal (proxy)
+
+Label answerable memakai `qrels.jsonl` `relevance >= 1`.
+
+| Slice | Answerable | Abstain | Proporsi |
+| --- | ---: | ---: | ---: |
+| easy | 20 | 10 | 0,5000 |
+| multi-hop | 14 | 14 | 1,0000 |
+| temporal | 17 | 16 | 0,9412 |
+| **Total answerable** | **51** | **40** | **0,7843** |
+
+Semua 14 query no-evidence abstain (1,0000). Presisi jawaban ketat 9/11
+(perhitungan manual per query ada di
+[`verifier_fix_train65.md`](verifier_fix_train65.md)).
+
+### Reproduksi
+
+```powershell
+uv run python tools/run_config.py --config configs/b4.yaml `
+  --queries benchmark/queries_train.jsonl --limit 0 `
+  --out-dir artifacts/runs/b4-train65-stage2-verifier
+```
+
+### Guardrail era ini
+
+- `configs/b4.yaml`, tau 0,17, dan NLI threshold 0,5 tidak diubah.
+- `abstain.gate` tetap `legacy`; `split` hanya usulan untuk ACC A.
+- Tidak ada query test-50 yang dibaca.
+
+## Era r2 Stage 3
+
+Belum ada. Placeholder untuk Lois: jalankan ulang `configs/b4.yaml` (atau config
+r2 hasil ACC) di train-65 setelah `w3-config-frozen-r2`, lalu isi tabel era ini
+dengan format yang sama. Jangan menimpa angka era sebelumnya.

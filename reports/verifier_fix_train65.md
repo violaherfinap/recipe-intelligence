@@ -259,6 +259,59 @@ Distribusinya tumpang tindih: `q112` (no-evidence) 0,1617 di atas `q075`
 bersih. Ini input kalibrasi untuk A, bukan usulan mengubah tau di branch ini;
 `configs/b4.yaml` tetap tidak diubah.
 
+## Usulan gate sufficiency (Stage 2)
+
+Bagian ini adalah usulan untuk ACC A, bukan perubahan config di branch ini.
+`configs/b4.yaml` tetap `gate: legacy`, tau 0,17.
+
+### Tau
+
+Kalibrasi diulang pada **full trace** run verifier-fix (65/65 query punya
+skor sufficiency, tanpa censoring) dengan label qrels v2 (`relevance >= 1`):
+
+| Item | Nilai |
+| --- | ---: |
+| Tau terbaik | **0,17** |
+| Balanced accuracy | **0,8305** |
+| Plateau (BA sama) | 0,17-0,18 |
+| Answerable / no-evidence | 51 / 14 |
+
+Jadi **tidak ada usulan mengubah tau**. Angka ini kebetulan sama dengan
+kalibrasi A karena skor sufficiency tidak berubah oleh fix verifier; yang
+berubah hanya berapa query yang sampai ke gate.
+
+### Gate split (`abstain.gate: split`)
+
+`legacy` memakai satu skor gabungan, sehingga `top_score` yang tinggi bisa
+menutupi coverage nol. Contoh `q101` (no-evidence): `score` 0,3536 lolos gate
+padahal `coverage` 0,000. Gate split menambah coverage floor independen:
+
+```
+abstain jika score < tau  ATAU  coverage < coverage_threshold
+```
+
+Sweep `coverage_threshold` pada full trace (tau tetap 0,17):
+
+| `coverage_threshold` | Balanced accuracy | Extra abstain |
+| ---: | ---: | ---: |
+| legacy (nonaktif) | 0,8305 | - |
+| 0,01-0,20 | **0,8662** | `q101` |
+| > 0,20 | 0,8662 lalu turun | answerable ikut ter-abstain |
+
+Hanya satu query berubah: `q101` (no-evidence) ikut abstain; TP answerable
+tetap 41/51. Usulan: **`abstain.gate: split`, `coverage_threshold: 0.20`**
+(batas atas plateau, margin aman tanpa memotong answerable di train-65).
+Butuh ACC A + run terpisah sebelum dipakai di config final.
+
+### Interaksi `retry.min_sufficiency`
+
+`retry.min_sufficiency` masih 0,35, di atas tau 0,17. Akibatnya 42/65 query
+memicu retry, padahal 29 di antaranya answerable dengan skor di atas tau; 13
+no-evidence tetap membuang retry. Kalau tau tetap 0,17, menyelaraskan
+`retry.min_sufficiency` ke 0,17 memangkas retry dari 42 menjadi 22 query
+(10 answerable + 12 no-evidence). Ini mengubah retrieval, jadi harus run
+terpisah + ACC, bukan di branch ini.
+
 ## Dampak yang harus disepakati sebelum re-freeze
 
 1. **Abstain naik, bukan turun.** train-65 0,7385 → 0,8308. Test-50 juga akan
