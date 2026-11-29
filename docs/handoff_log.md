@@ -194,3 +194,69 @@ bagian **Rebuild di laptop lain**.
 - **Selesai:** tag `w3-config-frozen` di-push & terverifikasi (`ca35609` -> commit `a6b7a26`); `configs/b4.yaml` SHA-256 `57339e7b6b4a9d06630f26d7485d80d7fc2e5469c1fe5ab35831b240029c6a44`; `feat/w3-integration` sinkron ke `b8a50e7` (frozen config + `reports/b4_test50.md`); artefak `b4-test50-s1` + `SHA256SUMS.txt` dibagikan via Drive (link di `docs/handoff/w3.md` section 16.0); B4 final train-65 dijalankan (`artifacts/runs/b4-train65-s1/`; 65 query, schema 61/65, abstain 48/65; `results.jsonl` SHA-256 `8db0f7dc3132dacceb1ee7dbdaf429e92a06e329617e60024d49cb99d28a299c`) dan di-upload ke Drive (link di `docs/handoff/w3.md` section 16.0).
 - **Belum:** `reports/b4_train65.md` (B); keputusan bug `verify_claims`/`sufficiency` (fix + re-freeze `w3-config-frozen-r2` vs known limitation).
 - **Berikutnya:** B tulis `b4_train65.md` dari artefak Drive; B audit q099/q062 dari artefak test-50.
+
+## Week 3 - Block C/Dhea - handoff eksekusi one-pass Week 3 - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-week3-execution.md`.
+- **Prinsip:** setiap orang kerja sekali, handoff sekali, urutan `Dhea -> Anin -> Lois -> Vio`; test-50 setelah freeze.
+- **Isi:** definisi selesai, posisi saat ini, format handoff per stage, branch/ambil/push, detail Stage 1-4, gap coverage, checklist Week 3, guardrail, fallback.
+- **Catatan:** Vio menjadi final tag dengan approval Lois karena Lois sudah bekerja di Stage 3; jika tidak disetujui, Lois harus bekerja dua kali.
+- **Status:** dokumen lokal; belum commit/push.
+
+## Week 3 - Block C/Dhea - revisi handoff one-pass - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-week3-execution.md` direvisi berdasarkan review repo.
+- **Perbaikan blocking:** tag final hanya di `feat/w3-integration` (Vio merge/tag dengan approval Lois); test-50 memakai `configs/b5_final.yaml` + hash; B4 train-65 diulang di r2; adapter v3 lewat Drive + SHA, bukan Git.
+- **Keputusan:** tau diusulkan Anin dan di-ACC Lois; kalibrasi pakai verifier-off/full trace; cek `retry.min_sufficiency`.
+- **Aturan baru:** branch ter-push + handoff tertulis = stage berikutnya lanjut walau acceptance gagal; kegagalan ditulis negative result.
+- **Koreksi fakta:** `feat/w3-c-b5-diag` belum di origin; q005 bukan retrieval miss (rank 8/10); config/dataset v3 belum ada.
+- **Status:** belum commit/push.
+
+## Week 3 - Block C/Dhea - revisi final handoff one-pass - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-week3-execution.md` direvisi final.
+- **Stage 1 dipecah:** 1a deterministik (diagnostic, planner split, retrieval/prompt, `b5_final.yaml` adapter v2) -> handoff ke Anin; 1b riset dataset/adapter v3, tidak memblokir Anin, hasilnya di-ACC Lois sebelum freeze.
+- **Stage 2 acceptance:** tidak menyentuh test-50; bukti q099/q062 lewat unit test sintetis. Verifikasi q062/q099 sebenarnya dipindah ke Lois Stage 3.4 B4 test-50.
+- **Perbaikan kecil:** q010 boleh abstain; hash adapter via manifest; G-45-G-47 didefinisikan; ablasi dihitung config berbeda; `b4_train65.md` tidak ditimpa, run r2 ditambahkan sebagai bagian baru; Vio verifikasi ulang hash `b5_final.yaml`.
+- **Tau:** Anin mengusulkan, Lois ACC; B4 train-65 verifier-only Stage 2 tetap disimpan sebagai matched evidence.
+- **Status:** belum commit/push.
+
+## Week 3 - Block C/Dhea - revisi final 2 handoff - 2026-11-29
+
+- **1b:** boleh sentuh `src/recipe_qa/training/`, `train/`, satu field `model.adapter`; tidak boleh pipeline/verify/generation/prompts/configs/b4.
+- **Verifier-only:** gate split harus refactor murni atau `abstain.gate: legacy`; run 2.3 memakai legacy + tau 0,17.
+- **Citation gate:** T3 ditutup sebagai accepted no-op untuk Week 3; perbaikan per-claim citation jadi run terpisah + ACC.
+- **B4 train-65:** satu file `b4_train65.md` untuk semua era; `b4_train65_verifier.md` dihapus; `verifier_fix_train65.md` untuk analisis.
+- **Tambahan:** 1b merge sebelum 3.3 kalau datang setelah 3.1; Stage 3 adapter hash = adapter yang dipakai `b5_final`; Stage 4 catat approval Lois; definisi selesai tambah `verifier_fix_train65.md`.
+- **Status:** belum commit/push.
+
+## Week 3 - Block C/Dhea - Stage 1a hasil - 2026-11-29
+
+- **Branch:** `feat/w3-c-b5-diag`; handoff `docs/handoff/w3-stage1a-dhea.md`; report `reports/b5_diagnostic_stage1a.md`.
+- **Run A:** `b5_rule` (rule planner, sufficiency on) -> 65/65 abstain; `not_specified` 26, `no_recipe` 32, `out_of_period` 7; verification 0.
+- **Run B:** `b5_rule_nosuff` (rule planner, sufficiency off) -> 65/65 abstain; `no_recipe` 52, `out_of_period` 13; verification 0.
+- **Kesimpulan:** planner dan sufficiency bukan penyebab utama; adapter v2 answer generator selalu abstain. Adapter v2 tidak layak untuk `b5_final.yaml`.
+- **Next:** Stage 1b dataset v3 + adapter v3 wajib; Anin boleh mulai unit test verifier/B4, B5 menunggu adapter v3; test-50 belum.
+- **Status:** config/report/handoff akan di-commit + push.
+
+## Week 3 - Block C/Dhea - dataset v3 dibangun - 2026-11-29
+
+- **Dataset v3:** 700 contoh, 9 kind (ingredients 140, directions 140, metadata 80, duration 80, quantity 60, multi_hop 60, temporal 60, no_recipe 40, out_of_period 40), 6 template per kind.
+- **SHA-256:** `cb0517655c3c4bc1c0fccc6582742325463421a7c4d2acf08d0f99442102f5a0`.
+- **Audit:** 0 passage test, 0 passage 1824, 0 query benchmark, 0 target invalid; evidence 2 passage untuk seluruh contoh; unique docs 309.
+- **File:** `train/dataset_v3.jsonl`, `train/dataset_v3.sha256`, `train/dataset_v3_audit.json`, `reports/b5_dataset_v3.md`.
+- **Builder/test:** `train/build_dataset_v3.py`, `src/recipe_qa/training/dataset_v3.py`, `tests/unit/test_lora_dataset_v3.py`.
+- **Validasi:** full pytest lulus, ruff bersih, benchmark valid.
+- **Next:** train adapter v3 (`train/lora_config_v3.yaml` -> `train/adapter_v3`), lalu B5 train-65/OOD v3.
+
+## Week 3 - Block C/Dhea - adapter v3 dan B5 negative result - 2026-11-29
+
+- **Training v3:** 53 step, 418/110, 10.004,5 s, peak 2.790 MB, eval loss 0.0658 -> 0.0344; adapter SHA-256 `44a1e6b9...`.
+- **B5 v3 k10:** 65/65 schema valid, 57/65 abstain, 8 non-abstain.
+- **B5 v3 k3:** 65/65 schema valid, 53/65 abstain, 12 non-abstain; varian v3 terbaik.
+- **B5 v3 rule k10:** 59/65 abstain, 6 non-abstain.
+- **B4 baseline:** 48/65 abstain, 17 non-abstain; tetap baseline utama.
+- **Kegagalan:** q003 out_of_period, q010/q021 salah, q043 hilang saat k3, planner masih `"q"`.
+- **Keputusan:** B5 v3 = negative result/candidate; jangan test-50; jangan klaim final; B4 baseline utama.
+- **Handoff:** `docs/handoff/w3-stage1a-dhea.md`, `docs/handoff/w3-stage1b-dhea.md`, `docs/handoff/w3-c-final-handoff.md`; report `reports/b5_train65.md`.
+- **Package v3:** `w3-c-adapter-v3/`; Drive: https://drive.google.com/drive/folders/1gNoqoRGDzvVmva9AVWvC6sXZybrGxCwl?usp=sharing.
