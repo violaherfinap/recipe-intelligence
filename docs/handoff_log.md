@@ -194,3 +194,38 @@ bagian **Rebuild di laptop lain**.
 - **Selesai:** tag `w3-config-frozen` di-push & terverifikasi (`ca35609` -> commit `a6b7a26`); `configs/b4.yaml` SHA-256 `57339e7b6b4a9d06630f26d7485d80d7fc2e5469c1fe5ab35831b240029c6a44`; `feat/w3-integration` sinkron ke `b8a50e7` (frozen config + `reports/b4_test50.md`); artefak `b4-test50-s1` + `SHA256SUMS.txt` dibagikan via Drive (link di `docs/handoff/w3.md` section 16.0); B4 final train-65 dijalankan (`artifacts/runs/b4-train65-s1/`; 65 query, schema 61/65, abstain 48/65; `results.jsonl` SHA-256 `8db0f7dc3132dacceb1ee7dbdaf429e92a06e329617e60024d49cb99d28a299c`) dan di-upload ke Drive (link di `docs/handoff/w3.md` section 16.0).
 - **Belum:** `reports/b4_train65.md` (B); keputusan bug `verify_claims`/`sufficiency` (fix + re-freeze `w3-config-frozen-r2` vs known limitation).
 - **Berikutnya:** B tulis `b4_train65.md` dari artefak Drive; B audit q099/q062 dari artefak test-50.
+
+## Week 3 - Block C/Dhea - handoff eksekusi one-pass Week 3 - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-week3-execution.md`.
+- **Prinsip:** setiap orang kerja sekali, handoff sekali, urutan `Dhea -> Anin -> Lois -> Vio`; test-50 setelah freeze.
+- **Isi:** definisi selesai, posisi saat ini, format handoff per stage, branch/ambil/push, detail Stage 1-4, gap coverage, checklist Week 3, guardrail, fallback.
+- **Catatan:** Vio menjadi final tag dengan approval Lois karena Lois sudah bekerja di Stage 3; jika tidak disetujui, Lois harus bekerja dua kali.
+- **Status:** dokumen lokal; belum commit/push.
+
+## Week 3 - Block C/Dhea - revisi handoff one-pass - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-week3-execution.md` direvisi berdasarkan review repo.
+- **Perbaikan blocking:** tag final hanya di `feat/w3-integration` (Vio merge/tag dengan approval Lois); test-50 memakai `configs/b5_final.yaml` + hash; B4 train-65 diulang di r2; adapter v3 lewat Drive + SHA, bukan Git.
+- **Keputusan:** tau diusulkan Anin dan di-ACC Lois; kalibrasi pakai verifier-off/full trace; cek `retry.min_sufficiency`.
+- **Aturan baru:** branch ter-push + handoff tertulis = stage berikutnya lanjut walau acceptance gagal; kegagalan ditulis negative result.
+- **Koreksi fakta:** `feat/w3-c-b5-diag` belum di origin; q005 bukan retrieval miss (rank 8/10); config/dataset v3 belum ada.
+- **Status:** belum commit/push.
+
+## Week 3 - Block C/Dhea - revisi final handoff one-pass - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-week3-execution.md` direvisi final.
+- **Stage 1 dipecah:** 1a deterministik (diagnostic, planner split, retrieval/prompt, `b5_final.yaml` adapter v2) -> handoff ke Anin; 1b riset dataset/adapter v3, tidak memblokir Anin, hasilnya di-ACC Lois sebelum freeze.
+- **Stage 2 acceptance:** tidak menyentuh test-50; bukti q099/q062 lewat unit test sintetis. Verifikasi q062/q099 sebenarnya dipindah ke Lois Stage 3.4 B4 test-50.
+- **Perbaikan kecil:** q010 boleh abstain; hash adapter via manifest; G-45-G-47 didefinisikan; ablasi dihitung config berbeda; `b4_train65.md` tidak ditimpa, run r2 ditambahkan sebagai bagian baru; Vio verifikasi ulang hash `b5_final.yaml`.
+- **Tau:** Anin mengusulkan, Lois ACC; B4 train-65 verifier-only Stage 2 tetap disimpan sebagai matched evidence.
+- **Status:** belum commit/push.
+
+## Week 3 - Block C/Dhea - revisi final 2 handoff - 2026-11-29
+
+- **1b:** boleh sentuh `src/recipe_qa/training/`, `train/`, satu field `model.adapter`; tidak boleh pipeline/verify/generation/prompts/configs/b4.
+- **Verifier-only:** gate split harus refactor murni atau `abstain.gate: legacy`; run 2.3 memakai legacy + tau 0,17.
+- **Citation gate:** T3 ditutup sebagai accepted no-op untuk Week 3; perbaikan per-claim citation jadi run terpisah + ACC.
+- **B4 train-65:** satu file `b4_train65.md` untuk semua era; `b4_train65_verifier.md` dihapus; `verifier_fix_train65.md` untuk analisis.
+- **Tambahan:** 1b merge sebelum 3.3 kalau datang setelah 3.1; Stage 3 adapter hash = adapter yang dipakai `b5_final`; Stage 4 catat approval Lois; definisi selesai tambah `verifier_fix_train65.md`.
+- **Status:** belum commit/push.
