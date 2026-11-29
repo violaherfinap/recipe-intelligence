@@ -146,28 +146,35 @@ branch sumber, tujuan push, dan acceptance. Dokumen ini bukan pengganti
 
 ### 5.1 Lois (A)
 
+> **Jangan merge fix Anin atau re-freeze sekarang.** Ikuti §7.2: Anin diagnosis
+> dulu -> matrix train-65 -> pilih varian -> baru merge/tag.
+
 **Tugas:**
 
 1. Merge docs Anin `c11d973` ke integration (kalau tidak ikut fix branch).
-2. Review + merge `feat/w3-b-verifier-fix`.
-3. Jalankan `pytest` + `ruff`.
-4. Buat tag `w3-config-frozen-r2`.
-5. Rerun B4 test-50 sekali.
-6. Update `reports/b4_test50.md`.
-7. Umumkan tag lama superseded.
-8. Review + merge B5 code/report Dhea.
-9. Review + merge report Vio.
-10. Buat tag `w3-test-s1`, lalu `w3-gate3`.
+2. Review fix Anin, tetapi **jangan merge dulu**; tunggu matrix.
+3. Buat `feat/w3-exp-overabstain` dari `03cf7e5`.
+4. Setelah varian dipilih: jalankan `pytest` + `ruff`.
+5. Setelah varian dipilih: merge/cherry-pick commit terpilih ke integration.
+6. Buat tag `w3-config-frozen-r2`.
+7. Rerun B4 test-50 sekali.
+8. Update `reports/b4_test50.md`.
+9. Umumkan tag lama superseded.
+10. Review + merge B5 code/report Dhea.
+11. Review + merge report Vio.
+12. Buat tag `w3-test-s1`, lalu `w3-gate3`.
 
 **Command inti:**
 
 ```powershell
 git fetch origin --tags
 git switch feat/w3-integration
-git merge --no-ff origin/feat/w3-b-verifier-fix
+
+# Setelah varian dipilih di Fase 2:
+git cherry-pick <commit-terpilih-1> <commit-terpilih-2>
 uv run pytest -q
 uv run ruff check .
-git tag -a w3-config-frozen-r2 -m "Verifier fix + frozen B4 config"
+git tag -a w3-config-frozen-r2 -m "Varian terpilih + frozen B4 config"
 git push origin feat/w3-integration w3-config-frozen-r2
 ```
 
@@ -189,6 +196,9 @@ uv run python tools/run_config.py --config configs/b4.yaml `
 
 ### 5.2 Anin (B)
 
+> **Jangan merge fix ini dulu.** Fase 0 adalah diagnosis breakdown abstain.
+> Merge/re-freeze hanya setelah tim memilih varian final di train-65.
+
 **Ambil:**
 
 - Base: `03cf7e5`
@@ -205,6 +215,8 @@ git cherry-pick c11d973
 
 **Kerjakan:**
 
+0. Pecah 27 abstain verifikasi setelah fix: retrieval miss, list/JSON,
+   `format_error`, genuinely unsupported; tandai rule yang aman.
 1. `verify_claims` per sitasi + kontradiksi veto.
 2. Klaim “both/all/which” wajib minimal 2 `doc_id`.
 3. Citation gate pakai `span_mismatches` + `missing_evidence`.
@@ -338,21 +350,23 @@ git push -u origin feat/w3-d-ablation-test
 
 ### Harus berurutan
 
-1. Anin fix + tests.
-2. Lois review + merge + tag `w3-config-frozen-r2`.
-3. Vio A3 verifier off/on dengan kode baru.
-4. B4 test-50 ulang.
-5. Dhea B5 train-65/OOD.
-6. B5 test-50.
-7. Vio A3/A6 test-50 + 3 seed.
-8. Reports.
-9. Tag `w3-test-s1` → `w3-gate3`.
+1. Anin diagnosis + tandai rule aman.
+2. Vio/Dhea/Lois menyiapkan kandidat.
+3. Lois matrix train-65 dan pilih varian.
+4. Lois merge varian terpilih + tag `w3-config-frozen-r2`.
+5. B4 test-50.
+6. Dhea B5 train-65/OOD.
+7. B5 test-50.
+8. Vio A3/A6 test-50 + 3 seed.
+9. Reports.
+10. Tag `w3-test-s1` → `w3-gate3`.
 
 ### Critical path
 
 ```text
-Anin fix
-  -> Lois merge + tag r2
+Anin diagnosis
+  -> matrix train-65
+  -> Lois merge terpilih + tag r2
   -> B4 test-50
   -> B5 test-50
   -> reports
@@ -373,6 +387,7 @@ dan hasil stabil.
 | Base test-50 | `w3-config-frozen` vs `03cf7e5` vs `r2` | Harus immutable |
 | B5 code sharing | Branch C vs integration vs `w3-b5-base` | Vio butuh akses |
 | v3 dataset | Buat vs tidak | Perbaikan task mismatch |
+| Prioritas | Coverage-first vs precision-first | Menentukan apakah verifier fix dipakai |
 | Test-50 protocol | Sekali vs ulang setelah fix | Harus tag baru |
 
 ### 7.1 Manfaat dan dampak: fix verifier vs known limitation
@@ -399,6 +414,52 @@ dan hasil stabil.
 - Pilih **fix verifier** kalau waktu memungkinkan dan tim butuh kualitas B5 yang bisa dipertanggungjawabkan.
 - Pilih **known limitation** kalau deadline mepet dan prioritasnya menyelesaikan artefak Gate 3; report wajib menyebut `q099`, `q062`, dan over-abstain.
 - Jangan mencampur: jangan test-50 dengan config lama lalu mengganti hasilnya dengan fix tanpa tag baru.
+
+### 7.2 Urutan perbaikan: Anin diagnosis dulu, bukan merge
+
+Anin tetap pertama, tetapi **bukan untuk langsung merge fix**. Fix verifier yang ada
+meningkatkan presisi, tetapi juga meningkatkan abstain:
+
+| Metrik train-65 | Baseline | Setelah fix |
+| --- | ---: | ---: |
+| Abstain | 48/65 (73,8%) | 54/65 (83,1%) |
+| Dijawab | 17 | 11 |
+| Jawaban benar | 9 | 9 |
+| Jawaban salah | 8 | 1 |
+| Presisi | 52,9% | 81,8% |
+| Coverage answerable | 17/51 | 11/51 |
+
+Karena tujuan utama saat ini adalah mengurangi over-abstain, merge fix Anin lebih
+dulu justru memperburuk coverage. Karena itu urutannya:
+
+| Fase | Owner | Tugas | Output |
+| --- | --- | --- | --- |
+| 0 | Anin | Pecah 27 abstain verifikasi: retrieval miss, list/JSON, `format_error`, genuinely unsupported; tandai rule yang aman | update `verifier_fix_train65.md` |
+| 1 | Vio | A6 retrieval, q001/q005, format/list/JSON, prompt/schema | retrieval/prompt fix |
+| 1 | Dhea | B5 branch + config dari frozen, B5 train-65 baseline, desain v3 | B5 baseline + v3 design |
+| 1 | Lois | Siapkan experiment matrix, belum freeze | daftar varian |
+| 2 | Anin/Lois | Bandingkan varian di train-65: baseline, verifier fix, retrieval fix, prompt fix, kombinasi | config terpilih |
+| 3 | Lois | Merge perubahan terpilih, tag `w3-config-frozen-r2`, rerun B4 test-50 | tag + B4 report |
+| 4 | Dhea/Vio | B5 test-50 + 3 seed/A3/A6 | hasil test-50 |
+| 5 | Lois | Tag `w3-test-s1`, `w3-gate3` | Gate 3 |
+
+Track kerja:
+
+- **Track 1 - Coverage:** Vio (A6 retrieval + prompt/schema/`format_error`) dan
+  Dhea (B5 config/branch + desain v3 tanpa training).
+- **Track 2 - Precision:** Anin (diagnosis + rule verifier yang aman; jangan
+  merge dulu).
+- **Track 3 - Kalibrasi/freeze:** Lois (experiment matrix train-65, pilih varian,
+  baru re-freeze).
+
+Aturan:
+
+- Jangan merge/re-freeze fix Anin sebelum Fase 0 selesai.
+- Jangan test-50 sebelum config final dipilih.
+- Test-50 hanya sekali per config final.
+- Kalau prioritas berubah menjadi precision-first, urutan alternatif:
+  Anin merge -> Lois re-freeze -> B4/B5 test-50.
+  Konsekuensinya coverage turun dan abstain naik.
 
 ## 8. Guardrail test-50
 
@@ -447,10 +508,235 @@ Kalau tim memilih tidak memperbaiki verifier:
 - Catat `q099`, `q062`, dan over-abstain sebagai known limitation.
 - Jangan klaim LoRA memperbaiki kualitas.
 
-## 12. Open questions
+## 12. Execution flow
+
+Alur ini yang dipakai, bukan urutan per orang. Anin tetap pertama, tetapi
+untuk diagnosis; fix-nya belum di-merge sampai varian dipilih.
+
+```text
+Fase 0: branch eksperimen (paralel)
+  Anin diagnosis verifier
+  Vio retrieval/prompt prep
+  Dhea B5 prep
+  Lois merge docs + branch eksperimen
+        |
+        v
+Fase 1: matrix train-65 -> pilih varian
+        |
+        v
+Fase 2: Lois merge varian terpilih -> tag w3-config-frozen-r2
+        -> B4 test-50 sekali
+        |
+        v
+Fase 3: Dhea/Vio branch final dari r2
+        -> Lois merge B5 code -> tag w3-b5-base
+        |
+        v
+Fase 4: B5 test-50 + 3 seed + A3/A6 test-50
+        |
+        v
+Fase 5: reports -> tag w3-test-s1 -> w3-gate3
+```
+
+### 12.1 Fase 0 - branch eksperimen (paralel)
+
+| Langkah | Branch | Ambil dari | Aksi | Push |
+| --- | --- | --- | --- | --- |
+| 0.1 | `feat/w3-b-verifier-fix` | lanjut branch yang ada (`98426d9`) | Anin tambah breakdown 27 abstain; tandai rule aman | origin |
+| 0.2 | `feat/w3-d-retrieval-fix` | base `03cf7e5` | Vio A6 retrieval + format/list/JSON + prompt | origin |
+| 0.3 | `feat/w3-c-b5-prep` | base `03cf7e5` + cherry-pick `6d75cdc` | Dhea refresh B5 config, B5 train-65 baseline, desain v3 | origin |
+| 0.4 | `feat/w3-integration` | docs `c11d973` | Lois merge docs saja | origin |
+| 0.5 | `feat/w3-exp-overabstain` | base `03cf7e5` + kandidat commit | Lois siapkan branch eksperimen | origin |
+
+Gate 0: semua branch prep sudah di-push; Anin sudah punya breakdown.
+
+### 12.2 Fase 1 - matrix train-65
+
+Lois cherry-pick kandidat ke `feat/w3-exp-overabstain` dan membandingkan:
+
+1. baseline frozen
+2. + verifier fix Anin
+3. + retrieval/prompt fix Vio
+4. + B5 config Dhea
+5. kombinasi terbaik
+
+Metrik: false refusal, coverage answerable, presisi, abstain rate.
+
+Gate 1: satu varian dipilih. Belum test-50.
+
+### 12.3 Fase 2 - freeze dan B4 test-50
+
+1. Lois merge varian terpilih ke `feat/w3-integration`.
+2. Tag `w3-config-frozen-r2`.
+3. Push integration + tag.
+4. Rerun B4 test-50 sekali.
+5. Update `reports/b4_test50.md`.
+
+Gate 2: tag `w3-config-frozen-r2` + B4 test-50 baru ada.
+
+### 12.4 Fase 3 - branch final B5
+
+1. Dhea buat `feat/w3-c-b5-test50` dari `w3-config-frozen-r2`,
+   cherry-pick B5 code/config dari `feat/w3-c-b5-prep`, push.
+2. Vio buat `feat/w3-d-ablation-test` dari `w3-config-frozen-r2`,
+   cherry-pick retrieval/prompt fix dari `feat/w3-d-retrieval-fix`, push.
+3. Lois merge B5 code Dhea ke integration, tag `w3-b5-base`.
+4. Vio boleh branch dari `w3-b5-base` untuk B5 test.
+
+Gate 3: B5 code tersedia di base final; adapter hash verified.
+
+### 12.5 Fase 4 - test-50 dan 3 seed
+
+1. Dhea: B5 test-50 sekali.
+2. Vio: B4/B5 test-50 + A3/A6 test-50 + 3 seed.
+3. Catat adapter hash, config commit, seed.
+
+Gate 4: results + reports siap.
+
+### 12.6 Fase 5 - reports dan tag
+
+1. Dhea: `reports/b5_train65.md`, `reports/b5_test50.md`.
+2. Vio: A3/A4/A6 reports + 3 seed.
+3. Lois merge report ke integration.
+4. Tag `w3-test-s1`.
+5. Tag `w3-gate3`.
+
+### 12.7 Aturan alur
+
+- Anin diagnosis dulu, bukan merge dulu.
+- Vio/Dhea paralel setelah diagnosis Anin.
+- Lois freeze di akhir, setelah varian dipilih.
+- Test-50 sekali per config final.
+- Jangan test-50 sebelum `w3-config-frozen-r2`.
+- Jangan merge branch pribadi ke `dev`/`main`.
+
+### 12.8 Ringkasan ambil dari branch mana
+
+| Fase | Siapa | Ambil dari | Branch | Push/merge |
+| --- | --- | --- | --- | --- |
+| 0.1 | Anin | lanjut `feat/w3-b-verifier-fix` (`98426d9`) | tetap branch itu | push origin |
+| 0.2 | Vio | base `03cf7e5` | `feat/w3-d-retrieval-fix` | push origin |
+| 0.3 | Dhea | base `03cf7e5` + cherry-pick `6d75cdc` | `feat/w3-c-b5-prep` | push origin |
+| 0.4 | Lois | docs `c11d973` | `feat/w3-integration` | push origin |
+| 0.5 | Lois | base `03cf7e5` + kandidat commit | `feat/w3-exp-overabstain` | push origin |
+| 1 | Lois | kandidat dari Anin/Vio/Dhea | `feat/w3-exp-overabstain` | push origin |
+| 2 | Lois | commit terpilih dari `feat/w3-exp-overabstain` | `feat/w3-integration` | tag `w3-config-frozen-r2`, push |
+| 3 | Dhea | `w3-config-frozen-r2` + commit B5 dari `feat/w3-c-b5-prep` | `feat/w3-c-b5-test50` | push origin |
+| 3 | Vio | `w3-config-frozen-r2` + commit retrieval dari `feat/w3-d-retrieval-fix` | `feat/w3-d-ablation-test` | push origin |
+| 3 | Lois | B5 code dari `feat/w3-c-b5-test50` | `feat/w3-integration` | tag `w3-b5-base`, push |
+| 5 | Lois | report Dhea/Vio | `feat/w3-integration` | tag `w3-test-s1`, `w3-gate3`, push |
+
+## 13. Open questions
 
 1. Fix verifier atau known limitation?
 2. Base B5 test: `w3-config-frozen-r2` atau `w3-b5-base`?
 3. Vio ambil B5 code lewat cherry-pick atau tag `w3-b5-base`?
 4. v3 dataset perlu atau tidak?
 5. Siapa yang menandatangani final Gate 3?
+6. Prioritas final: coverage-first (kurangi abstain) atau precision-first
+   (jawaban lebih sedikit tapi benar)?
+
+## 14. Deadline plan 29-30 Nov
+
+Asumsi:
+
+- 4 laptop paralel; matrix train-65 dijalankan di satu laptop (Lois) agar comparable.
+- Hard deadline: **30 Nov 23.59**.
+- Default: **coverage-first**; precision-first hanya jika Gate 1 memilih.
+- Gap riset (v3 dataset, sufficiency recalibration, multi-hop/temporal penuh)
+  **deferred** dan ditulis sebagai limitation.
+- Test-50 hanya sekali per config final.
+
+### 14.1 Tabel eksekusi
+
+| Waktu | PIC | Target/aksi | Branch & ambil dari | Push/merge | Gate/output |
+| --- | --- | --- | --- | --- | --- |
+| 29 Nov 12.00-12.30 | Anin | Siapkan diagnosis 27 abstain | lanjut `feat/w3-b-verifier-fix` (`98426d9`) | push origin | branch siap |
+| 29 Nov 12.00-12.30 | Vio | Siapkan retrieval/prompt fix | `feat/w3-d-retrieval-fix` dari `03cf7e5` | push origin | branch siap |
+| 29 Nov 12.00-12.30 | Dhea | Siapkan B5 prep | `feat/w3-c-b5-prep` dari `03cf7e5` + cherry-pick `6d75cdc` | push origin | branch siap |
+| 29 Nov 12.00-12.30 | Lois | Merge docs + branch eksperimen | docs `c11d973`; `feat/w3-exp-overabstain` dari `03cf7e5` | push origin | branch siap |
+| **29 Nov 13.00** | Lois | **Gate 0**: semua branch prep ada; diagnosis Anin siap | - | - | **Gate 0** |
+| 29 Nov 13.00-15.00 | Anin | Breakdown abstain: retrieval miss/list/JSON/format/unsupported | `feat/w3-b-verifier-fix` | push diagnosis commit | report update |
+| 29 Nov 13.00-15.00 | Vio | A6 retrieval + prompt/format | `feat/w3-d-retrieval-fix` | push kandidat | kandidat fix |
+| 29 Nov 13.00-15.00 | Dhea | Refresh `configs/b5.yaml`; B5 train-65 baseline | `feat/w3-c-b5-prep` | push config commit | B5 baseline |
+| 29 Nov 15.00-19.00 | Lois | Matrix train-65: baseline, verifier, retrieval, prompt, kombinasi | kandidat dari Anin/Vio/Dhea ke `feat/w3-exp-overabstain` | push exp | hasil varian |
+| **29 Nov 19.00** | Lois, Anin | **Gate 1**: pilih coverage-first / precision-first | - | - | **Gate 1** |
+| 29 Nov 19.00-20.00 | Lois | Merge varian terpilih; tag r2 | commit terpilih ke `feat/w3-integration` | tag `w3-config-frozen-r2`, push | tag r2 |
+| 29 Nov 20.00-21.00 | Lois | B4 test-50 | `configs/b4.yaml` | - | B4 report |
+| 29 Nov 20.00-21.00 | Dhea | Branch final B5 | `feat/w3-c-b5-test50` dari r2 + B5 prep commits | push origin | branch final |
+| 29 Nov 20.00-21.00 | Vio | Branch final A3/A6/B5 | `feat/w3-d-ablation-test` dari r2 + retrieval commits | push origin | branch final |
+| 29 Nov 21.00-22.00 | Lois | Merge B5 code; tag B5 base | `feat/w3-c-b5-test50` ke integration | tag `w3-b5-base`, push | B5 base |
+| **29 Nov 22.00-01.00** | Dhea | B5 test-50 | `configs/b5.yaml` | - | B5 results |
+| **29 Nov 22.00-01.00** | Vio | A3/A6 test-50 | config A3/A6 + r2 | - | A3/A6 results |
+| 30 Nov 01.00-08.00 | - | Overnight/buffer | - | - | buffer |
+| **30 Nov 08.00** | Semua | **Gate 4**: cek B5/A3/A6 | - | - | **Gate 4** |
+| 30 Nov 08.00-10.00 | Vio | 3 seed subset B4/B5 | branch final + subset query | - | variance |
+| 30 Nov 08.00-10.00 | Dhea | OOD 1824 + draft B5 report | hasil B5 train-65 | - | OOD + draft |
+| 30 Nov 10.00-13.00 | Dhea, Vio, Anin | Reports B5/A3/A6/3 seed + hash | - | - | draft report |
+| 30 Nov 13.00-15.00 | Lois | Merge report; tag test | `feat/w3-integration` | tag `w3-test-s1`, push | tag test |
+| **30 Nov 15.00-17.00** | Semua | **Gate 3** checklist | - | - | **Gate 3** |
+| 30 Nov 17.00-23.59 | Semua | Buffer, known limitation, finalisasi | - | - | final |
+
+### 14.2 Command inti
+
+```powershell
+# Anin
+git fetch origin --tags
+git switch feat/w3-b-verifier-fix
+# edit reports/verifier_fix_train65.md
+git add reports/verifier_fix_train65.md
+git commit -m "docs(w3-b): breakdown verifier abstain causes"
+git push origin feat/w3-b-verifier-fix
+
+# Vio
+git fetch origin --tags
+git switch -c feat/w3-d-retrieval-fix 03cf7e5
+# edit retrieval/prompt
+git push -u origin feat/w3-d-retrieval-fix
+
+# Dhea
+git fetch origin --tags
+git switch -c feat/w3-c-b5-prep 03cf7e5
+git cherry-pick 6d75cdc
+# edit configs/b5.yaml
+git add configs/b5.yaml
+git commit -m "feat(w3-c): refresh B5 config from frozen B4"
+git push -u origin feat/w3-c-b5-prep
+
+# Lois
+git fetch origin --tags
+git switch feat/w3-integration
+git merge --no-ff origin/feat/w3-b-b4-train65
+git push origin feat/w3-integration
+git switch -c feat/w3-exp-overabstain 03cf7e5
+git push -u origin feat/w3-exp-overabstain
+```
+
+### 14.3 Gap coverage
+
+| Gap | Status di deadline plan |
+| --- | --- |
+| G-01, G-06-G-09, G-11-G-13 | Ditutup: B5 config/eval/report/branch |
+| G-17-G-19 | Ditutup/partial: B4 report + per-query |
+| G-23 | Minimal fix retrieval q001/q005 |
+| G-24, G-26-G-31 | Diagnosis + verifier fix; trade-off abstain |
+| G-32-G-40 | Ditutup: freeze, branch, A3/A6, tag, PR |
+| G-41-G-44 | Ditutup: handoff, keputusan, path |
+| G-02-G-04 | **Deferred**: v3 dataset tidak muat 36 jam |
+| G-05 | Partial: OOD dari B5 train-65 |
+| G-10 | Partial: 3 seed subset |
+| G-16 | Partial: over-abstain mungkin belum turun |
+| G-25 | **Deferred**: sufficiency recalibration |
+| Multi-hop/temporal | **Deferred/limitation** |
+| G-14, G-15, G-21, G-22 | Info/done |
+
+### 14.4 Fallback jika Gate 1 gagal
+
+| Waktu | Aksi | PIC |
+| --- | --- | --- |
+| 29 Nov 19.00 | Umumkan known limitation; tidak ada r2 | Lois |
+| 29 Nov 20.00 | Dhea/Vio branch dari `03cf7e5` | Dhea, Vio |
+| 29 Nov 22.00 | B5 test-50 + A3/A6 | Dhea, Vio |
+| 30 Nov 08.00 | Gate 4 minimal | Semua |
+| 30 Nov 12.00 | Report + catat `q099`, `q062`, over-abstain | Dhea, Vio |
+| 30 Nov 15.00 | Tag `w3-test-s1`, `w3-gate3` | Lois |

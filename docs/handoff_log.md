@@ -221,3 +221,27 @@ bagian **Rebuild di laptop lain**.
 - **Isi:** 44 gap (dataset/training, evaluasi B4/B5, pipeline, integrasi/proses), status artefak, hash B4, branch source matrix, per-orang action, urutan/paralelisasi, guardrail, acceptance, risiko, open questions.
 - **Status aktual:** tag `w3-config-frozen` sudah ada (`ca35609` -> `a6b7a26`); integration `03cf7e5` sudah memuat frozen + `reports/b4_test50.md`; branch Anin `c11d973` docs-only belum merge; fix verifier belum ada; B5 train-65/OOD/test-50 belum jalan.
 - **Keputusan:** fix verifier vs known limitation; base test-50 `w3-config-frozen-r2`/`w3-b5-base`; B5 code sharing ke Vio; v3 dataset.
+
+## Week 3 - Block C (Orang C/Dhea) - execution flow + verifier fix branch - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-c-gaps.md` ditambah section 12 Execution Flow (fase 0-5, branch, gate) dan open question coverage-first vs precision-first.
+- **Branch Anin:** `feat/w3-b-verifier-fix` (`98426d9`) sudah ada; 4 commit ahead dari integration `03cf7e5`; berisi `alignment.py`, perubahan `claims.py`, tests, dan reports.
+- **Trade-off fix verifier:** train-65 abstain 48/65 -> 54/65; jawaban salah 8 -> 1; presisi 9/17 -> 9/11. Fix bukan solusi over-abstain, hanya presisi.
+- **Alur:** Anin diagnosis dulu; Vio/Dhea prep paralel; Lois matrix train-65; pilih varian; tag `w3-config-frozen-r2`; B4 test-50; B5 test-50; reports; tag `w3-test-s1`/`w3-gate3`.
+- **Status:** fix branch belum di-merge; r2 belum ada; B4 test-50 baru belum jalan; B5 train-65/OOD/test-50 belum jalan.
+
+## Week 3 - Block C (Orang C/Dhea) - gap handoff 7.2 + branch source - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-c-gaps.md` ditambah `7.2 Urutan perbaikan: Anin diagnosis dulu, bukan merge` dan `12.8 Ringkasan ambil dari branch mana`.
+- **7.2:** metrics trade-off fix verifier, tabel fase 0-5, track coverage/precision/kalibrasi, aturan diagnosis dulu.
+- **12.8:** tabel sumber branch per fase: Anin `feat/w3-b-verifier-fix`, Vio `feat/w3-d-retrieval-fix`, Dhea `feat/w3-c-b5-prep`, Lois `feat/w3-exp-overabstain`, lalu r2 -> branch final.
+- **Update:** 5.1 Lois dan 5.2 Anin diberi warning jangan merge/re-freeze sebelum varian dipilih; section 6 critical path diperbarui.
+- **Status:** belum commit/push setelah edit ini.
+
+## Week 3 - Block C (Orang C/Dhea) - deadline plan tabel - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-c-gaps.md` ditambah section 14 Deadline Plan 29-30 Nov.
+- **Isi:** tabel eksekusi per 30 menit/jam (29 Nov 12.00-30 Nov 23.59), PIC, target, branch/ambil, push/merge, gate; command inti; gap coverage; fallback Gate 1.
+- **Asumsi:** 4 laptop, matrix di satu laptop, hard deadline 30 Nov 23.59, coverage-first default.
+- **Deferred:** v3 dataset, sufficiency recalibration, multi-hop/temporal penuh.
+- **Status:** belum commit/push setelah edit ini.
