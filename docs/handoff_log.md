@@ -229,3 +229,12 @@ bagian **Rebuild di laptop lain**.
 - **B4 train-65:** satu file `b4_train65.md` untuk semua era; `b4_train65_verifier.md` dihapus; `verifier_fix_train65.md` untuk analisis.
 - **Tambahan:** 1b merge sebelum 3.3 kalau datang setelah 3.1; Stage 3 adapter hash = adapter yang dipakai `b5_final`; Stage 4 catat approval Lois; definisi selesai tambah `verifier_fix_train65.md`.
 - **Status:** belum commit/push.
+
+## Week 3 - Block C/Dhea - Stage 1a hasil - 2026-11-29
+
+- **Branch:** `feat/w3-c-b5-diag`; handoff `docs/handoff/w3-stage1a-dhea.md`; report `reports/b5_diagnostic_stage1a.md`.
+- **Run A:** `b5_rule` (rule planner, sufficiency on) -> 65/65 abstain; `not_specified` 26, `no_recipe` 32, `out_of_period` 7; verification 0.
+- **Run B:** `b5_rule_nosuff` (rule planner, sufficiency off) -> 65/65 abstain; `no_recipe` 52, `out_of_period` 13; verification 0.
+- **Kesimpulan:** planner dan sufficiency bukan penyebab utama; adapter v2 answer generator selalu abstain. Adapter v2 tidak layak untuk `b5_final.yaml`.
+- **Next:** Stage 1b dataset v3 + adapter v3 wajib; Anin boleh mulai unit test verifier/B4, B5 menunggu adapter v3; test-50 belum.
+- **Status:** config/report/handoff akan di-commit + push.
