@@ -49,3 +49,25 @@ def test_should_abstain_uses_threshold():
     result = sufficiency("baked apples sugar", [_hit("p1", "baked apples with sugar")])
     assert should_abstain(result, 0.99)
     assert not should_abstain(result, 0.0)
+
+
+def test_legacy_gate_ignores_coverage_threshold():
+    # score ~ 0.6 * 0.5 + 0.4 * 1.0 with top_score 0.0.
+    result = sufficiency("baked apples sugar", [_hit("p1", "baked apples with sugar", score=0.0)])
+    assert not should_abstain(result, 0.0, gate="legacy", coverage_threshold=0.99)
+
+
+def test_split_gate_adds_independent_coverage_floor():
+    result = sufficiency(
+        "baked apples cinnamon mace nutmeg",
+        [_hit("p1", "baked apples", score=0.0)],
+    )
+    # coverage = 2/5 = 0.4; score = 0.3 + 0.16 = 0.46 passes the score gate.
+    assert not should_abstain(result, 0.0, gate="split", coverage_threshold=0.3)
+    assert should_abstain(result, 0.0, gate="split", coverage_threshold=0.5)
+
+
+def test_unknown_gate_is_rejected():
+    result = sufficiency("baked apples", [_hit("p1", "baked apples")])
+    with pytest.raises(ValueError):
+        should_abstain(result, 0.0, gate="median")

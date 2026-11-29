@@ -64,6 +64,10 @@ class AbstainConfig(_Model):
     enabled: bool = False
     sufficiency: bool = False
     sufficiency_threshold: float = 0.35
+    # `legacy` keeps the frozen B4 behavior: one score gate. `split` adds an
+    # independent coverage gate and must only be enabled after A/ACC.
+    gate: Literal["legacy", "split"] = "legacy"
+    coverage_threshold: float = 0.4
     citations: bool = False
     temporal: bool = False
     require_evidence: bool = False

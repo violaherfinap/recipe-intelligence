@@ -233,7 +233,10 @@ def run_query(
     if config.abstain.enabled and config.abstain.sufficiency:
         result = sufficiency(query_text, hits)
         abstained = bool(hits) and should_abstain(
-            result, config.abstain.sufficiency_threshold
+            result,
+            config.abstain.sufficiency_threshold,
+            gate=config.abstain.gate,
+            coverage_threshold=config.abstain.coverage_threshold,
         )
         sufficiency_meta = {
             "score": result.score,
@@ -241,6 +244,8 @@ def run_query(
             "coverage": result.coverage,
             "top_passage_id": result.top_passage_id,
             "threshold": config.abstain.sufficiency_threshold,
+            "gate": config.abstain.gate,
+            "coverage_threshold": config.abstain.coverage_threshold,
             "abstained": abstained,
         }
         if abstained:
