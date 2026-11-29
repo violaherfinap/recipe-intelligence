@@ -20,6 +20,11 @@ COOK_RE = re.compile(
     re.I,
 )
 AGGREGATE_RE = re.compile(r"\b(both|all|each|which two)\b", re.I)
+DIFFERENCE_RE = re.compile(
+    r"\b(differ|differs|differed|difference|differences|change|changed|changes"
+    r"|compare|compared|versus|vs)\b",
+    re.I,
+)
 LONG_UNIT_RE = re.compile(r"\b(months?|years?)\b", re.I)
 
 _UNITS = {
@@ -65,6 +70,7 @@ class ClaimScope:
     years: tuple[int, ...]
     needs_docs: bool
     needs_years: bool
+    difference: bool
 
 
 def _canon(value: float) -> str:
@@ -152,11 +158,15 @@ def analyze(question: str, claim: str) -> ClaimScope:
         years=years,
         needs_docs=aggregate or len(years) >= 2,
         needs_years=len(years) >= 2,
+        difference=bool(DIFFERENCE_RE.search(question)),
     )
 
 
 def violation(claim: str, question: str, supporting: list) -> str | None:
     scope = analyze(question, claim)
+    stripped = claim.strip()
+    if stripped.startswith("[") or "', '" in claim:
+        return "not_a_claim"
     claim_numbers = numbers(claim)
     if scope.measurement and not claim_numbers:
         return "missing_measurement"
@@ -174,6 +184,10 @@ def violation(claim: str, question: str, supporting: list) -> str | None:
         covered = {_hit_year(hit) for hit in supporting} & set(scope.years)
         if len(covered) < 2:
             return "years"
+    if scope.difference and scope.years:
+        claim_years = {int(year) for year in YEAR_RE.findall(claim)}
+        if len(set(scope.years) & claim_years) < 2:
+            return "single_side"
     if scope.needs_docs:
         docs = {hit.doc_id for hit in supporting}
         if len(docs) < 2:
