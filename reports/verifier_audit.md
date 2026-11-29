@@ -20,6 +20,19 @@ Empat penyebab, semuanya terlihat dari kode dan dari payload run yang sudah ada:
 3. Citation gate tidak bisa menyala pada jalur klaim normal.
 4. Verifikasi menguji klaim terhadap passage, bukan klaim terhadap pertanyaan.
 
+## Status temuan (2026-11-29)
+
+| Temuan | Status |
+| --- | --- |
+| T1 sufficiency floor | **Terbuka, milik A.** Breakdown 22 abstain sufficiency dan kurva tau ada di [`verifier_fix_train65.md`](verifier_fix_train65.md). Tidak diubah di branch B. |
+| T2 klaim agregat (`q062`) | **Ditutup di kode.** `years`/`docs`/`single_side` menolak klaim yang cakupannya melebihi bukti. `q062` ada di test-50 dan baru terbukti setelah rerun A. |
+| T3 citation gate | **Ditutup sebagai no-op.** `_sentence_claims` menyalin span dari `hit.passage`, jadi `span_mismatches` tidak mungkin > 0. Bukan fitur yang kurang, melainkan gate yang tidak relevan di jalur ini. |
+| T4 klaim vs pertanyaan | **Ditutup sebagian.** `missing_measurement`, `missing_head_noun`, `long_unit`, `ungrounded_number` menangani tipe `q099`. Sisa: `q089` (NLI netral per kalimat) dan `q010` (angka dari langkah yang salah). |
+
+Rincian 27 abstain verifikasi setelah fix: 6 karena rule, 7 retrieval miss,
+3 list/JSON, 11 NLI netral. Hanya 6 dari 54 abstain yang disebabkan rule
+verifier.
+
 ## T1 - Sufficiency tidak bisa abstain di atas coverage 0,425
 
 `src/recipe_qa/verify/sufficiency.py`:
