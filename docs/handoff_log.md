@@ -248,3 +248,15 @@ bagian **Rebuild di laptop lain**.
 - **Builder/test:** `train/build_dataset_v3.py`, `src/recipe_qa/training/dataset_v3.py`, `tests/unit/test_lora_dataset_v3.py`.
 - **Validasi:** full pytest lulus, ruff bersih, benchmark valid.
 - **Next:** train adapter v3 (`train/lora_config_v3.yaml` -> `train/adapter_v3`), lalu B5 train-65/OOD v3.
+
+## Week 3 - Block C/Dhea - adapter v3 dan B5 negative result - 2026-11-29
+
+- **Training v3:** 53 step, 418/110, 10.004,5 s, peak 2.790 MB, eval loss 0.0658 -> 0.0344; adapter SHA-256 `44a1e6b9...`.
+- **B5 v3 k10:** 65/65 schema valid, 57/65 abstain, 8 non-abstain.
+- **B5 v3 k3:** 65/65 schema valid, 53/65 abstain, 12 non-abstain; varian v3 terbaik.
+- **B5 v3 rule k10:** 59/65 abstain, 6 non-abstain.
+- **B4 baseline:** 48/65 abstain, 17 non-abstain; tetap baseline utama.
+- **Kegagalan:** q003 out_of_period, q010/q021 salah, q043 hilang saat k3, planner masih `"q"`.
+- **Keputusan:** B5 v3 = negative result/candidate; jangan test-50; jangan klaim final; B4 baseline utama.
+- **Handoff:** `docs/handoff/w3-stage1a-dhea.md`, `docs/handoff/w3-stage1b-dhea.md`, `docs/handoff/w3-c-final-handoff.md`; report `reports/b5_train65.md`.
+- **Package v3:** `w3-c-adapter-v3/`; Drive upload pending.

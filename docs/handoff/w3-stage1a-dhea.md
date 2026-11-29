@@ -76,3 +76,9 @@ Hash lengkap ada di `reports/b5_diagnostic_stage1a.md`.
 - [ ] mulai unit test verifier q099/q062
 - [ ] jangan test-50
 - [ ] jangan menganggap adapter v2 layak
+
+## Update Stage 1b
+
+Adapter v3 juga **negative result**: B5 train-65 terbaik 53/65 abstain.
+B4 tetap baseline utama. Lihat `docs/handoff/w3-stage1b-dhea.md` dan
+`reports/b5_train65.md`. Jangan test-50.

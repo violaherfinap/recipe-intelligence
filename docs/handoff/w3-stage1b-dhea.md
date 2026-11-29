@@ -1,0 +1,103 @@
+# Handoff Stage 1b - Dhea
+
+- **Tanggal:** 2026-11-29
+- **Stage:** 1b (riset dataset/adapter v3)
+- **Owner:** C (Dhea)
+- **Branch:** `feat/w3-c-b5-diag`
+- **Commit dataset v3:** `1ed8a2d`
+- **Status:** **NEGATIVE RESULT / candidate**, bukan final
+- **Handoff 1a:** `docs/handoff/w3-stage1a-dhea.md`
+
+## Yang dikerjakan
+
+- Dataset v3: 700 contoh, 9 kind, 6 template per kind
+- Adapter v3: `train/adapter_v3`
+- Package adapter v3: `w3-c-adapter-v3/`
+- Config:
+  - `configs/b5_final.yaml` (v3, k10)
+  - `configs/b5_final_k3.yaml` (v3, k3)
+  - `configs/b5_final_rule.yaml` (v3, rule planner)
+- B5 train-65 untuk tiga varian
+- Report: `reports/b5_train65.md`
+
+## Dataset v3
+
+- SHA-256: `cb0517655c3c4bc1c0fccc6582742325463421a7c4d2acf08d0f99442102f5a0`
+- 700 contoh:
+  - ingredients 140
+  - directions 140
+  - metadata 80
+  - duration 80
+  - quantity 60
+  - multi_hop 60
+  - temporal 60
+  - no_recipe 40
+  - out_of_period 40
+- 0 passage test, 0 passage 1824, 0 query benchmark
+- evidence 2 passage untuk seluruh contoh
+
+## Adapter v3
+
+- Path: `train/adapter_v3/`
+- SHA-256 adapter: `44a1e6b9a05bcdb76539da44d7acdb6011e984fc2ae49802a176ab11b9601b32`
+- Package: `w3-c-adapter-v3/`
+- **Drive upload: pending**
+- Training:
+  - 1 epoch, 53 step
+  - 418 train / 110 val
+  - wall 10.004,5 s
+  - peak RSS 2.790,0 MB
+  - eval loss 0.0658 -> 0.0344
+
+## Hasil B5 train-65
+
+| Config | Abstain | Non-abstain |
+| --- | ---: | ---: |
+| B4 baseline | 48/65 | 17 |
+| v3 k10 | 57/65 | 8 |
+| v3 k3 | 53/65 | 12 |
+| v3 rule k10 | 59/65 | 6 |
+
+Kesimpulan: **v3 belum lebih baik dari B4**. `k3` hanya menurunkan abstain,
+bukan memperbaiki kebenaran jawaban.
+
+## Acceptance Stage 1b
+
+- [x] Dataset v3 dibuat + audit
+- [x] Adapter v3 dilatih + hash
+- [x] Package adapter v3 dibuat
+- [x] B5 train-65 dijalankan
+- [ ] q003 benar
+- [ ] q021 benar
+- [ ] kualitas lebih baik dari B4
+- [ ] siap final
+
+**Status acceptance: FAIL.**
+
+## Known issues
+
+- q003 `out_of_period`, planner `"q"`
+- q010 salah
+- q021 salah
+- q043 hilang saat k3
+- planner masih bisa menghasilkan `"q"`
+- adapter masih salah memilih passage untuk duration/quantity
+
+## Handoff ke Lois
+
+- Pakai **B4 sebagai baseline utama**.
+- B5 v3 disimpan sebagai **negative result / candidate**.
+- Jangan freeze B5 sebagai final.
+- Jangan test-50.
+- Kalau tim tetap mau B5, putuskan apakah:
+  1. pakai B4,
+  2. retrain v3.1,
+  3. dokumentasikan known limitation.
+
+## Checklist owner berikutnya
+
+- [ ] baca `reports/b5_train65.md`
+- [ ] cek hash adapter + config
+- [ ] putuskan B4 baseline vs B5 v3 candidate
+- [ ] jangan test-50 sebelum keputusan
+- [ ] catat keputusan di handoff Lois
