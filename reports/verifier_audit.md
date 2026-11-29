@@ -121,23 +121,28 @@ kecukupan jawaban.
 
 ## Usulan perbaikan
 
-Belum diterapkan. Semua perubahan perilaku setelah freeze memerlukan ACC A,
-tag baru, dan satu kali run ulang test-50.
+Status setelah branch `feat/w3-b-verifier-fix`: lihat
+[`verifier_fix_train65.md`](verifier_fix_train65.md) untuk angka sebelum/sesudah.
+Ringkasnya:
 
-1. `verify_claims`: verdict per sitasi. Klaim dengan lebih dari satu
-   `evidence_for` harus didukung semua sitasi, dan kontradiksi menjadi veto.
-   Hapus fallback `top_n` untuk klaim yang sudah punya sitasi.
-2. Pengecekan cakupan klaim: klaim yang memuat "both"/"all"/"which" atau
-   menyebut lebih dari satu tahun wajib punya sitasi dari minimal dua `doc_id`;
-   jika tidak, `NOT_ENOUGH_EVIDENCE`.
-3. Sufficiency: pisahkan menjadi dua gate (`coverage >= tau_coverage` dan
-   `sigmoid(top_score) >= tau_score`), atau naikkan bobot retrieval, supaya
-   coverage saja tidak bisa membuka gate. Ini mengubah arti tau 0,17, jadi
-   butuh keputusan A.
-4. Citation policy: pakai `span_mismatches` dan `missing_evidence`, bukan hanya
-   `unknown_passages`.
-5. Pengecekan relevansi klaim ke pertanyaan: token atribut pertanyaan
-   ("temperature", "how long") harus muncul di klaim atau di sitasi.
+1. Cakupan klaim dan kesesuaian tahun/dokumen: **diterapkan**. Klaim
+   "both"/"all"/"which two" atau pertanyaan yang menyebut dua tahun wajib
+   didukung minimal dua `doc_id`/tahun; jika tidak, `NOT_ENOUGH_EVIDENCE`.
+2. Relevansi klaim ke pertanyaan: **diterapkan sebagian**. Pertanyaan
+   pengukuran wajib dijawab dengan angka yang ada di passage, pertanyaan
+   "how much/how many X" wajib menyebut X, dan pertanyaan proses memasak tidak
+   boleh dijawab dengan satuan bulan/tahun.
+3. `verify_claims` per sitasi: **tidak diterapkan sebagai veto kontradiksi**.
+   Diukur di train-65, tidak ada satu pun dari 8 jawaban salah yang tertangkap
+   oleh veto ini, sedangkan risikonya menolak jawaban benar. Yang diterapkan
+   hanya pemilihan seluruh passage pendukung, bukan satu pemenang.
+4. Melebarkan kandidat NLI ke rank 4-10: **tidak diterapkan**. Diukur, 6 kasus
+   train dengan gold di rank 4-10 semuanya klaim model yang salah, jadi tidak
+   ada tambahan jawaban benar.
+5. Citation policy `span_mismatches`: **tidak diterapkan**. Span selalu disalin
+   dari `hit.passage`, jadi nilainya tidak pernah bisa > 0.
+6. Sufficiency floor: **ditunda**. Mengubah formula membatalkan arti tau 0,17;
+   rekalibrasi milik A di train-65.
 
 Validasi perbaikan hanya di train-65. Test-50 dijalankan sekali setelah config
 baru dibekukan dan diberi tag.
