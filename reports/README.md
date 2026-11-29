@@ -12,7 +12,7 @@
 | 3 (dev) | [`b0_b3_test_s1.md`](b0_b3_test_s1.md) | A | Baseline B0-B3 development evaluation (115 query); angka test final dihitung di test-50 |
 | 3 (train) | [`b4_train65.md`](b4_train65.md) | B | B4 final di 65 train dari artefak A; sumber abstain, false refusal proxy, gap ke test-50 |
 | 3 (audit) | [`verifier_audit.md`](verifier_audit.md) | B | Diagnosis verifier/abstain: floor coverage, klaim agregat, citation gate, relevansi klaim |
-| 3 (fix) | [`verifier_fix_train65.md`](verifier_fix_train65.md) | B | Fix verify_claims: cakupan tahun/dokumen, grounding angka, atribut pertanyaan; presisi naik, abstain naik |
+| 3 (fix) | [`verifier_fix_train65.md`](verifier_fix_train65.md) | B | Fix verify_claims + breakdown 27 abstain verifikasi dan 22 abstain sufficiency; presisi naik, abstain naik |
 
 ## Konteks Week 2
 
