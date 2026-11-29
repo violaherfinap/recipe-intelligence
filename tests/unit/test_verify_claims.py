@@ -29,15 +29,20 @@ class FakeScorer:
         )
 
 
-def _hit(passage_id: str = "p1", text: str = "baked apples with sugar") -> Hit:
+def _hit(
+    passage_id: str = "p1",
+    text: str = "baked apples with sugar",
+    year: int = 1871,
+    doc_id: str | None = None,
+) -> Hit:
     return Hit(
         passage_id=passage_id,
-        doc_id=f"doc:{passage_id}",
+        doc_id=doc_id or f"doc:{passage_id}",
         score=1.0,
         passage={
             "passage_id": passage_id,
             "text": text,
-            "source_year": 1871,
+            "source_year": year,
         },
         rank=1,
     )
@@ -195,3 +200,61 @@ def test_verify_claims_cited_support_wins_over_other_contradiction():
     assert report.dropped == 0
     assert payload.claims[0].verdict == "SUPPORTED"
     assert payload.claims[0].evidence_for[0].passage_id == "p1"
+
+
+def test_verify_claims_rejects_aggregate_claim_with_one_document():
+    claim = "Yes, both recipes instruct the cook to peel the apples."
+    payload, report = verify_claims(
+        _payload(claim),
+        [_hit(text="pare and core the apples")],
+        FakeScorer(entailment=0.9),
+        model="fake",
+        query_text="Did the 1851 and 1871 baked apple recipes both instruct the cook to peel?",
+    )
+    assert report.dropped == 1
+    assert report.abstained
+    assert payload.abstain
+
+
+def test_verify_claims_accepts_aggregate_claim_with_two_documents():
+    claim = "Yes, both recipes instruct the cook to peel the apples."
+    hits = [
+        _hit("p1", "pare and core the apples", year=1851, doc_id="doc:a"),
+        _hit("p2", "pare the apples before baking", year=1871, doc_id="doc:b"),
+    ]
+    payload, report = verify_claims(
+        _payload(claim),
+        hits,
+        FakeScorer(entailment=0.9),
+        model="fake",
+        query_text="Did the 1851 and 1871 baked apple recipes both instruct the cook to peel?",
+    )
+    assert report.supported == 1
+    assert report.dropped == 0
+    assert not payload.abstain
+    assert len({item.doc_id for item in payload.claims[0].evidence_for}) == 2
+
+
+def test_verify_claims_rejects_answer_without_asked_measurement():
+    claim = "The meat should be allowed to heat gradually."
+    payload, report = verify_claims(
+        _payload(claim),
+        [_hit(text="cover the meat and let it heat gradually")],
+        FakeScorer(entailment=0.9),
+        model="fake",
+        query_text="What internal temperature should the 1851 roast beef reach?",
+    )
+    assert report.dropped == 1
+    assert report.abstained
+    assert payload.claims == []
+
+
+def test_verify_claims_skips_alignment_without_query_text():
+    payload, report = verify_claims(
+        _payload("The recipe uses twelve months of ageing."),
+        [_hit(text="keep twelve months")],
+        FakeScorer(entailment=0.9),
+        model="fake",
+    )
+    assert report.supported == 1
+    assert not payload.abstain
