@@ -1,5 +1,7 @@
 # Handoff W3-C - Status, Blocker, dan Action Request
 
+> **Gap register lengkap:** lihat `docs/handoff/w3-c-gaps.md`.
+
 - **Owner:** C (Dhea)
 - **Tanggal:** 2026-11-27
 - **Branch kerja:** `feat/w3-c-lora-b5`

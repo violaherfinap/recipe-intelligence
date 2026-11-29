@@ -214,3 +214,10 @@ bagian **Rebuild di laptop lain**.
 - **B4 test-50 dari A:** schema 49/50, abstain 39/50 (78%); 20 dari 39 abstain dipicu verifikasi; `q099` false confident, `q062` temporal salah.
 - **Aksi:** Lois push tag frozen + lengkapi B4 train-65 report; Anin audit verifier/abstain; Vio perbaiki retrieval/A6; Dhea siapkan branch test-50 setelah tag ada.
 - **Blocker:** tag frozen belum di remote, B4 train-65 report belum ada, B5 train-65/OOD/test-50 belum jalan.
+
+## Week 3 - Block C (Orang C/Dhea) - gap handoff lengkap - 2026-11-29
+
+- **Dokumen:** `docs/handoff/w3-c-gaps.md`; pointer ditambahkan di `docs/handoff/w3-c-status.md`.
+- **Isi:** 44 gap (dataset/training, evaluasi B4/B5, pipeline, integrasi/proses), status artefak, hash B4, branch source matrix, per-orang action, urutan/paralelisasi, guardrail, acceptance, risiko, open questions.
+- **Status aktual:** tag `w3-config-frozen` sudah ada (`ca35609` -> `a6b7a26`); integration `03cf7e5` sudah memuat frozen + `reports/b4_test50.md`; branch Anin `c11d973` docs-only belum merge; fix verifier belum ada; B5 train-65/OOD/test-50 belum jalan.
+- **Keputusan:** fix verifier vs known limitation; base test-50 `w3-config-frozen-r2`/`w3-b5-base`; B5 code sharing ke Vio; v3 dataset.
