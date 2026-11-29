@@ -420,14 +420,16 @@ def split_template_holdout(
         rng.choice(sorted(templates))
         for _, templates in sorted(templates_by_kind.items())
     }
-    train = [row for row in examples if row["template_id"] not in val_templates]
     val = [row for row in examples if row["template_id"] in val_templates]
+    val_docs = {str(row["source_doc_id"]) for row in val}
+    train = [
+        row
+        for row in examples
+        if row["template_id"] not in val_templates
+        and str(row["source_doc_id"]) not in val_docs
+    ]
     if not train or not val:
         raise ValueError("template holdout produced an empty split")
-    train_docs = {str(row["source_doc_id"]) for row in train}
-    val_docs = {str(row["source_doc_id"]) for row in val}
-    if train_docs & val_docs:
-        raise ValueError("template holdout leaked source documents across splits")
     return train, val, sorted(val_templates)
 
 

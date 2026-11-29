@@ -238,3 +238,13 @@ bagian **Rebuild di laptop lain**.
 - **Kesimpulan:** planner dan sufficiency bukan penyebab utama; adapter v2 answer generator selalu abstain. Adapter v2 tidak layak untuk `b5_final.yaml`.
 - **Next:** Stage 1b dataset v3 + adapter v3 wajib; Anin boleh mulai unit test verifier/B4, B5 menunggu adapter v3; test-50 belum.
 - **Status:** config/report/handoff akan di-commit + push.
+
+## Week 3 - Block C/Dhea - dataset v3 dibangun - 2026-11-29
+
+- **Dataset v3:** 700 contoh, 9 kind (ingredients 140, directions 140, metadata 80, duration 80, quantity 60, multi_hop 60, temporal 60, no_recipe 40, out_of_period 40), 6 template per kind.
+- **SHA-256:** `cb0517655c3c4bc1c0fccc6582742325463421a7c4d2acf08d0f99442102f5a0`.
+- **Audit:** 0 passage test, 0 passage 1824, 0 query benchmark, 0 target invalid; evidence 2 passage untuk seluruh contoh; unique docs 309.
+- **File:** `train/dataset_v3.jsonl`, `train/dataset_v3.sha256`, `train/dataset_v3_audit.json`, `reports/b5_dataset_v3.md`.
+- **Builder/test:** `train/build_dataset_v3.py`, `src/recipe_qa/training/dataset_v3.py`, `tests/unit/test_lora_dataset_v3.py`.
+- **Validasi:** full pytest lulus, ruff bersih, benchmark valid.
+- **Next:** train adapter v3 (`train/lora_config_v3.yaml` -> `train/adapter_v3`), lalu B5 train-65/OOD v3.
