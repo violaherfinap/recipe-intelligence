@@ -5,6 +5,7 @@
 - **Owner:** C (Dhea)
 - **Branch:** `feat/w3-c-b5-diag`
 - **Commit dataset v3:** `1ed8a2d`
+- **Commit handoff awal:** `7df3601`
 - **Status:** **NEGATIVE RESULT / candidate**, bukan final
 - **Handoff 1a:** `docs/handoff/w3-stage1a-dhea.md`
 
@@ -41,13 +42,24 @@
 - Path: `train/adapter_v3/`
 - SHA-256 adapter: `44a1e6b9a05bcdb76539da44d7acdb6011e984fc2ae49802a176ab11b9601b32`
 - Package: `w3-c-adapter-v3/`
-- **Drive upload: pending**
+- **Drive adapter v3:** https://drive.google.com/drive/folders/1gNoqoRGDzvVmva9AVWvC6sXZybrGxCwl?usp=sharing
+- **Isi folder Drive:** `adapter/`, `logs/`, `dataset_v3.jsonl`, `dataset_v3.sha256`, `SHA256SUMS.txt`, `README.md`
 - Training:
   - 1 epoch, 53 step
   - 418 train / 110 val
   - wall 10.004,5 s
   - peak RSS 2.790,0 MB
   - eval loss 0.0658 -> 0.0344
+
+Verifikasi sebelum dipakai:
+
+```powershell
+Get-Content SHA256SUMS.txt
+Get-FileHash adapter\adapter_model.safetensors -Algorithm SHA256
+```
+
+Adapter hash harus sama dengan `44a1e6b9a05bcdb76539da44d7acdb6011e984fc2ae49802a176ab11b9601b32`.
+Jangan pakai adapter kalau hash tidak cocok.
 
 ## Hasil B5 train-65
 

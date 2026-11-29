@@ -84,6 +84,7 @@ coverage jawaban.
 - `artifacts/runs/b5-v3-k3-train65/`
 - `artifacts/runs/b5-v3-rule-train65/`
 - `w3-c-adapter-v3/`
+- **Drive adapter v3:** https://drive.google.com/drive/folders/1gNoqoRGDzvVmva9AVWvC6sXZybrGxCwl?usp=sharing
 
 ## Guardrail
 

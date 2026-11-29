@@ -259,4 +259,4 @@ bagian **Rebuild di laptop lain**.
 - **Kegagalan:** q003 out_of_period, q010/q021 salah, q043 hilang saat k3, planner masih `"q"`.
 - **Keputusan:** B5 v3 = negative result/candidate; jangan test-50; jangan klaim final; B4 baseline utama.
 - **Handoff:** `docs/handoff/w3-stage1a-dhea.md`, `docs/handoff/w3-stage1b-dhea.md`, `docs/handoff/w3-c-final-handoff.md`; report `reports/b5_train65.md`.
-- **Package v3:** `w3-c-adapter-v3/`; Drive upload pending.
+- **Package v3:** `w3-c-adapter-v3/`; Drive: https://drive.google.com/drive/folders/1gNoqoRGDzvVmva9AVWvC6sXZybrGxCwl?usp=sharing.

@@ -10,6 +10,11 @@
 - **Dataset SHA-256:** `20deed873ddc10a734709590ccdbf3be84b78ff78d6e516c7e11aa143534f827`
 - **Drive adapter:** https://drive.google.com/drive/folders/1BT67FGjPQKgVeCwYP-S1JJeWEkBG3917?usp=sharing
 
+> **Update adapter v3 (2026-11-29):** dokumen ini adalah handoff v2 historis.
+> Adapter v3 candidate dan handoff terbaru ada di
+> `docs/handoff/w3-c-final-handoff.md`.
+> Drive adapter v3: https://drive.google.com/drive/folders/1gNoqoRGDzvVmva9AVWvC6sXZybrGxCwl?usp=sharing
+
 ## 1. Status
 
 - [x] Dataset v2
