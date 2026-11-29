@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 from ..generation.schema import AnswerPayload, Claim, EvidenceItem
+from .alignment import analyze, violation
 from .nli import NliScores, Scorer
 from .premise import premise_text
 
@@ -81,6 +82,8 @@ def verify_claims(
     drop_unsupported: bool = True,
     top_n: int = 3,
     premise_context: bool = False,
+    query_text: str = "",
+    enforce_alignment: bool = True,
 ) -> tuple[AnswerPayload, VerificationReport]:
     if payload.abstain or not payload.claims:
         report = VerificationReport(
@@ -107,11 +110,16 @@ def verify_claims(
         return str(hit.passage.get("text", ""))
 
     for claim in payload.claims:
-        cited_for = [
-            hit
-            for hit in (by_id[item.passage_id] for item in claim.evidence_for if item.passage_id in by_id)
-            if str(hit.passage.get("text", "")).strip()
-        ]
+        scope = (
+            analyze(query_text, claim.claim)
+            if query_text and enforce_alignment
+            else None
+        )
+        window = (
+            len(hits)
+            if scope is not None and (scope.needs_docs or scope.needs_years)
+            else top_n
+        )
         cited_against = [
             hit
             for hit in (
@@ -124,11 +132,11 @@ def verify_claims(
 
         best_entailment = 0.0
         best_contradiction = 0.0
-        entail_hit = None
         contradict_hit = None
         score_cache: dict[str, NliScores] = {}
+        supporting = []
 
-        for hit in _candidate_hits(claim, hits, top_n):
+        for hit in _candidate_hits(claim, hits, window):
             premise = str(hit.passage.get("text", ""))
             if not premise.strip():
                 continue
@@ -137,20 +145,14 @@ def verify_claims(
             )
             if scores.entailment > best_entailment:
                 best_entailment = scores.entailment
-                entail_hit = hit
             if scores.contradiction > best_contradiction:
                 best_contradiction = scores.contradiction
                 contradict_hit = hit
-
-        cited_support = 0.0
-        cited_support_hit = None
-        for hit in cited_for:
-            scores = _score_hit(
-                scorer, premise_for(hit), claim.claim, score_cache, hit.passage_id
-            )
-            if scores.entailment > cited_support:
-                cited_support = scores.entailment
-                cited_support_hit = hit
+            if (
+                scores.entailment >= threshold
+                and scores.entailment >= scores.contradiction
+            ):
+                supporting.append((scores.entailment, hit))
 
         cited_refute = 0.0
         cited_refute_hit = None
@@ -162,19 +164,31 @@ def verify_claims(
                 cited_refute = scores.contradiction
                 cited_refute_hit = hit
 
-        if cited_support >= threshold:
-            verdict = "SUPPORTED"
-            evidence_for = [_evidence(cited_support_hit)] if cited_support_hit else []
-            evidence_against = []
-            supported += 1
-        elif cited_refute >= threshold:
+        supporting.sort(key=lambda item: item[0], reverse=True)
+        support_hits = []
+        seen_support: set[str] = set()
+        for _, hit in supporting:
+            if hit.passage_id in seen_support:
+                continue
+            seen_support.add(hit.passage_id)
+            support_hits.append(hit)
+            if len(support_hits) >= 3:
+                break
+
+        blocked = (
+            violation(claim.claim, query_text, support_hits)
+            if support_hits and scope is not None
+            else None
+        )
+
+        if cited_refute >= threshold:
             verdict = "REFUTED"
             evidence_for = []
             evidence_against = [_evidence(cited_refute_hit)] if cited_refute_hit else []
             refuted += 1
-        elif best_entailment >= threshold and best_entailment >= best_contradiction:
+        elif support_hits and blocked is None:
             verdict = "SUPPORTED"
-            evidence_for = [_evidence(entail_hit)] if entail_hit is not None else []
+            evidence_for = [_evidence(hit) for hit in support_hits]
             evidence_against = []
             supported += 1
         elif best_contradiction >= threshold and best_contradiction > best_entailment:

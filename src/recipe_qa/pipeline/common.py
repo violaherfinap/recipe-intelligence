@@ -311,6 +311,7 @@ def run_query(
             keep_refuted=config.verification.keep_refuted,
             abstain_on_unsupported=config.verification.abstain_on_unsupported,
             premise_context=config.verification.premise_context,
+            query_text=query_text,
         )
         verification_meta = report.to_dict()
 
