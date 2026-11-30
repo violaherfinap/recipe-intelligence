@@ -260,3 +260,11 @@ bagian **Rebuild di laptop lain**.
 - **Keputusan:** B5 v3 = negative result/candidate; jangan test-50; jangan klaim final; B4 baseline utama.
 - **Handoff:** `docs/handoff/w3-stage1a-dhea.md`, `docs/handoff/w3-stage1b-dhea.md`, `docs/handoff/w3-c-final-handoff.md`; report `reports/b5_train65.md`.
 - **Package v3:** `w3-c-adapter-v3/`; Drive: https://drive.google.com/drive/folders/1gNoqoRGDzvVmva9AVWvC6sXZybrGxCwl?usp=sharing.
+
+## Week 3 - Block A/Lois - Stage 3 r2 - 2026-11-30
+
+- **Selesai:** merge Dhea `9a9b372` + Anin `18d4b1e` ke `feat/w3-integration` (tanpa konflik); fix CRLF `train/dataset_v3*` lewat `.gitattributes` (dataset v3 kembali `cb051765...`); `abstain.gate: split` + `abstain.coverage_threshold: 0.20` di `b4.yaml`/`b5.yaml`/`b5_final.yaml`; pytest, ruff, validator benchmark lulus; tag `w3-config-frozen-r2` (commit `bd9f76e`) di-push; B4 train-65 r2 (schema 62/65, abstain 54/65; `q101` schema valid) dan B4 test-50 r2 (schema 49/50, abstain 44/50; 5 flip verifikasi; `q062`/`q099` fixed); laporan dan handoff diperbarui.
+- **Belum:** B5 test-50 (butuh adapter v3 dari Drive), A3/A4/A6, 3 seed subset, tag `w3-test-s1`/`w3-gate3` (menunggu Vio + approval Lois).
+- **Berikutnya untuk Vio:** branch dari `w3-config-frozen-r2`, jalankan B4/B5 test-50 resmi dengan hash config dan adapter yang dicatat, jangan tuning, lalu lapor ke grup.
+
+**Config hashes:** `b4` `744ea676...`, `b5` `704b2f21...`, `b5_final` `2ea650ff...`. **Artefak:** `b4-train65-s1-r2` (results `18d2e0b1...`), `b4-test50-s1-r2` (results `d1864151...`). **Handoff detail:** `docs/handoff/w3-stage3-lois.md`.
