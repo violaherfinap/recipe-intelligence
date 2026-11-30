@@ -261,6 +261,123 @@ uv run python tools/run_config.py --config configs/b4.yaml `
 
 ## Era r2 Stage 3
 
-Belum ada. Placeholder untuk Lois: jalankan ulang `configs/b4.yaml` (atau config
-r2 hasil ACC) di train-65 setelah `w3-config-frozen-r2`, lalu isi tabel era ini
-dengan format yang sama. Jangan menimpa angka era sebelumnya.
+- **Tanggal:** 2026-11-30
+- **Branch:** `feat/w3-integration` (merge Dhea `9a9b372` + Anin `18d4b1e`)
+- **Config:** `configs/b4.yaml` (SHA-256
+  `744ea676662ad74e89b3ece8f5e5bbd1ed6b987ee686169369d42c186c6518e1`)
+  dengan `abstain.gate: split` + `abstain.coverage_threshold: 0.20`; tau 0,17
+- **Config freeze:** commit r2, tag `w3-config-frozen-r2`
+- **Data:** `benchmark/queries_train.jsonl` (65 query), seed 1
+- **Artefak:** `artifacts/runs/b4-train65-s1-r2/` (lokal, gitignored)
+  - `results.jsonl` SHA-256:
+    `18d2e0b1bd2552a4e5e309242f1c6e5b3493a4b71d4439674d63c43f6ba52382`
+  - `summary.json` SHA-256:
+    `2ad0a6076160850ec77500c6b5909bea8291b1fc51ff4da3d5e655b3a567f3a1`
+
+Satu-satunya perubahan perilaku dari verifier-only Stage 2 adalah gate sufficiency
+`legacy` -> `split` (coverage 0,20). Retry `min_sufficiency` tetap 0,35; alignment
+ke 0,17 tetap ditunda.
+
+### Ringkasan overall
+
+| Item | Verifier-only Stage 2 | r2 Stage 3 |
+| --- | ---: | ---: |
+| Query | 65 | 65 |
+| Schema valid | 61 (0,9385) | **62 (0,9538)** |
+| Abstain | 54 (0,8308) | 54 (0,8308) |
+| Latency p50 | 28.211,2 ms | 57.171,1 ms |
+| Latency p95 | 71.855,9 ms | 128.751,6 ms |
+| Latency mean | 33.631,5 ms | 64.426,8 ms |
+
+Latensi r2 lebih tinggi dari run Stage 2, tetapi jumlah retry identik (89) dan
+himpunan jawaban identik. Selisih ini berasal dari mesin/beban run, bukan dari
+gate split; jangan bandingkan latensi antar-era secara ketat.
+
+Verifikasi:
+
+| Item | Verifier-only Stage 2 | r2 Stage 3 |
+| --- | ---: | ---: |
+| Query dengan metadata verification | 38 | 38 |
+| Klaim SUPPORTED | 11 | 11 |
+| Klaim REFUTED | 18 | 18 |
+| Klaim dropped | 39 | 39 |
+| Query abstain karena verifikasi | 27 | 27 |
+
+### Per slice
+
+| Slice | n | Schema valid | Abstain | p50 ms | p95 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| easy | 20 | 20 | 10 (0,5000) | 59.471,6 | 86.939,8 |
+| multi-hop | 14 | 11 | 14 (1,0000) | 61.166,1 | 174.786,0 |
+| no-evidence | 14 | 14 | 14 (1,0000) | 31.708,6 | 43.146,9 |
+| temporal | 17 | 17 | 16 (0,9412) | 69.250,5 | 123.819,8 |
+
+### Sumber abstain
+
+| Sumber | Jumlah |
+| --- | ---: |
+| Sufficiency `abstained=true` | 23 |
+| Verifikasi NLI (`abstained`) | 27 |
+| `format_error` | 3 |
+| Generator abstain sendiri | 1 |
+| **Total** | **54** |
+
+Per slice:
+
+| Slice | Dijawab | Sufficiency | Verifikasi | format_error | Generator |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| easy | 10 | 1 | 8 | 0 | 1 |
+| multi-hop | 0 | 2 | 9 | 3 | 0 |
+| no-evidence | 0 | 13 | 1 | 0 | 0 |
+| temporal | 1 | 7 | 9 | 0 | 0 |
+
+`q101` berpindah dari `format_error` (era Stage 2) menjadi abstain sufficiency
+dengan alasan `not_specified` (coverage 0,000), sehingga schema valid naik
+61 -> 62 tanpa menambah abstain.
+
+### Jawaban yang tidak abstain
+
+11 query: `q010`, `q013`, `q016`, `q020`, `q021`, `q023`, `q024`, `q029`,
+`q032`, `q034`, `q083`.
+
+Dibanding era `03cf7e5`, 6 query berubah dari dijawab menjadi abstain:
+`q003`, `q009`, `q044`, `q070`, `q086`, `q090`. Tidak ada query yang berubah
+dari abstain menjadi dijawab. Dibanding verifier-only Stage 2, tidak ada
+perubahan status abstain; hanya `q101` yang berubah schema valid.
+
+### False refusal (proxy)
+
+Label answerable memakai `qrels.jsonl` `relevance >= 1`.
+
+| Slice | Answerable | Abstain | Proporsi |
+| --- | ---: | ---: | ---: |
+| easy | 20 | 10 | 0,5000 |
+| multi-hop | 14 | 14 | 1,0000 |
+| temporal | 17 | 16 | 0,9412 |
+| **Total answerable** | **51** | **40** | **0,7843** |
+
+Semua 14 query no-evidence abstain (1,0000). Presisi jawaban ketat 9/11, sama
+dengan verifier-only Stage 2 karena himpunan jawaban identik.
+
+### Reproduksi
+
+```powershell
+uv run python tools/run_config.py --config configs/b4.yaml `
+  --queries benchmark/queries_train.jsonl --limit 0 `
+  --out-dir artifacts/runs/b4-train65-s1-r2
+```
+
+Verifikasi artefak:
+
+```powershell
+Get-FileHash artifacts/runs/b4-train65-s1-r2/results.jsonl -Algorithm SHA256
+Get-FileHash artifacts/runs/b4-train65-s1-r2/summary.json -Algorithm SHA256
+```
+
+### Guardrail era ini
+
+- `configs/b4.yaml` hanya berubah pada `abstain.gate` dan
+  `abstain.coverage_threshold`; tau 0,17 dan NLI threshold 0,5 tetap.
+- `retry.min_sufficiency` tetap 0,35 (alignment ditunda).
+- Tidak ada query test-50 yang dibaca atau dipakai memilih parameter.
+- Angka train-65 tetap angka kalibrasi, bukan angka final.

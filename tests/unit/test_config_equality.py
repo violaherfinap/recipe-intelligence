@@ -66,6 +66,8 @@ def test_b3_b4_diff_is_grounding_planner_retry():
         "verification.premise_context",
         "abstain.sufficiency",
         "abstain.sufficiency_threshold",
+        "abstain.gate",
+        "abstain.coverage_threshold",
         "abstain.citations",
         "abstain.temporal",
         "abstain.require_evidence",
@@ -86,6 +88,8 @@ def test_b4_calib_preserves_pre_freeze_calibration_settings():
     assert diff_keys(config("b4"), config("b4_calib")) == {
         "verification.premise_context",
         "abstain.sufficiency_threshold",
+        "abstain.gate",
+        "abstain.coverage_threshold",
         "abstain.citations",
         "abstain.temporal",
     }
@@ -95,7 +99,41 @@ def test_b4_b5_diff_is_adapter_only():
     assert diff_keys(config("b4"), config("b5")) == {"model.adapter"}
 
 
+def test_b4_b5_final_diff_is_adapter_only():
+    assert diff_keys(config("b4"), config("b5_final")) == {"model.adapter"}
+
+
 def test_b5_config_loads_adapter_path():
     parsed = load_system_config(ROOT / "b5.yaml")
     assert parsed.model.adapter == "train/adapter"
     assert parsed.parent == "b4"
+
+
+def test_b5_final_loads_adapter_v3_path():
+    parsed = load_system_config(ROOT / "b5_final.yaml")
+    assert parsed.model.adapter == "train/adapter_v3"
+    assert parsed.parent == "b5"
+
+
+def test_split_gate_is_scoped_to_b4_b5_and_b5_final():
+    for name in ("b4", "b5", "b5_final"):
+        parsed = load_system_config(ROOT / f"{name}.yaml")
+        assert parsed.abstain.gate == "split"
+        assert parsed.abstain.coverage_threshold == 0.2
+
+
+def test_other_configs_keep_legacy_gate():
+    for name in (
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4_calib",
+        "b4_verify",
+        "b5_final_k3",
+        "b5_final_rule",
+        "b5_rule",
+        "b5_rule_nosuff",
+    ):
+        parsed = load_system_config(ROOT / f"{name}.yaml")
+        assert parsed.abstain.gate == "legacy"

@@ -36,6 +36,8 @@ abstain:
   enabled: true
   sufficiency: true
   sufficiency_threshold: 0.17
+  gate: split
+  coverage_threshold: 0.2
   citations: true
   temporal: true
   require_evidence: false
