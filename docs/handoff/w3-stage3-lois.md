@@ -4,9 +4,12 @@
 - **Owner:** A (Lois)
 - **Stage:** 3 dari one-pass `Dhea -> Anin -> Lois -> Vio`
 - **Branch:** `feat/w3-integration`
-- **Commit:** `bd9f76e`
+- **Base commit:** `03cf7e5`; merge Dhea `9a9b372` + Anin `18d4b1e`
+  (`d45f90e`, `ba1de23`)
+- **Commit config:** `bd9f76e`
 - **Tag base untuk Vio:** **`w3-config-frozen-r2`**
-- **Status:** Stage 3 selesai; B4 train-65 r2 dan B4 test-50 r2 sudah dijalankan.
+- **Status:** Stage 3 selesai; B4 train-65 r2 dan B4 test-50 r2 sudah dijalankan;
+  adapter v3 sudah diverifikasi Lois (14/14 manifest OK).
 
 ## 1. Ringkasan
 
@@ -51,6 +54,15 @@ Alignment retry ke 0,17 tetap ditunda.
 
 Test-50 r2 memakai `configs/b4.yaml` dengan hash di atas. Jangan mengubah config
 setelah titik ini tanpa tag baru.
+
+### 3.1 ACC Lois
+
+- **Tau:** tetap 0,17 (tidak ada perubahan).
+- **Gate:** `abstain.gate: split` + `coverage_threshold: 0.20` diterima.
+- **Alasan:** BA 0,8662 vs 0,8305; hanya `q101` berubah; TP answerable tetap 41/51.
+- **Retry:** `retry.min_sufficiency` tetap 0,35; alignment ke 0,17 ditunda.
+- **Bukti:** `reports/verifier_fix_train65.md`; hasil r2 di
+  `reports/b4_train65.md` dan `reports/b4_test50.md`.
 
 ## 4. Bukti B4 train-65 r2
 
@@ -120,8 +132,11 @@ Hash artefak:
   `44a1e6b9a05bcdb76539da44d7acdb6011e984fc2ae49802a176ab11b9601b32`.
 - Drive:
   https://drive.google.com/drive/folders/1gNoqoRGDzvVmva9AVWvC6sXZybrGxCwl?usp=sharing
-- `train/adapter_v3` tidak ada di repo. Vio wajib mengunduh dan memverifikasi
-  hash sebelum menjalankan B5.
+- Lois memverifikasi package adapter v3 pada 2026-11-30:
+  `adapter_model.safetensors` = `44a1e6b9...` dan seluruh 14 entri
+  `SHA256SUMS.txt` cocok. Package lokal `w3-c-adapter-v3-...` di-gitignore.
+- `train/adapter_v3` tidak ada di repo. Vio tetap wajib mengunduh dari Drive
+  dan memverifikasi ulang hash sebelum menjalankan B5.
 - B5 train-65 Dhea memakai gate legacy; B5 test-50 r2 memakai gate split.
   Ini era mismatch dan harus dicatat sebagai known limitation.
 - `b5_final_k3.yaml` dan `b5_final_rule.yaml` historis; jangan dipakai untuk
@@ -138,11 +153,22 @@ Hash artefak:
 3. Jalankan `uv run pytest -q` dan `uv run ruff check .`.
 4. Jalankan B4 test-50 resmi dari tag r2; catat commit dan hash config. Run Lois
    adalah bukti Stage 3, bukan pengganti run Vio.
-5. Unduh adapter v3, verifikasi SHA-256, lalu jalankan B5 test-50 dengan
-   `configs/b5_final.yaml`.
+5. Unduh adapter v3, verifikasi ulang SHA-256 (Lois sudah cek 14/14), lalu
+   jalankan B5 test-50 dengan `configs/b5_final.yaml`.
 6. Lanjutkan A3/A4/A6 dan 3 seed subset.
 7. Buat tag `w3-test-s1` dan `w3-gate3` hanya dengan approval Lois.
 8. Laporkan commit, path hasil, ringkasan metrik, dan blocker ke grup segera.
+
+Checklist Vio:
+
+- [ ] branch dari `w3-config-frozen-r2` + merge integration
+- [ ] `pytest` dan `ruff`
+- [ ] verifikasi ulang adapter v3 + hash `b5_final`
+- [ ] B4 test-50 resmi
+- [ ] B5 test-50 dengan `b5_final.yaml`
+- [ ] A3/A4/A6 + 3 seed
+- [ ] reports + hash
+- [ ] tag `w3-test-s1`/`w3-gate3` dengan approval Lois
 
 ```powershell
 git fetch origin --tags

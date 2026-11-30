@@ -7,6 +7,8 @@
 - **Dataset SHA-256:** `cb0517655c3c4bc1c0fccc6582742325463421a7c4d2acf08d0f99442102f5a0`
 - **Adapter:** `train/adapter_v3`
 - **Adapter SHA-256:** `44a1e6b9a05bcdb76539da44d7acdb6011e984fc2ae49802a176ab11b9601b32`
+- **Verifikasi Stage 3:** adapter + seluruh 14 entri `SHA256SUMS.txt` dicek Lois
+  2026-11-30; cocok.
 - **Status:** **negative result / candidate**, bukan final
 
 ## Ringkasan training v3
@@ -74,9 +76,13 @@ coverage jawaban.
 
 | File | SHA-256 |
 | --- | --- |
-| `configs/b5_final.yaml` | `369b5c2ab320a476b190a0ec734dff0f84bf4b06b27490a31d1ed90f1369d2ff` |
+| `configs/b5_final.yaml` (era Stage 1, legacy) | `369b5c2ab320a476b190a0ec734dff0f84bf4b06b27490a31d1ed90f1369d2ff` |
+| `configs/b5_final.yaml` (r2 Stage 3, gate split) | `2ea650ffbac4adfb2d36bee9b7e18c06ca7885c92c79682b1a0417895c24fe47` |
 | `configs/b5_final_k3.yaml` | `3b41a50a8678b12250a916db2eedc3d1920f5159f122d3e2aba3fd0f60d667af` |
 | `configs/b5_final_rule.yaml` | `5358349a7e8414358ae355858413fdc484606cefd2efad40d4e42b11c62788be` |
+
+Angka train-65 di laporan ini memakai `b5_final` era Stage 1 (gate legacy).
+B5 test-50 r2 memakai gate split, jadi kedua era tidak langsung dibandingkan.
 
 ## Artefak
 

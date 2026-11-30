@@ -268,3 +268,9 @@ bagian **Rebuild di laptop lain**.
 - **Berikutnya untuk Vio:** branch dari `w3-config-frozen-r2`, jalankan B4/B5 test-50 resmi dengan hash config dan adapter yang dicatat, jangan tuning, lalu lapor ke grup.
 
 **Config hashes:** `b4` `744ea676...`, `b5` `704b2f21...`, `b5_final` `2ea650ff...`. **Artefak:** `b4-train65-s1-r2` (results `18d2e0b1...`), `b4-test50-s1-r2` (results `d1864151...`). **Handoff detail:** `docs/handoff/w3-stage3-lois.md`.
+
+## Week 3 - Block A/Lois - Stage 3 r2 docs sync - 2026-11-30
+
+- **Selesai:** ACC gate split/coverage 0.20 dicatat di `verifier_fix_train65.md`; hash `b5_final` r2 `2ea650ff...` disinkronkan; status/acceptance Stage 3 di execution handoff diperbarui; adapter v3 diverifikasi Lois dari package lokal (14/14 manifest OK; `adapter_model.safetensors` = `44a1e6b9...`); folder package masuk `.gitignore`.
+- **Belum:** B5 test-50, A3/A4/A6, 3 seed, tag final (Vio).
+- **Berikutnya untuk Vio:** re-verify adapter dari Drive sebelum B5; jangan tuning test-50.

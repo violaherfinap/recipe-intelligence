@@ -144,6 +144,11 @@ Kalau hash tidak cocok: **jangan dipakai**.
 `b5_final_k3` adalah varian v3 terbaik, tetapi **tetap bukan final**.
 Jangan freeze config ini tanpa keputusan Lois.
 
+> **Koreksi Stage 3 (2026-11-30):** hash `configs/b5_final.yaml` berubah menjadi
+> `2ea650ffbac4adfb2d36bee9b7e18c06ca7885c92c79682b1a0417895c24fe47`
+> karena gate split + coverage 0,20. Hash `369b5c2a...` di atas adalah era
+> Stage 1/legacy. Adapter v3 sudah diverifikasi Lois (14/14 manifest OK).
+
 ## 10. Artefak
 
 | Artefak | Path | Status |

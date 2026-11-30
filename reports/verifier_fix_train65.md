@@ -4,8 +4,10 @@
 - **Owner:** B (Anin)
 - **Branch:** `feat/w3-b-verifier-fix`
 - **Base:** `03cf7e5` (`feat/w3-integration`) + cherry-pick docs `c11d973`
-- **Config:** `configs/b4.yaml`, tidak diubah. Hash tetap
+- **Config:** `configs/b4.yaml` (era Stage 2, tidak diubah). Hash
   `57339e7b6b4a9d06630f26d7485d80d7fc2e5469c1fe5ab35831b240029c6a44`
+- **Config r2 Stage 3:** `744ea676662ad74e89b3ece8f5e5bbd1ed6b987ee686169369d42c186c6518e1`
+  (lihat ACC di bawah)
 - **Threshold:** NLI 0,5 dan tau 0,17 tidak diubah
 - **Data:** `benchmark/queries_train.jsonl` (65 query), qrels v2
 - **Artefak:** `artifacts/runs/b4-train65-verifierfix/` (lokal, gitignored)
@@ -256,13 +258,16 @@ Efek tau pada train-65 (hanya answerable vs no-evidence yang abstain):
 
 Distribusinya tumpang tindih: `q112` (no-evidence) 0,1617 di atas `q075`
 (answerable) 0,1610. Tidak ada satu tau pun yang memisahkan keduanya dengan
-bersih. Ini input kalibrasi untuk A, bukan usulan mengubah tau di branch ini;
-`configs/b4.yaml` tetap tidak diubah.
+bersih. Ini input kalibrasi untuk A; tau tidak diubah di Stage 3.
 
-## Usulan gate sufficiency (Stage 2)
+## Keputusan gate sufficiency (ACC Lois, Stage 3)
 
-Bagian ini adalah usulan untuk ACC A, bukan perubahan config di branch ini.
-`configs/b4.yaml` tetap `gate: legacy`, tau 0,17.
+Bagian ini awalnya usulan Stage 2. **ACC Lois 2026-11-30:** tau tetap 0,17;
+`abstain.gate: split` dan `coverage_threshold: 0.20` diterima;
+`retry.min_sufficiency` tetap 0,35 (alignment ditunda). Config r2 ada di
+`configs/b4.yaml` dengan SHA-256
+`744ea676662ad74e89b3ece8f5e5bbd1ed6b987ee686169369d42c186c6518e1`
+dan tag `w3-config-frozen-r2` (`bd9f76e`).
 
 ### Tau
 
@@ -299,9 +304,10 @@ Sweep `coverage_threshold` pada full trace (tau tetap 0,17):
 | > 0,20 | 0,8662 lalu turun | answerable ikut ter-abstain |
 
 Hanya satu query berubah: `q101` (no-evidence) ikut abstain; TP answerable
-tetap 41/51. Usulan: **`abstain.gate: split`, `coverage_threshold: 0.20`**
+tetap 41/51. **ACC Lois:** `abstain.gate: split`, `coverage_threshold: 0.20`
 (batas atas plateau, margin aman tanpa memotong answerable di train-65).
-Butuh ACC A + run terpisah sebelum dipakai di config final.
+ACC ini dipakai di r2; hasil B4 train-65/test-50 r2 ada di
+`reports/b4_train65.md` dan `reports/b4_test50.md`.
 
 ### Interaksi `retry.min_sufficiency`
 
@@ -310,7 +316,8 @@ memicu retry, padahal 29 di antaranya answerable dengan skor di atas tau; 13
 no-evidence tetap membuang retry. Kalau tau tetap 0,17, menyelaraskan
 `retry.min_sufficiency` ke 0,17 memangkas retry dari 42 menjadi 22 query
 (10 answerable + 12 no-evidence). Ini mengubah retrieval, jadi harus run
-terpisah + ACC, bukan di branch ini.
+terpisah + ACC, bukan di branch ini. **Stage 3:** alignment ini ditunda;
+`retry.min_sufficiency` tetap 0,35 di r2.
 
 ## Dampak yang harus disepakati sebelum re-freeze
 
@@ -375,5 +382,5 @@ uv run python -c "import json;b={json.loads(l)['query_id']:json.loads(l) for l i
 - Tidak ada run atau angka test-50 di dokumen ini.
 - Config, NLI threshold, dan tau tidak diubah.
 - Tidak ada parameter yang dipilih dari test-50.
-- Perubahan perilaku setelah freeze tetap butuh ACC A, tag
-  `w3-config-frozen-r2`, dan satu kali run test-50 oleh A.
+- Perubahan perilaku setelah freeze r2 butuh ACC Lois dan tag baru; run test-50
+  hanya sekali per config final.

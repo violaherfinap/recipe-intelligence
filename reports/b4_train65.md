@@ -5,7 +5,7 @@
 - **Owner run:** A (Lois), 2026-11-28
 - **Config:** `configs/b4.yaml` (frozen)
 - **Config freeze:** commit `a6b7a26`, tag `w3-config-frozen`
-- **Config SHA-256:** `57339e7b6b4a9d06630f26d7485d80d7fc2e5469c1fe5ab35831b240029c6a44`
+- **Config SHA-256 (era `03cf7e5`):** `57339e7b6b4a9d06630f26d7485d80d7fc2e5469c1fe5ab35831b240029c6a44`
 - **Data:** `benchmark/queries_train.jsonl` (65 query), qrels v2
 - **Seed:** 1
 - **Artefak:** `artifacts/runs/b4-train65-s1/` (lokal, gitignored)

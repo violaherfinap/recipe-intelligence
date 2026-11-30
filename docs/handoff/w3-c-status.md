@@ -120,6 +120,10 @@ Temuan penting dari A:
 - **Tag `w3-config-frozen` sudah di-push dan terverifikasi di remote**
   (2026-11-28). Annotated object `ca35609` -> commit `a6b7a26`.
   `configs/b4.yaml` SHA-256 `57339e7b6b4a9d06630f26d7485d80d7fc2e5469c1fe5ab35831b240029c6a44`.
+- **Superseded Stage 3 (2026-11-30):** `configs/b4.yaml` r2 SHA-256
+  `744ea676662ad74e89b3ece8f5e5bbd1ed6b987ee686169369d42c186c6518e1`,
+  tag `w3-config-frozen-r2` (`bd9f76e`). Bagian di bawah adalah era
+  `w3-config-frozen`.
 - `configs/b4.yaml` frozen berisi:
   - `verification.premise_context: true`
   - `nli_threshold: 0.5`

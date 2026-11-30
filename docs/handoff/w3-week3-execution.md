@@ -25,7 +25,19 @@ Week 3 selesai jika:
 
 ## 2. Posisi saat ini
 
-- Branch aktif: `feat/w3-c-b5-diag`
+Status terbaru 2026-11-30 (setelah Stage 3):
+
+- Branch aktif: `feat/w3-integration` (`723d16b`)
+- Tag `w3-config-frozen-r2`: `bd9f76e`
+- B4 train-65 r2: schema 62/65, abstain 54/65
+- B4 test-50 r2: schema 49/50, abstain 44/50
+- Adapter v3: diverifikasi Lois 2026-11-30 (14/14 manifest OK); Vio re-verify
+- B5 test-50, A3/A4/A6, 3 seed: belum (Stage 4)
+- Tag `w3-test-s1`/`w3-gate3`: belum
+
+### Snapshot 2026-11-29 (historis)
+
+- Branch aktif saat itu: `feat/w3-c-b5-diag`
 - B5 prep: **65/65 abstain**
 - `configs/b5_rule.yaml`: ada, tetapi run ter-abort
 - `configs/b5_rule_nosuff.yaml`: belum dibuat
@@ -35,12 +47,13 @@ Week 3 selesai jika:
 - Test-50: belum
 - Tag `w3-test-s1`/`w3-gate3`: belum
 
-### Koreksi fakta
+### Koreksi fakta (snapshot 2026-11-29)
 
-- `feat/w3-c-b5-diag` **belum ada di origin**. Stage 1 harus push branch ini
-  sebelum handoff.
+- `feat/w3-c-b5-diag` **belum ada di origin** saat snapshot. Stage 1 sudah
+  membuat dan push branch ini.
 - `configs/b5_rule.yaml`, `b5_rule_nosuff.yaml`, `b5_v3.yaml`, dan
-  `train/dataset_v3*` belum ada di remote. Stage 1 harus membuat + push.
+  `train/dataset_v3*` belum ada di remote saat snapshot. Stage 1 sudah
+  membuat dan push.
 - Jangan klaim q001/q005 sama-sama retrieval miss. q001 miss; q005 ada di
   rank 8/10. Stage 1 wajib audit gold rank, bukan berasumsi.
 
@@ -361,6 +374,9 @@ q062/q099 sebenarnya dilakukan Lois di Stage 3.4 B4 test-50.
 **Ambil dari:** Dhea final + Anin final  
 **Push:** `origin feat/w3-integration` + tag `w3-config-frozen-r2`
 
+**Status 2026-11-30:** 3.1–3.5 selesai. ACC gate split/coverage 0.20 tercatat;
+adapter v3 sudah diverifikasi Lois (14/14 manifest OK); Vio tetap re-verify.
+
 ### 3.1 Merge
 
 ```powershell
@@ -420,14 +436,14 @@ Verifikasi di sini, bukan di Stage 2:
 
 ### Acceptance Stage 3
 
-- tag `w3-config-frozen-r2` ada
-- ACC tau tercatat + hash `configs/b4.yaml` baru
-- B4 train-65 r2 ada
-- B4 test-50 baru ada
-- `configs/b5_final.yaml` path + SHA-256 tercatat
-- adapter yang dipakai `b5_final.yaml` (v2 atau v3) hash-nya terverifikasi
-- tidak ada test-50 tuning
-- `docs/handoff/w3-stage3-lois.md` ada
+- [x] tag `w3-config-frozen-r2` ada (`bd9f76e`)
+- [x] ACC tau tercatat + hash `configs/b4.yaml` baru (`744ea676...`)
+- [x] B4 train-65 r2 ada
+- [x] B4 test-50 baru ada
+- [x] `configs/b5_final.yaml` path + SHA-256 tercatat (`2ea650ff...`)
+- [x] adapter v3 hash terverifikasi Lois (14/14 manifest OK); Vio re-verify
+- [x] tidak ada test-50 tuning
+- [x] `docs/handoff/w3-stage3-lois.md` ada
 
 **Handoff ke Vio:** tag r2 + commit + B4 report.
 

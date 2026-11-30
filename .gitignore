@@ -61,6 +61,7 @@ benchmark/pool_v2_meta.jsonl
 # LoRA training artifacts (adapter stays out of Git; dataset/hashes are committed)
 /w3-c-adapter/
 /w3-c-adapter-v3/
+/w3-c-adapter-v3-*/
 /train/archive/
 /train/adapter/
 /train/adapter_v3/
