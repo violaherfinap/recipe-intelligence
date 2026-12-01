@@ -12,6 +12,11 @@
 | 3 (dev) | [`b0_b3_test_s1.md`](b0_b3_test_s1.md) | A | Baseline B0-B3 development evaluation (115 query); angka test final dihitung di test-50 |
 | 3 (train) | [`b4_train65.md`](b4_train65.md) | B | B4 train-65 semua era (`03cf7e5`, verifier-only Stage 2, r2 Stage 3); sumber abstain, false refusal proxy, gap ke test-50 |
 | 3 (test) | [`b4_test50.md`](b4_test50.md) | A | B4 test-50 era `w3-config-frozen` dan r2 Stage 3; schema, abstain, false refusal, audit `q062`/`q099` |
+| 3 (test) | [`b5_test50.md`](b5_test50.md) | D | B5 (B4 + adapter v3) test-50 seed 1; coverage naik, retrieval turun, residual `q062`/`q063` |
+| 3 (test) | [`a3_test50.md`](a3_test50.md) | D | A3 verifier on/off (B4) test-50; verifier memblokir `q104` tetapi menurunkan coverage |
+| 3 (test) | [`a4_test50.md`](a4_test50.md) | D | A4 efek adapter v3 pada B4; memakai artefak B5 karena config identik |
+| 3 (test) | [`a6_test50.md`](a6_test50.md) | D | A6 fixed vs adaptive (planner on/off) test-50; trade-off latency/retrieval/schema |
+| 3 (seed) | [`seed_variance_test50.md`](seed_variance_test50.md) | D | Variance schema/abstain B4/B5 pada 3 seed, subset 20 query |
 | 3 (audit) | [`verifier_audit.md`](verifier_audit.md) | B | Diagnosis verifier/abstain: floor coverage, klaim agregat, citation gate, relevansi klaim |
 | 3 (fix) | [`verifier_fix_train65.md`](verifier_fix_train65.md) | B | Fix verify_claims + breakdown 27 abstain verifikasi dan 22 abstain sufficiency; usulan tau + gate split untuk ACC A |
 

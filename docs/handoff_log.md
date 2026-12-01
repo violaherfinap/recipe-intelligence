@@ -274,3 +274,18 @@ bagian **Rebuild di laptop lain**.
 - **Selesai:** ACC gate split/coverage 0.20 dicatat di `verifier_fix_train65.md`; hash `b5_final` r2 `2ea650ff...` disinkronkan; status/acceptance Stage 3 di execution handoff diperbarui; adapter v3 diverifikasi Lois dari package lokal (14/14 manifest OK; `adapter_model.safetensors` = `44a1e6b9...`); folder package masuk `.gitignore`.
 - **Belum:** B5 test-50, A3/A4/A6, 3 seed, tag final (Vio).
 - **Berikutnya untuk Vio:** re-verify adapter dari Drive sebelum B5; jangan tuning test-50.
+
+## Week 3 - Block D/Vio - Stage 4 test-50 + ablasi - 2026-11-30
+
+- **Branch:** `feat/w3-d-stage4-vio`, base `w3-config-frozen-r2` (`bd9f76e`), merge integration sampai `5ddb1d9`.
+- **Verifikasi:** hash `b4`/`b5`/`b5_final` cocok; adapter v3 14/14 manifest + `44a1e6b9...`; dataset v3 `cb051765...`; pytest 263 lulus, ruff bersih sebelum run.
+- **B4 test-50 resmi:** schema 49/50, abstain 44, verifikasi 31 query (6 supported / 14 refuted / 32 dropped / 25 abstain), p50 69.083,8 ms; artefak `b4-test50-s1-vio`.
+- **B5 test-50:** schema 50/50, abstain 42, verifikasi 16 query (8/8/12/8), p50 45.473,0 ms; menjawab 8 query; no-evidence 0/11; retrieval lebih rendah dari B4 (R@10 0,4021 vs 0,4897); residual `q062` salah, `q063` "Yes.".
+- **A3 off/on:** off schema 47, abstain 21, 3 format error, menjawab `q104` (false no-evidence); on memblokir `q104`/`q062` tetapi coverage turun.
+- **A4:** memakai artefak B5 karena `b5_final` = B4 + adapter; tidak ada run duplikat; adapter menaikkan schema/coverage tetapi menurunkan retrieval.
+- **A6:** adaptive identik B4; fixed schema 48, abstain 43, R@10 0,5171, p50 25.601,5 ms, tetapi format error `q057`/`q060` dan `q028` meragukan.
+- **3 seed subset:** 20 query (5 terendah per slice, dikunci sebelum run); B4 schema [19,20,20], abstain [19,17,17]; B5 schema [20,20,20], abstain [16,16,16]; seed 1 subset identik dengan potongan run penuh (determinisme).
+- **Reports:** `b5_test50.md`, `a3_test50.md`, `a4_test50.md`, `a6_test50.md`, `seed_variance_test50.md`; index + Gate 3 checklist + contribution matrix diperbarui.
+- **Belum:** approval Lois, merge ke `feat/w3-integration`, tag `w3-test-s1`/`w3-gate3`, push.
+- **Blocker:** tidak ada blocker teknis; tag final menunggu approval Lois dan konfirmasi user.
+- **Lokal/gitignored:** semua `artifacts/runs/*-vio`, `analysis-test50-vio.json`, subset files, adapter.

@@ -7,7 +7,8 @@
 - **Branch:** `feat/w3-d-stage4-vio`
 - **Base resmi:** tag `w3-config-frozen-r2` (`bd9f76e`)
 - **Integration HEAD saat handoff:** `0609689`
-- **Status:** Stage 3 selesai; Stage 4 belum dijalankan.
+- **Status:** Stage 4 selesai di branch `feat/w3-d-stage4-vio`; menunggu
+  approval Lois sebelum merge/tag.
 - **Tag final:** `w3-test-s1` dan `w3-gate3`, hanya di `feat/w3-integration`,
   setelah approval Lois.
 
@@ -202,18 +203,18 @@ Syarat:
 
 ## 7. Acceptance Stage 4
 
-- [ ] B5 test-50 ada.
-- [ ] A3/A4/A6 test-50 ada.
-- [ ] 3 seed subset B4/B5 ada.
-- [ ] Hash `configs/b5_final.yaml` diverifikasi ulang dan cocok
+- [x] B5 test-50 ada.
+- [x] A3/A4/A6 test-50 ada.
+- [x] 3 seed subset B4/B5 ada.
+- [x] Hash `configs/b5_final.yaml` diverifikasi ulang dan cocok
   (`2ea650ff...`).
-- [ ] Adapter v3 diverifikasi ulang dan cocok (`44a1e6b9...`).
-- [ ] `reports/b5_test50.md`, `a3_test50.md`, `a4_test50.md`, `a6_test50.md`
+- [x] Adapter v3 diverifikasi ulang dan cocok (`44a1e6b9...`).
+- [x] `reports/b5_test50.md`, `a3_test50.md`, `a4_test50.md`, `a6_test50.md`
   ada.
-- [ ] Semua artefak punya SHA-256.
-- [ ] `docs/handoff/w3-stage4-vio.md` ada.
+- [x] Semua artefak punya SHA-256.
+- [x] `docs/handoff/w3-stage4-vio.md` ada.
 - [ ] Tag `w3-test-s1`/`w3-gate3` ada di `feat/w3-integration`.
-- [ ] Tidak ada test-50 tuning.
+- [x] Tidak ada test-50 tuning.
 
 ## 8. Guardrail
 
@@ -247,3 +248,38 @@ Syarat:
 | B4 test-50 r2 `summary.json` | `438527a33c7c5cfad3f9814446e250d5c27c9e08e8629db71df908909aea4e98` |
 
 **Handoff detail Stage 3:** `docs/handoff/w3-stage3-lois.md`.
+
+
+## 11. Status eksekusi Vio (2026-11-30)
+
+- **Branch:** `feat/w3-d-stage4-vio`; base `w3-config-frozen-r2`
+  (`bd9f76e`); HEAD setelah merge integration `5ddb1d9`.
+- **Verifikasi ulang:** `b4`/`b5`/`b5_final` hash cocok; adapter v3 14/14
+  manifest + `44a1e6b9...`; dataset v3 `cb051765...`.
+- **Run selesai:** B4 test-50 resmi, B5 test-50, A3 off/on, A6 fixed/adaptive,
+  3 seed subset B4/B5. A4 memakai artefak B5 karena `b5_final` identik dengan
+  B4 + adapter; tidak ada run duplikat.
+- **Metrik kunci:**
+  - B4: schema 49/50, abstain 44, verifikasi 31 query (6/14/32/25),
+    p50 69.083,8 ms.
+  - B5: schema 50/50, abstain 42, verifikasi 16 query (8/8/12/8),
+    p50 45.473,0 ms; no-evidence 0/11; R@10 0,4021; `q062` salah,
+    `q063` "Yes.".
+  - A3 off: schema 47, abstain 21, `q104` false no-evidence; on memblokir
+    `q104`/`q062` tetapi coverage turun.
+  - A6 adaptive = B4; fixed schema 48, abstain 43, R@10 0,5171,
+    p50 25.601,5 ms, format error `q057`/`q060`, `q028` meragukan.
+  - Seed subset: B4 schema [19,20,20], abstain [19,17,17]; B5 schema
+    [20,20,20], abstain [16,16,16]; seed 1 identik dengan potongan run penuh.
+- **Reports:** `reports/b5_test50.md`, `a3_test50.md`, `a4_test50.md`,
+  `a6_test50.md`, `seed_variance_test50.md`; `reports/README.md`,
+  `docs/handoff_log.md`, `docs/contribution_matrix.md`, checklist Gate 3
+  diperbarui.
+- **Acceptance:** B5/A3/A4/A6/seed, hash config/adapter, reports, dan artefak
+  hash terpenuhi. Tag `w3-test-s1`/`w3-gate3` **belum** dibuat.
+- **Blocker:** approval Lois dan konfirmasi user sebelum merge/tag. Tidak ada
+  blocker teknis.
+- **Validasi akhir:** `uv run pytest -q` 263 lulus; `uv run ruff check .`
+  bersih.
+- **Artefak besar:** semua di `artifacts/runs/*-vio` (lokal, gitignored);
+  adapter/log tidak di-commit.
