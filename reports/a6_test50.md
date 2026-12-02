@@ -21,7 +21,9 @@ adalah planner/subquery (`planner.enabled`), jadi definisi final:
 
 Diff `a6_fixed` terhadap `b4.yaml` terverifikasi hanya pada `planner.enabled`.
 `a6_adaptive` identik dengan `b4.yaml`; run adaptive dijalankan tetap untuk
-memenuhi handoff, tetapi hasilnya harus sama persis dengan B4.
+memenuhi handoff. Metrik schema/abstain/verifikasi/retrieval dan himpunan
+jawaban harus identik dengan B4; latensi tidak dibandingkan karena bergantung
+pada beban mesin.
 
 - **Artefak adaptive:** `artifacts/runs/a6-adaptive-test50-s1-vio/`
   (lokal, gitignored)
@@ -70,9 +72,9 @@ Alasan abstain:
 
 - Adaptive menjawab `q008`, `q012`, `q017`, `q031`, `q035`, `q057`.
 - Fixed menjawab `q002`, `q008`, `q012`, `q027`, `q028`, `q031`, `q035`.
-- Adaptive identik dengan B4 (schema, abstain, verifikasi, retrieval, latency
-  pola, dan himpunan jawaban). Ini bukti determinisme pipeline, bukan efek
-  adaptive retrieval.
+- Adaptive identik dengan B4 pada schema, abstain, verifikasi, retrieval, dan
+  himpunan jawaban. Latensi tidak dibandingkan karena bergantung beban mesin.
+  Ini bukti determinisme pipeline, bukan efek adaptive retrieval.
 - Fixed lebih cepat di p50 (25,6 dtk vs 47,3 dtk) dan retrieval sedikit lebih
   baik, tetapi schema valid turun 1 dan ada 2 format error. Fixed juga menjawab
   `q027`/`q028` yang tidak dijawab adaptive, sementara adaptive menjawab
