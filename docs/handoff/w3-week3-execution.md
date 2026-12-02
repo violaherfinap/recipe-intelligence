@@ -25,15 +25,16 @@ Week 3 selesai jika:
 
 ## 2. Posisi saat ini
 
-Status terbaru 2026-11-30 (setelah Stage 3):
+Status terbaru 2026-12-02 (setelah Stage 4/Gate 3):
 
-- Branch aktif: `feat/w3-integration` (`723d16b`)
+- Branch aktif: `feat/w3-integration` (`fe9ccd6`)
 - Tag `w3-config-frozen-r2`: `bd9f76e`
 - B4 train-65 r2: schema 62/65, abstain 54/65
 - B4 test-50 r2: schema 49/50, abstain 44/50
 - Adapter v3: diverifikasi Lois 2026-11-30 (14/14 manifest OK); Vio re-verify
-- B5 test-50, A3/A4/A6, 3 seed: belum (Stage 4)
-- Tag `w3-test-s1`/`w3-gate3`: belum
+- B5 test-50, A3/A4/A6, 3 seed: selesai (Stage 4); B5 tetap negative result
+- Tag `w3-test-s1`/`w3-gate3`: ada, menunjuk `fe9ccd6`
+- Approval Stage 4: Lois, 2026-12-02
 
 ### Snapshot 2026-11-29 (historis)
 

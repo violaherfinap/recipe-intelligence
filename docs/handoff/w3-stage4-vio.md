@@ -223,7 +223,7 @@ Syarat:
   ada.
 - [x] Semua artefak punya SHA-256.
 - [x] `docs/handoff/w3-stage4-vio.md` ada.
-- [ ] Tag `w3-test-s1`/`w3-gate3` ada di `feat/w3-integration`.
+- [x] Tag `w3-test-s1`/`w3-gate3` ada di `feat/w3-integration` (commit `fe9ccd6`).
 - [x] Tidak ada test-50 tuning.
 
 ## 8. Guardrail

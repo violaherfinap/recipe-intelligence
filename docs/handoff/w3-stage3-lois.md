@@ -161,14 +161,17 @@ Hash artefak:
 
 Checklist Vio:
 
-- [ ] branch dari `w3-config-frozen-r2` + merge integration
-- [ ] `pytest` dan `ruff`
-- [ ] verifikasi ulang adapter v3 + hash `b5_final`
-- [ ] B4 test-50 resmi
-- [ ] B5 test-50 dengan `b5_final.yaml`
-- [ ] A3/A4/A6 + 3 seed
-- [ ] reports + hash
-- [ ] tag `w3-test-s1`/`w3-gate3` dengan approval Lois
+- [x] branch dari `w3-config-frozen-r2` + merge integration
+- [x] `pytest` dan `ruff`
+- [x] verifikasi ulang adapter v3 + hash `b5_final`
+- [x] B4 test-50 resmi
+- [x] B5 test-50 dengan `b5_final.yaml`
+- [x] A3/A4/A6 + 3 seed
+- [x] reports + hash
+- [x] tag `w3-test-s1`/`w3-gate3` dengan approval Lois
+
+Status: selesai 2026-12-02; tag `w3-test-s1`/`w3-gate3` = `fe9ccd6`;
+detail di `docs/handoff/w3-stage4-vio.md`.
 
 ```powershell
 git fetch origin --tags
