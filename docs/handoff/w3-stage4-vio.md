@@ -201,6 +201,16 @@ Syarat:
   commit integration yang di-tag.
 - Tag hanya di `feat/w3-integration`, bukan di branch pribadi Vio.
 
+### 6.1 Approval dan tag
+
+- **Disetujui oleh:** Lois
+- **Tanggal:** 2026-12-02
+- **Merge commit integration:** `0cbf2b1` (`Merge branch
+  'feat/w3-d-stage4-vio' into feat/w3-integration`)
+- **Commit approval:** commit yang memuat bagian ini (child `0cbf2b1`)
+- **Tag:** `w3-test-s1` dan `w3-gate3` menunjuk ke commit approval ini di
+  `feat/w3-integration`.
+
 ## 7. Acceptance Stage 4
 
 - [x] B5 test-50 ada.
@@ -276,9 +286,10 @@ Syarat:
   `docs/handoff_log.md`, `docs/contribution_matrix.md`, checklist Gate 3
   diperbarui.
 - **Acceptance:** B5/A3/A4/A6/seed, hash config/adapter, reports, dan artefak
-  hash terpenuhi. Tag `w3-test-s1`/`w3-gate3` **belum** dibuat.
-- **Blocker:** approval Lois dan konfirmasi user sebelum merge/tag. Tidak ada
-  blocker teknis.
+  hash terpenuhi. Tag `w3-test-s1`/`w3-gate3` dibuat di `feat/w3-integration`
+  setelah approval.
+- **Approval:** Lois, 2026-12-02; merge commit `0cbf2b1`; tag menunjuk ke commit
+  approval ini. Tidak ada blocker.
 - **Validasi akhir:** `uv run pytest -q` 263 lulus; `uv run ruff check .`
   bersih.
 - **Artefak besar:** semua di `artifacts/runs/*-vio` (lokal, gitignored);
