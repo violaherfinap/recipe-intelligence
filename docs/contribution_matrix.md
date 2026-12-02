@@ -11,7 +11,8 @@
 | 2 | B | B | 13 | ≈13 | Smoke B0/B1, evaluasi A2/B2/B3, pool v2, laporan | done |
 | 2 | C | C | 10 | ≈10 | Qrels v2 pass 1, evaluasi A1, handoff | done |
 | 2 | D | D | 13 | ≈16 (termasuk closeout) | Qrels v2 pass 2, adjudikasi, Gate 2, taxonomy, A1 v2, handoff | done |
-| 3 | C | Dhea | 13 | — | Dataset LoRA, training adapter, evaluasi B5 | in progress |
+| 3 | C | Dhea | 13 | — | Dataset LoRA v3, training adapter v3, evaluasi B5 (negative result) | done |
+| 3 | D | Vio | 13 | — | B4/B5 test-50 resmi, A3/A4/A6, 3 seed subset, reports, Gate 3 | done |
 
 `≈` berarti estimasi jam kerja, bukan timer otomatis. Nilai D mencakup
 2-3 jam closeout qrels v2, A1 v2, dan dokumentasi.
@@ -159,7 +160,7 @@
 | Gate 2 report | `reports/b2b3_dev.md`, `artifacts/runs/retrieval_b2_v2.json`, `retrieval_b3_v2.json` (lokal) | D |
 | Handoff | `docs/handoff/w2-d.md` | D |
 
-## Block C - Week 3 detail (in progress)
+## Block C - Week 3 detail
 
 | Item | Artefak | Owner |
 | --- | --- | --- |
@@ -172,3 +173,19 @@
 | Adapter + log | `train/adapter/`, `train/logs/` (lokal, gitignored) | Dhea |
 | Evaluasi B5 | `reports/b5_train65.md`, `reports/b5_test50.md` | Dhea |
 | Handoff | `docs/handoff/w3-c.md` | Dhea |
+| Dataset v3 + audit | `train/dataset_v3.jsonl`, `train/dataset_v3.sha256`, `reports/b5_dataset_v3.md` | Dhea |
+| Adapter v3 + package | `train/adapter_v3/` (lokal), `w3-c-adapter-v3/` (lokal) | Dhea |
+| B5 v3 eval | `reports/b5_train65.md`, `reports/b5_test50.md` | Dhea |
+
+## Block D - Week 3 detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| B4 test-50 resmi | `artifacts/runs/b4-test50-s1-vio/` (lokal), `reports/a3_test50.md` | Vio |
+| B5 test-50 | `artifacts/runs/b5-test50-s1-vio/` (lokal), `reports/b5_test50.md` | Vio |
+| A3 verifier off/on | `configs/a3_b4_verifier_off.yaml`, `reports/a3_test50.md` | Vio |
+| A4 efek adapter | `reports/a4_test50.md` (artefak B5, config identik) | Vio |
+| A6 fixed/adaptive | `configs/a6_fixed.yaml`, `configs/a6_adaptive.yaml`, `reports/a6_test50.md` | Vio |
+| 3 seed subset | `configs/b4_seed{2,3}.yaml`, `configs/b5_seed{2,3}.yaml`, `reports/seed_variance_test50.md` | Vio |
+| Analisis metrik | `artifacts/runs/analysis-test50-vio.json` (lokal) | Vio |
+| Handoff Stage 4 | `docs/handoff/w3-stage4-vio.md` | Vio |
