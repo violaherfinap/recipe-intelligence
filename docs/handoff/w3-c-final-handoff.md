@@ -1,24 +1,28 @@
 # Handoff Final C/Dhea - Week 3
 
 - **Owner:** C (Dhea)
-- **Tanggal:** 2026-11-29
-- **Branch:** `feat/w3-c-b5-diag`
+- **Tanggal awal:** 2026-11-29
+- **Update r2:** 2026-12-03
+- **Branch awal:** `feat/w3-c-b5-diag`
+- **Branch r2:** `feat/w3-integration`
 - **Commit dataset v3:** `1ed8a2d`
 - **Commit handoff awal:** `7df3601`
 - **Status:** **B5 negative result / candidate**, bukan final
 - **Drive adapter v3:** https://drive.google.com/drive/folders/1gNoqoRGDzvVmva9AVWvC6sXZybrGxCwl?usp=sharing
 
-> **Kalau hanya membuka satu file, file ini cukup.** Detail tambahan ada di
-> bagian 14, tetapi keputusan, hasil, artefak, dan langkah berikutnya sudah
-> lengkap di sini.
+> **Kalau hanya membuka satu file, file ini cukup.** Hasil final memakai era
+> **r2 / gate split**. Angka legacy tetap disimpan di `reports/b5_train65.md`
+> sebagai historis dan tidak boleh dicampur.
 
 ## 1. Ringkasan
 
 Adapter v2 gagal total: 65/65 abstain. Dataset v3 + adapter v3 memperbaiki
-non-abstain, tetapi **belum lebih baik dari B4**.
+non-abstain pada era legacy, tetapi pada era r2 B5 tetap **belum lebih baik
+dari B4**.
 
 Keputusan: **B4 menjadi baseline utama Week 3**. B5 v3 disimpan sebagai
-negative result/candidate, bukan final. **Test-50 belum dijalankan.**
+negative result/candidate, bukan final. **B5 test-50 r2 sudah dijalankan Vio;
+bukan untuk tuning.**
 
 ## 2. Status akhir
 
@@ -26,42 +30,54 @@ negative result/candidate, bukan final. **Test-50 belum dijalankan.**
 | --- | --- |
 | Dataset v3 | selesai, audit bersih |
 | Adapter v3 | selesai dilatih, candidate |
-| B5 train-65 v3 | selesai |
+| B5 train-65 r2 | selesai |
+| B5 test-50 r2 | selesai (Vio) |
 | B5 OOD 1824 v3 | belum |
-| B5 test-50 | belum, ditahan |
-| Report B5 train-65 | selesai |
-| Report B5 test-50 | belum |
+| Report B5 train-65 | selesai, termasuk era r2 |
+| Report B5 test-50 | selesai (Vio) |
 | Stage 1a diagnostic | selesai, negative |
 | Stage 1b adapter v3 | selesai, negative/candidate |
 | Acceptance Stage 1b | **FAIL** |
 
-## 3. Yang sudah dikerjakan
+## 3. Hasil final B5 train-65 r2
 
-### Stage 1a
-
-- `b5_rule` dan `b5_rule_nosuff`: **65/65 abstain**.
-- Adapter v2 selalu menghasilkan `no_recipe` / `out_of_period`.
-- Planner dan sufficiency bukan penyebab utama.
-- Report: `reports/b5_diagnostic_stage1a.md`.
-
-### Stage 1b
-
-- Dataset v3: 700 contoh, 9 kind, 6 template per kind.
-- Adapter v3 dilatih dari dataset v3.
-- B5 train-65 dijalankan untuk k10, k3, dan rule planner.
-- Hasil terbaik v3 tetap belum mengalahkan B4.
-- Report: `reports/b5_train65.md`.
-
-## 4. Hasil B5 train-65
+- **Config:** `configs/b4.yaml`, `configs/b5.yaml`,
+  `configs/b5_final.yaml`, `configs/b5_final_k3_r2.yaml`
+- **Gate:** `abstain.gate: split`, coverage threshold 0.20
+- **Tau / NLI / seed:** 0.17 / 0.5 / 1
+- **Data:** `benchmark/queries_train.jsonl` (65 query)
 
 | Config | Schema | Abstain | Non-abstain | Verification |
 | --- | ---: | ---: | ---: | ---: |
-| B4 baseline | 61/65 | 48/65 (73,8%) | 17 | 38 query, 17 supported |
-| B5 v3 k10 | 65/65 | 57/65 (87,7%) | 8 | 13 query, 9 supported |
-| B5 v3 k3 | 65/65 | **53/65 (81,5%)** | **12** | 19 query, 15 supported |
-| B5 v3 rule k10 | 65/65 | 59/65 (90,8%) | 6 | 13 query, 6 supported |
+| B4 r2 | 62/65 | 54/65 (83,1%) | **11** | 38 query, 11 supported, 18 refuted |
+| B5 v2 r2 | 65/65 | 65/65 (100%) | 0 | 0 |
+| B5 v3 k10 r2 | 65/65 | 61/65 (93,8%) | 4 | 11 query, 4 supported, 6 refuted |
+| B5 v3 k3 r2 | 65/65 | **59/65 (90,8%)** | **6** | 16 query, 6 supported, 3 refuted |
 
-B4 test-50 yang sudah ada: **39/50 abstain**. Tidak ada B5 test-50.
+Kesimpulan:
+
+- B5 v2 r2 tetap gagal total.
+- B5 v3 k3 r2 adalah varian B5 terbaik: 6 menjawab.
+- B4 r2 tetap lebih baik: 11 menjawab.
+- B5 v3 tetap negative/candidate; B4 tetap baseline utama.
+- `k3` adalah varian retrieval, bukan B5 utama.
+- Akurasi jawaban belum dihitung; metrik yang dilaporkan adalah schema,
+  abstain/non-abstain, dan verifikasi bukti.
+
+## 4. Hasil test-50 r2
+
+Dijalankan Vio setelah `w3-config-frozen-r2`; tidak dipakai untuk tuning.
+
+| Item | B4 r2 | B5 r2 |
+| --- | ---: | ---: |
+| Schema valid | 49/50 | 50/50 |
+| Abstain | 44/50 | 42/50 |
+| Menjawab | 6 | 8 |
+| R@10 | 0,4897 | 0,4021 |
+| nDCG@10 | 0,3883 | 0,3518 |
+
+B5 test-50 menjawab lebih banyak, tetapi retrieval B5 lebih rendah. Ini tidak
+mengubah keputusan bahwa B5 tetap kandidat/negative, bukan final.
 
 ## 5. Mengapa B5 v3 belum dipakai
 
@@ -72,13 +88,14 @@ B4 test-50 yang sudah ada: **39/50 abstain**. Tidak ada B5 test-50.
 - Planner masih bisa menghasilkan `"q"`.
 - Adapter salah memilih passage untuk duration/quantity.
 - `final_k: 3` hanya menurunkan abstain, bukan memperbaiki kebenaran jawaban.
+- B5 r2 masih kalah coverage dari B4 r2: 4/6 vs 11 jawaban.
 
 ## 6. Keputusan
 
 1. **B4 baseline utama.**
 2. **B5 v3 = negative result / candidate.**
 3. **Jangan freeze B5 final.**
-4. **Jangan test-50.**
+4. **Test-50 r2 sudah dijalankan Vio; jangan dipakai untuk tuning.**
 5. **Jangan klaim adapter v3 memperbaiki kualitas.**
 6. Retrain v3.1 hanya jika tim punya alasan baru.
 
@@ -133,71 +150,58 @@ Adapter hash harus sama dengan:
 
 Kalau hash tidak cocok: **jangan dipakai**.
 
-## 9. Config kandidat
+## 9. Config r2
 
 | File | SHA-256 | Catatan |
 | --- | --- | --- |
-| `configs/b5_final.yaml` | `369b5c2ab320a476b190a0ec734dff0f84bf4b06b27490a31d1ed90f1369d2ff` | v3, k10 |
-| `configs/b5_final_k3.yaml` | `3b41a50a8678b12250a916db2eedc3d1920f5159f122d3e2aba3fd0f60d667af` | v3, k3, varian terbaik |
-| `configs/b5_final_rule.yaml` | `5358349a7e8414358ae355858413fdc484606cefd2efad40d4e42b11c62788be` | v3, rule planner |
+| `configs/b4.yaml` | `744ea676662ad74e89b3ece8f5e5bbd1ed6b987ee686169369d42c186c6518e1` | B4 r2, tanpa adapter |
+| `configs/b5.yaml` | `704b2f21e81b40d8876e2c9cf2cc5e6c7e49ed703d9d5e03b37839e21973f725` | B5 v2 r2 |
+| `configs/b5_final.yaml` | `2ea650ffbac4adfb2d36bee9b7e18c06ca7885c92c79682b1a0417895c24fe47` | B5 v3 k10 r2 |
+| `configs/b5_final_k3_r2.yaml` | `d4e1b9d16fb1a0c629aa72d3d96bf12b36770582e504cd7b30b6e1ebfe017536` | B5 v3 k3 r2, varian |
 
-`b5_final_k3` adalah varian v3 terbaik, tetapi **tetap bukan final**.
-Jangan freeze config ini tanpa keputusan Lois.
+Era legacy:
 
-> **Koreksi Stage 3 (2026-11-30):** hash `configs/b5_final.yaml` berubah menjadi
-> `2ea650ffbac4adfb2d36bee9b7e18c06ca7885c92c79682b1a0417895c24fe47`
-> karena gate split + coverage 0,20. Hash `369b5c2a...` di atas adalah era
-> Stage 1/legacy. Adapter v3 sudah diverifikasi Lois (14/14 manifest OK).
+- `configs/b5_final.yaml` lama: `369b5c2ab320a476b190a0ec734dff0f84bf4b06b27490a31d1ed90f1369d2ff`
+- `configs/b5_final_k3.yaml`: `3b41a50a8678b12250a916db2eedc3d1920f5159f122d3e2aba3fd0f60d667af`
+- `configs/b5_final_rule.yaml`: `5358349a7e8414358ae355858413fdc484606cefd2efad40d4e42b11c62788be`
+
+Jangan mencampur angka legacy dan r2 dalam satu tabel.
 
 ## 10. Artefak
 
-| Artefak | Path | Status |
+| Artefak | Path | SHA-256 |
 | --- | --- | --- |
-| Dataset v3 | `train/dataset_v3.jsonl` | ada |
-| Hash dataset v3 | `train/dataset_v3.sha256` | ada |
-| Audit dataset v3 | `train/dataset_v3_audit.json` | ada |
-| Adapter v3 | `train/adapter_v3/` | lokal, gitignored |
-| Log v3 | `train/logs_v3/` | lokal, gitignored |
-| Package v3 | `w3-c-adapter-v3/` | lokal + Drive |
-| B5 v3 k10 | `artifacts/runs/b5-v3-train65/` | lokal |
-| B5 v3 k3 | `artifacts/runs/b5-v3-k3-train65/` | lokal |
-| B5 v3 rule | `artifacts/runs/b5-v3-rule-train65/` | lokal |
-| Report B5 | `reports/b5_train65.md` | ada |
-| Diagnostic 1a | `reports/b5_diagnostic_stage1a.md` | ada |
+| B5 v2 r2 results | `artifacts/runs/b5-train65-s1-r2-v2/results.jsonl` | `ff961fd4bb9545c3291ed426d812ed5e802a351963451b9c8f897720f54950c7` |
+| B5 v2 r2 summary | `artifacts/runs/b5-train65-s1-r2-v2/summary.json` | `8cff1ce1298729863098e092bd06cde68b8f8185c23ec5df880eb35da41bc3fd` |
+| B5 v3 k10 r2 results | `artifacts/runs/b5-train65-s1-r2-k10/results.jsonl` | `6ba647b032ad589dfbaae6c7ed5fdd942b7dac518611f6796acaa766af794616` |
+| B5 v3 k10 r2 summary | `artifacts/runs/b5-train65-s1-r2-k10/summary.json` | `6e48d2c150f641036d4c33ce35e2223d52a98f8f50ebcdcf388fffd2f7f6fd16` |
+| B5 v3 k3 r2 results | `artifacts/runs/b5-train65-s1-r2-k3/results.jsonl` | `115a1de22cab316e1deac85219f21c84788c7acb2625fd02e6dd4a3f476f45e3` |
+| B5 v3 k3 r2 summary | `artifacts/runs/b5-train65-s1-r2-k3/summary.json` | `6d82fd8d9cc0c40dc19fca4b07a40d8a7cfedd3a2c6a01f060c542891d770210` |
 
-## 11. Next per orang
+Legacy:
 
-### Anin (B) - Stage 2
+- `artifacts/runs/b5-v3-train65/`
+- `artifacts/runs/b5-v3-k3-train65/`
+- `artifacts/runs/b5-v3-rule-train65/`
 
-- Mulai Stage 2: verifier fix + sufficiency.
-- Branch: `feat/w3-b-stage2-anin` dari `a129e30` + cherry-pick `780a110`.
-- Unit test q099/q062.
-- B4 train-65 verifier-only.
-- Jangan test-50.
+B4 r2 memakai report `reports/b4_train65.md`; artefaknya tidak tersedia lokal
+di workspace ini. B4/B5 test-50 r2 ada di report Vio.
 
-### Lois (A) - Stage 3
+## 11. Status tim
 
-- Baca file ini sampai selesai.
-- Putuskan: **B4 baseline** atau **B5 v3 candidate**.
-- Jangan freeze B5 final jika v3 ditolak.
-- Kalau B4 dipilih, siapkan config final B4 dan tag.
-- Jangan test-50 sebelum keputusan.
-- Tag final hanya di `feat/w3-integration`.
-
-### Vio (D) - Stage 4
-
-- A3/A4/A6 dan B4/B5 test-50 hanya setelah freeze.
-- 3 seed subset.
-- Jangan test-50 sebelum config final.
-- Kalau B5 v3 tidak dipakai, jalankan B4 sebagai baseline utama.
-- Merge/tag final hanya di `feat/w3-integration` dengan approval Lois.
+- **Anin:** Stage 2 verifier fix selesai dan sudah masuk r2.
+- **Lois:** Stage 3 selesai; B4 r2 train-65 dan test-50 r2 sudah dijalankan.
+- **Vio:** Stage 4 selesai; B4/B5 test-50 r2, A3/A4/A6, dan seed variance sudah ada.
+- **Dhea:** B5 train-65 r2 selesai; dokumen sudah memakai angka r2, PPT menyusul.
 
 ## 12. Open decisions
 
 1. B4 baseline final atau B5 v3 candidate?
 2. Perlu v3.1 retrain atau tidak?
-3. Kapan test-50 dijalankan?
-4. Apakah B5 v3 tetap dikirim ke Vio sebagai candidate?
+3. Apakah B5 v3 tetap dikirim sebagai candidate?
+
+**Rekomendasi saat ini:** B4 baseline utama; B5 v3 kandidat/negative; tidak
+retrain tanpa bukti baru.
 
 ## 13. Acceptance Stage 1b
 
@@ -223,10 +227,10 @@ Jangan freeze config ini tanpa keputusan Lois.
 
 ## 15. Guardrail
 
-- Jangan test-50.
+- Jangan memakai test-50 untuk tuning.
+- Jangan mencampur angka legacy dan r2.
 - Jangan commit adapter/logs.
 - Jangan klaim B5 v3 final.
-- Jangan memakai test-50 untuk memilih config.
 - Jangan retrain tanpa keputusan tim.
 - Jangan merge branch pribadi ke `dev`/`main`.
 - Jangan pakai adapter jika hash tidak cocok.

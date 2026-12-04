@@ -137,8 +137,7 @@ Hash artefak:
   `SHA256SUMS.txt` cocok. Package lokal `w3-c-adapter-v3-...` di-gitignore.
 - `train/adapter_v3` tidak ada di repo. Vio tetap wajib mengunduh dari Drive
   dan memverifikasi ulang hash sebelum menjalankan B5.
-- B5 train-65 Dhea memakai gate legacy; B5 test-50 r2 memakai gate split.
-  Ini era mismatch dan harus dicatat sebagai known limitation.
+- B5 train-65 r2 sudah tersedia; B5 test-50 r2 tetap bukan untuk tuning.
 - `b5_final_k3.yaml` dan `b5_final_rule.yaml` historis; jangan dipakai untuk
   test-50.
 
@@ -195,7 +194,7 @@ uv run python tools/run_config.py --config configs/b5_final.yaml `
 - Test-50 hanya untuk angka final; jangan memilih parameter dari hasilnya.
 - Jangan mengubah tau, NLI threshold, gate, atau config setelah r2 tanpa tag baru.
 - Jangan memakai `b5_final_k3`/`b5_final_rule` untuk test-50.
-- Jangan mencampur era train-65 (legacy) dan test-50 B5 (split) tanpa label.
+- Jangan mencampur angka train-65 legacy dan r2 tanpa label.
 - Artefak `artifacts/runs/` gitignored; hasil run Lois tidak ikut Git.
 - Jangan merge branch pribadi langsung ke `dev`/`main`.
 
@@ -203,7 +202,7 @@ uv run python tools/run_config.py --config configs/b5_final.yaml `
 
 - Latensi antar-era tidak stabil karena mesin/beban; fokus pada retry dan
   himpunan jawaban.
-- B5 train-65 legacy vs test-50 split adalah era mismatch.
+- B5 train-65 r2 sudah tersedia; angka legacy tidak dicampur dengan r2.
 - Proxy false refusal memakai `relevance >= 1`, bukan label verdict klaim.
 - Spot-check `q051`/`q059`/`q085` manual, bukan label manusia baru.
 - Run test-50 r2 Lois dijalankan sekali; Vio tetap menjalankan run resmi dengan

@@ -1,9 +1,11 @@
 # Handoff Stage 1b - Dhea
 
 - **Tanggal:** 2026-11-29
+- **Update r2:** 2026-12-03
 - **Stage:** 1b (riset dataset/adapter v3)
 - **Owner:** C (Dhea)
-- **Branch:** `feat/w3-c-b5-diag`
+- **Branch awal:** `feat/w3-c-b5-diag`
+- **Branch r2:** `feat/w3-integration`
 - **Commit dataset v3:** `1ed8a2d`
 - **Commit handoff awal:** `7df3601`
 - **Status:** **NEGATIVE RESULT / candidate**, bukan final
@@ -16,9 +18,10 @@
 - Package adapter v3: `w3-c-adapter-v3/`
 - Config:
   - `configs/b5_final.yaml` (v3, k10)
-  - `configs/b5_final_k3.yaml` (v3, k3)
+  - `configs/b5_final_k3.yaml` (v3, k3 legacy)
+  - `configs/b5_final_k3_r2.yaml` (v3, k3 r2)
   - `configs/b5_final_rule.yaml` (v3, rule planner)
-- B5 train-65 untuk tiga varian
+- B5 train-65 untuk varian legacy dan r2
 - Report: `reports/b5_train65.md`
 
 ## Dataset v3
@@ -73,6 +76,28 @@ Jangan pakai adapter kalau hash tidak cocok.
 Kesimpulan: **v3 belum lebih baik dari B4**. `k3` hanya menurunkan abstain,
 bukan memperbaiki kebenaran jawaban.
 
+## Update r2 Stage 3
+
+Angka legacy di atas tidak boleh dicampur dengan era r2.
+
+| Config | Schema | Abstain | Non-abstain | Verifikasi |
+| --- | ---: | ---: | ---: | --- |
+| B4 r2 | 62/65 | 54/65 | **11** | 38 query, 11 supported, 18 refuted |
+| B5 v2 r2 | 65/65 | 65/65 | 0 | 0 |
+| B5 v3 k10 r2 | 65/65 | 61/65 | 4 | 11 query, 4 supported, 6 refuted |
+| B5 v3 k3 r2 | 65/65 | **59/65** | **6** | 16 query, 6 supported, 3 refuted |
+
+Kesimpulan r2:
+
+- B5 v2 r2 tetap gagal total.
+- B5 v3 k3 r2 varian B5 terbaik: 6 menjawab.
+- B4 r2 tetap lebih baik: 11 menjawab.
+- B5 v3 tetap **negative/candidate**; B4 tetap baseline utama.
+- `k3` adalah varian retrieval, bukan B5 utama.
+
+Detail dan artefak r2 ada di `reports/b5_train65.md` dan
+`docs/handoff/w3-c-final-handoff.md`.
+
 ## Acceptance Stage 1b
 
 - [x] Dataset v3 dibuat + audit
@@ -100,7 +125,7 @@ bukan memperbaiki kebenaran jawaban.
 - Pakai **B4 sebagai baseline utama**.
 - B5 v3 disimpan sebagai **negative result / candidate**.
 - Jangan freeze B5 sebagai final.
-- Jangan test-50.
+- Test-50 r2 sudah dijalankan Vio; jangan dipakai untuk tuning.
 - Kalau tim tetap mau B5, putuskan apakah:
   1. pakai B4,
   2. retrain v3.1,
@@ -111,5 +136,5 @@ bukan memperbaiki kebenaran jawaban.
 - [ ] baca `reports/b5_train65.md`
 - [ ] cek hash adapter + config
 - [ ] putuskan B4 baseline vs B5 v3 candidate
-- [ ] jangan test-50 sebelum keputusan
+- [ ] gunakan test-50 r2 hanya sebagai evaluasi, bukan tuning
 - [ ] catat keputusan di handoff Lois

@@ -110,8 +110,7 @@ uv run python tools/run_config.py --config configs/b5_final.yaml `
 ```
 
 - B5 adalah kandidat/negative result; jangan klaim final.
-- B5 train-65 Dhea memakai gate legacy; test-50 ini memakai gate split.
-  Catat era mismatch sebagai known limitation.
+- B5 train-65 r2 sudah tersedia; test-50 ini tetap bukan untuk tuning.
 - Jangan memakai `b5_final_k3`, `b5_final_rule`, `b5_rule*`, atau `b5_v3`.
 
 ### 4.3 A3 verifier off/on + repair
@@ -228,7 +227,7 @@ Syarat:
 
 ## 8. Guardrail
 
-- Jangan test-50 sebelum base r2 terverifikasi.
+- Base r2 sudah terverifikasi; test-50 hanya untuk evaluasi, bukan tuning.
 - Jangan tuning parameter dari hasil test-50.
 - Jangan memakai passage test/1824 untuk training atau few-shot.
 - Jangan commit adapter/logs.
@@ -240,7 +239,7 @@ Syarat:
 
 ## 9. Known limitations
 
-- B5 adalah kandidat/negative result; B5 train-65 legacy vs test-50 split.
+- B5 adalah kandidat/negative result; B5 train-65 r2 sudah tersedia, test-50 r2 bukan tuning.
 - B4 test-50 r2 Lois: proxy false refusal 33/39; latensi antar-run tidak stabil.
 - A3 citation gate T3 = accepted no-op.
 - A4/A6 membutuhkan keputusan config final sebelum run.

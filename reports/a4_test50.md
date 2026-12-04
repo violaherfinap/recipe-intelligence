@@ -76,7 +76,7 @@ penurunan retrieval dan residual temporal yang sama. B5/A4 tetap
 ## Known issues
 
 - A4 dan B5 identik; jangan menghitungnya sebagai dua eksperimen independen.
-- B5 train-65 legacy vs test-50 r2 gate split adalah era mismatch.
+- B5 train-65 r2 sudah tersedia; angka legacy tidak dicampur dengan test-50 r2.
 - Tidak ada label klaim manusia baru untuk jawaban B5; penilaian benar/salah
   di atas hanya untuk kasus yang bisa dibaca langsung dari teks.
 - Latensi antar-run tidak stabil.

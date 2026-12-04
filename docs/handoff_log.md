@@ -289,3 +289,16 @@ bagian **Rebuild di laptop lain**.
 - **Belum:** approval Lois, merge ke `feat/w3-integration`, tag `w3-test-s1`/`w3-gate3`, push.
 - **Blocker:** tidak ada blocker teknis; tag final menunggu approval Lois dan konfirmasi user.
 - **Lokal/gitignored:** semua `artifacts/runs/*-vio`, `analysis-test50-vio.json`, subset files, adapter.
+
+## Week 3 - Block C/Dhea - B5 r2 train-65 - 2026-12-03
+
+- **Branch:** `feat/w3-integration`; config r2 memakai `abstain.gate: split`, coverage 0.20, tau 0.17, NLI 0.5, seed 1.
+- **B4 r2:** schema 62/65, abstain 54/65, menjawab 11, verifikasi 38 query (11 supported / 18 refuted).
+- **B5 v2 r2:** schema 65/65, abstain 65/65, menjawab 0.
+- **B5 v3 k10 r2:** schema 65/65, abstain 61/65, menjawab 4, verifikasi 11 query (4 supported / 6 refuted).
+- **B5 v3 k3 r2:** schema 65/65, abstain 59/65, menjawab 6, verifikasi 16 query (6 supported / 3 refuted).
+- **Keputusan:** B5 tetap negative/candidate; B4 tetap baseline utama; `k3` adalah varian retrieval, bukan B5 utama; akurasi jawaban belum dihitung.
+- **Config:** `b4` `744ea676...`; `b5` `704b2f21...`; `b5_final` `2ea650ff...`; `b5_final_k3_r2` `d4e1b9d1...`.
+- **Artefak:** `artifacts/runs/b5-train65-s1-r2-{v2,k10,k3}/`; hash results/summary tercatat di `reports/b5_train65.md`.
+- **Report/handoff:** `reports/b5_train65.md`, `docs/handoff/w3-c-final-handoff.md`, `docs/handoff/w3-stage1b-dhea.md` diperbarui ke era r2.
+- **Catatan:** test-50 r2 sudah dijalankan Vio; bukan untuk tuning. Angka legacy tetap historis dan tidak dicampur.

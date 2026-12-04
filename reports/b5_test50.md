@@ -92,8 +92,8 @@ B5 menjawab 8 query: `q002`, `q008`, `q025`, `q026`, `q028`, `q031`, `q062`,
   berasal dari passage 1796 yang sama.
 - Semua 11 query no-evidence tetap abstain; tidak ada false confident verdict
   no-evidence di run ini.
-- B5 train-65 Dhea memakai gate legacy; run ini memakai gate split r2.
-  Perbedaan era adalah known limitation, bukan perbandingan langsung.
+- B5 train-65 r2 sudah tersedia (lihat `reports/b5_train65.md`); run ini
+  memakai gate split r2. Angka legacy tetap tidak dicampur dengan r2.
 - Latensi antar-run tidak stabil karena mesin/beban. Jangan menafsirkan selisih
   p50 sebagai efek adapter.
 - B5 tetap **kandidat / negative result**. Laporan ini tidak mengklaim adapter
