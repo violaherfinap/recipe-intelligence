@@ -178,6 +178,8 @@ def run_query(
     retriever: Retriever | None = None,
     generator: AnswerGenerator | None = None,
     verifier=None,
+    hits_override: list | None = None,
+    _agent_route: bool = True,
 ) -> dict:
     started = time.perf_counter()
     query_text = query_row["text"]
@@ -185,10 +187,23 @@ def run_query(
     as_of = query_row.get("as_of")
     filter_spec = query_row.get("filter")
 
+    if config.agent.enabled and _agent_route and hits_override is None:
+        from .b6 import run_agent_query
+
+        return run_agent_query(
+            config,
+            query_row,
+            retriever=retriever,
+            generator=generator,
+            verifier=verifier,
+        )
+
     hits = []
     plan_meta: dict | None = None
     retry_meta: dict | None = None
-    if config.retrieval.mode != "none":
+    if hits_override is not None:
+        hits = list(hits_override)
+    elif config.retrieval.mode != "none":
         retriever = retriever or Retriever(config.retrieval)
         hits, plan_meta = _retrieve_with_planner(
             retriever,

@@ -137,3 +137,19 @@ def test_other_configs_keep_legacy_gate():
     ):
         parsed = load_system_config(ROOT / f"{name}.yaml")
         assert parsed.abstain.gate == "legacy"
+
+def test_b4_b6_diff_is_agent_only():
+    assert diff_keys(config("b4"), config("b6")) == {"agent.enabled"}
+
+
+def test_b6_agent_off_matches_b6_except_agent_flag():
+    assert diff_keys(config("b6"), config("b6_agent_off")) == {"agent.enabled"}
+
+
+def test_b6_loads_agent_limits():
+    parsed = load_system_config(ROOT / "b6.yaml")
+    assert parsed.parent == "b4"
+    assert parsed.agent.enabled
+    assert parsed.agent.max_steps == 4
+    assert parsed.agent.max_tool_calls == 3
+    assert parsed.agent.max_context_tokens == 6000

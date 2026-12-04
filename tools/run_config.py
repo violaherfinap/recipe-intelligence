@@ -54,10 +54,24 @@ def summarize(rows: list[dict]) -> dict:
     by_slice: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         by_slice[row.get("slice", "unknown")].append(row)
-    return {
+    agents = [row["agent"] for row in rows if row.get("agent")]
+    summary = {
         "overall": block(rows),
         "per_slice": {name: block(items) for name, items in sorted(by_slice.items())},
     }
+    if agents:
+        summary["agent"] = {
+            "n": len(agents),
+            "tool_calls": sum(int(item.get("tool_calls") or 0) for item in agents),
+            "unsafe_calls": sum(1 for item in agents if item.get("unsafe_tool_call")),
+            "budget_overruns": sum(1 for item in agents if item.get("budget_overrun")),
+            "mean_tool_correctness": (
+                sum(float(item.get("tool_correctness") or 0.0) for item in agents)
+                / len(agents)
+            ),
+            "verified": sum(1 for item in agents if item.get("verified")),
+        }
+    return summary
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -97,6 +111,10 @@ def main(argv: list[str] | None = None) -> int:
 
         verifier = NliVerifier(config.verification.nli_model)
 
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    trace_path = args.out_dir / "trace.jsonl"
+    trace_path.unlink(missing_ok=True)
+
     rows: list[dict] = []
     for row in selected:
         result = run_query(
@@ -108,13 +126,22 @@ def main(argv: list[str] | None = None) -> int:
         )
         result["slice"] = row.get("slice")
         rows.append(result)
+        agent = result.get("agent") or {}
+        for event in agent.get("trace", []):
+            with trace_path.open("a", encoding="utf-8") as handle:
+                handle.write(
+                    json.dumps(
+                        {"query_id": row["query_id"], **event},
+                        ensure_ascii=False,
+                    )
+                    + "\n"
+                )
         print(
             f"{row['query_id']} schema_valid={result.get('schema_valid')} "
             f"latency_ms={result.get('latency_ms')}",
             flush=True,
         )
 
-    args.out_dir.mkdir(parents=True, exist_ok=True)
     results_path = args.out_dir / "results.jsonl"
     with results_path.open("w", encoding="utf-8") as handle:
         for row in rows:

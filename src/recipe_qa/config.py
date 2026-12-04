@@ -87,6 +87,11 @@ class RetryConfig(_Model):
 
 class AgentConfig(_Model):
     enabled: bool = False
+    mode: Literal["llm", "rule"] = "llm"
+    max_steps: int = 4
+    max_tool_calls: int = 3
+    max_context_tokens: int = 6000
+    max_invalid_args: int = 2
 
 
 class BudgetConfig(_Model):
