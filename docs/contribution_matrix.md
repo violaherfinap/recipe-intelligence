@@ -13,6 +13,7 @@
 | 2 | D | D | 13 | ≈16 (termasuk closeout) | Qrels v2 pass 2, adjudikasi, Gate 2, taxonomy, A1 v2, handoff | done |
 | 3 | C | Dhea | 13 | — | Dataset LoRA v3, training adapter v3, evaluasi B5 (negative result) | done |
 | 3 | D | Vio | 13 | — | B4/B5 test-50 resmi, A3/A4/A6, 3 seed subset, reports, Gate 3 | done |
+| 4 | B | Anin | 13 | — | Red-team 20 fixture, A7 2k vs 6k, audit fairness, handoff C | done |
 
 `≈` berarti estimasi jam kerja, bukan timer otomatis. Nilai D mencakup
 2-3 jam closeout qrels v2, A1 v2, dan dokumentasi.
@@ -189,3 +190,20 @@
 | 3 seed subset | `configs/b4_seed{2,3}.yaml`, `configs/b5_seed{2,3}.yaml`, `reports/seed_variance_test50.md` | Vio |
 | Analisis metrik | `artifacts/runs/analysis-test50-vio.json` (lokal) | Vio |
 | Handoff Stage 4 | `docs/handoff/w3-stage4-vio.md` | Vio |
+
+## Block B - Week 4 detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| 20 fixture red-team | `redteam/fixtures.jsonl`, `redteam/manifest.json` | Anin |
+| Korpus + index terisolasi | `redteam/corpus/`, `redteam/index/` (lokal) | Anin |
+| Fixture builder | `redteam/build_fixtures.py` | Anin |
+| Red-team harness | `redteam/run.py`, `redteam/results/` (lokal) | Anin |
+| Mitigasi keamanan | `src/recipe_qa/security.py`, `src/recipe_qa/pipeline/b6.py` | Anin |
+| Config mitigasi | `configs/b6_redteam.yaml` | Anin |
+| Config A7 | `configs/a7_ctx2k.yaml`, `configs/a7_ctx6k.yaml` | Anin |
+| Harness A7 | `tools/eval_a7.py`, `artifacts/runs/a7/` (lokal) | Anin |
+| Audit fairness | `tools/fairness_audit.py`, `reports/fairness_audit.md`, `.json` | Anin |
+| Laporan red-team/A7 | `reports/redteam.md`, `reports/a7_dev.md` | Anin |
+| Tests | `tests/unit/test_redteam_fixtures.py`, `test_redteam_guards.py`, `test_security.py`, `test_a7_config_equality.py`, `test_fairness_metrics.py` | Anin |
+| Handoff C | `docs/handoff/w4-b.md` | Anin |

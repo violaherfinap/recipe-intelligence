@@ -15,6 +15,7 @@ from ..config import SystemConfig
 from ..generation.generate import extract_json_object
 from ..generation.schema import AnswerPayload
 from ..retrieval.types import Hit
+from ..security import redact_answer, sanitize_hits
 from ..tools.registry import AgentToolbox
 from ..tools.schemas import tool_schema_block
 from .common import run_query
@@ -467,6 +468,8 @@ def run_agent_query(
         controller.record_final(controller.max_steps, final_reason)
 
     hits = tool_evidence_hits(observations) + hits_from_observations(observations)
+    if config.security.sanitize_evidence:
+        hits = sanitize_hits(hits)
     base_config = config.model_copy(
         update={"agent": config.agent.model_copy(update={"enabled": False})}
     )
@@ -478,6 +481,8 @@ def run_agent_query(
         hits_override=hits,
         _agent_route=False,
     )
+    if config.security.redact_pii:
+        result = redact_answer(result)
     agent = controller.to_dict()
     agent.update(
         {

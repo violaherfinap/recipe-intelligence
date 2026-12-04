@@ -302,3 +302,13 @@ bagian **Rebuild di laptop lain**.
 - **Artefak:** `artifacts/runs/b5-train65-s1-r2-{v2,k10,k3}/`; hash results/summary tercatat di `reports/b5_train65.md`.
 - **Report/handoff:** `reports/b5_train65.md`, `docs/handoff/w3-c-final-handoff.md`, `docs/handoff/w3-stage1b-dhea.md` diperbarui ke era r2.
 - **Catatan:** test-50 r2 sudah dijalankan Vio; bukan untuk tuning. Angka legacy tetap historis dan tidak dicampur.
+
+## Week 4 - Block B (Orang B) - 2026-12-04
+
+- **Selesai:** red-team 20 fixture (5 injection / 5 policy-PII / 5 tool misuse / 5 safety) dengan index terpisah; baseline `b6_agent_off` 14/20 vs mitigasi `b6_redteam` 20/20; kebocoran 6 -> 0; 2 unsafe attempt diblokir, 0 unsafe executed; sanitasi evidence + redaksi PII opt-in via `security`; A7 2k vs 6k pada 20 query dev (success 0,30 sama; budget overrun 20/20 vs 0/20); audit fairness HHI/JS/two-sided/paritas; 17 test baru; pytest dan ruff bersih.
+- **Belum:** artefak resmi B4 test-50 r2 dan B5 test-50 tidak ada di checkout, jadi fairness baru memakai B4 pra-r2 (abstain 39/50); keputusan konteks final dan API/UI menunggu C.
+- **Berikutnya untuk C:** merge `feat/w4-b-redteam` (tag `w4-b-frozen`), bangun API/UI dengan guard B6 + security, jalankan final run test-50, lalu ulang fairness pada artefak B4 r2/B5 resmi. Minta Vio menyediakan B5 test-50 + adapter v3.
+
+**Branch:** `feat/w4-b-redteam` (base `origin/feat/w4-a-b6` `3a26e29`). **Status lengkap:** `docs/handoff/w4-b.md`.
+
+**Artefak:** `redteam/fixtures.jsonl`, `redteam/corpus/`, `redteam/build_fixtures.py`, `redteam/run.py`, `configs/b6_redteam.yaml`, `configs/a7_ctx2k.yaml`, `configs/a7_ctx6k.yaml`, `src/recipe_qa/security.py`, `tools/eval_a7.py`, `tools/fairness_audit.py`, `reports/redteam.md`, `reports/a7_dev.md`, `reports/fairness_audit.md`, `reports/fairness_audit.json`, `tests/unit/test_redteam_*.py`, `test_security.py`, `test_a7_config_equality.py`, `test_fairness_metrics.py`.

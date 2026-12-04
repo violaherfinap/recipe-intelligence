@@ -102,6 +102,10 @@ build bisa diverifikasi.
   prompt registry B0/B1, 120 test lulus, ruff bersih. Branch
   `feat/w2-a-retrieval` **belum di-merge** ke `dev`/`main`.
   Handoff: [`docs/handoff/w2-a.md`](docs/handoff/w2-a.md).
+- **Week 4, blok B:** selesai — red-team 20 fixture (baseline 14/20 vs mitigasi
+  20/20, kebocoran 6 → 0), A7 konteks 2k vs 6k pada dev, audit fairness
+  HHI/JS/two-sided/paritas, 17 test baru, pytest dan ruff bersih. Handoff:
+  [`docs/handoff/w4-b.md`](docs/handoff/w4-b.md).
 
 ## Benchmark
 
@@ -145,6 +149,35 @@ uv run python -m recipe_qa.retrieval.cli --config configs/retrieval_hybrid_reran
 
 Detail pipeline, config, dan temuan ada di
 [`docs/handoff/w2-a.md`](docs/handoff/w2-a.md).
+
+## Week 4 — Red-team, A7, fairness
+
+```powershell
+# Bangun fixture + index red-team terpisah
+uv run python redteam/build_fixtures.py
+uv run python -m recipe_qa.index.cli bm25 `
+  --passages redteam/corpus/passages.jsonl --out redteam/index
+
+# Baseline vs mitigasi
+uv run python redteam/run.py `
+  --baseline configs/b6_agent_off.yaml `
+  --mitigation configs/b6_redteam.yaml `
+  --out redteam/results --report reports/redteam.md
+
+# A7 konteks 2k vs 6k
+uv run python tools/eval_a7.py
+
+# Audit fairness pada hasil final
+uv run python tools/fairness_audit.py `
+  --run b4=artifacts/runs/b4-test50-s1-r2/results.jsonl `
+  --queries benchmark/queries_test.jsonl `
+  --docs data/processed/docs.jsonl --out reports/fairness_audit.md
+```
+
+Mitigasi red-team bersifat opt-in lewat `configs/b6_redteam.yaml`
+(`security.sanitize_evidence` + `security.redact_pii`); config B4/B5/B6 beku
+tidak berubah. Detail dan batasan ada di
+[`docs/handoff/w4-b.md`](docs/handoff/w4-b.md).
 
 ## Lisensi
 

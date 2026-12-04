@@ -25,6 +25,10 @@ artifacts/cache/
 !data/processed/source_register.csv
 !data/processed/dedup_log.jsonl
 
+# Week 4 red-team local artifacts (index/results are rebuildable, not committed)
+/redteam/index/
+/redteam/results/
+
 # Local presentation artifacts (not committed)
 /docs/presentasi/
 

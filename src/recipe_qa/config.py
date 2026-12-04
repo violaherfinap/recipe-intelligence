@@ -98,6 +98,13 @@ class BudgetConfig(_Model):
     context_tokens: int = 2000
 
 
+class SecurityConfig(_Model):
+    """Optional hardening used by the red-team mitigation run."""
+
+    sanitize_evidence: bool = False
+    redact_pii: bool = False
+
+
 class SystemConfig(_Model):
     id: str
     parent: str | None = None
@@ -110,6 +117,7 @@ class SystemConfig(_Model):
     retry: RetryConfig = Field(default_factory=RetryConfig)
     agent: AgentConfig = Field(default_factory=AgentConfig)
     budget: BudgetConfig = Field(default_factory=BudgetConfig)
+    security: SecurityConfig = Field(default_factory=SecurityConfig)
 
 
 class RetrievalExperimentConfig(_Model):

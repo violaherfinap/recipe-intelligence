@@ -4,7 +4,16 @@ Dokumen sumber (tidak diubah): [`spek.md`](../spek.md),
 [`RENCANA_LENGKAP.md`](../RENCANA_LENGKAP.md),
 [`RENCANA_MINGGUAN.md`](../RENCANA_MINGGUAN.md).
 
-## Week 3 (aktif)
+## Week 4 (aktif)
+
+| Kebutuhan | Dokumen |
+| --- | --- |
+| Handoff B → C | [`handoff/w4-b.md`](handoff/w4-b.md) |
+| Laporan red-team | [`../reports/redteam.md`](../reports/redteam.md) |
+| Laporan A7 (2k vs 6k) | [`../reports/a7_dev.md`](../reports/a7_dev.md) |
+| Audit fairness | [`../reports/fairness_audit.md`](../reports/fairness_audit.md) |
+
+## Week 3 (arsip)
 
 | Kebutuhan | Dokumen |
 | --- | --- |
