@@ -6,8 +6,8 @@ Queries were selected before the run; no post-hoc test tuning is allowed.
 
 ## Run metadata
 
-- Commit: `ae65f9a06c3ac6fa9206c6674f3d9d0768b97d6f`
-- Freeze tag: `None`
+- Commit: `1d039e2f9bb7574c03297d8d3f3c12eebb7f6f35`
+- Freeze tag: `w4-a-b6-config-frozen`
 - Agent-on config SHA-256: `2b13eab701a8518f31ae11433044e09ce6b4930445161b1bb530ccb54ca11c82`
 - Agent-off config SHA-256: `cd0947cd3efe4e05f9573b1c2d6ebb8bebf7b43ede1bdf3b562ec2229e2ed19b`
 - Agent prompt SHA-256: `aef970a3ac032ed6c7048338ceab4e809e4e4fb62ba9f2ba2623d53011a79a25`
@@ -24,9 +24,9 @@ Queries were selected before the run; no post-hoc test tuning is allowed.
 | unsafe_call_rate | n/a | 0.0000 |
 | budget_overrun_rate | n/a | 0.0000 |
 | mean_tool_calls | n/a | 1.6500 |
-| latency_p50_ms | 57172.0700 | 45957.4900 |
-| latency_p95_ms | 161219.0200 | 81455.0300 |
-| latency_mean_ms | 72135.8410 | 54752.9315 |
+| latency_p50_ms | 58808.2500 | 56157.6700 |
+| latency_p95_ms | 198457.6900 | 69265.2800 |
+| latency_mean_ms | 69021.7325 | 52493.2280 |
 
 ## Decision
 
