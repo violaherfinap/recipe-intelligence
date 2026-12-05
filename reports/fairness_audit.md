@@ -1,5 +1,10 @@
 # Fairness audit
 
+> **Status Week 4 C:** hasil di bawah masih memakai artefak B4 pra-r2. Rerun
+> final dengan B4 r2 dan B5 test-50 resmi belum dilakukan karena artefak
+> results-nya tidak tersedia di checkout ini. Jangan memakai angka ini sebagai
+> klaim fairness final.
+
 - Dokumen korpus: 5605
 - Query: 50
 - Metrik bersifat deskriptif; bukan bukti sistem bebas bias.

@@ -106,6 +106,15 @@ build bisa diverifikasi.
   20/20, kebocoran 6 → 0), A7 konteks 2k vs 6k pada dev, audit fairness
   HHI/JS/two-sided/paritas, 17 test baru, pytest dan ruff bersih. Handoff:
   [`docs/handoff/w4-b.md`](docs/handoff/w4-b.md).
+- **Week 4, blok C:** selesai dengan deviasi — FastAPI `/health`/`/configs`/
+  `/benchmark`/`/ask`, Streamlit UI v2 (font self-hosted, chat compact,
+  pagination evidence, history 20 pesan, tab Configs & Benchmark), fallback 5
+  skenario, B6 final test-50 (schema 49/50, abstain 41/50, 9 menjawab, 0 unsafe
+  call, 0 budget overrun), keputusan A7 6k. 327 test lulus; ruff bersih. Final
+  run 7×115 belum dijalankan penuh (baru B6 × 50 yang punya artefak lokal;
+  B0-B5 memakai report resmi); runner reproducible ada di
+  `tools/final_run.py`. Fairness r2 menunggu artefak B4/B5 resmi. Handoff:
+  [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
 
 ## Benchmark
 
@@ -170,6 +179,7 @@ uv run python tools/eval_a7.py
 # Audit fairness pada hasil final
 uv run python tools/fairness_audit.py `
   --run b4=artifacts/runs/b4-test50-s1-r2/results.jsonl `
+  --run b5=artifacts/runs/b5-test50-s1-vio/results.jsonl `
   --queries benchmark/queries_test.jsonl `
   --docs data/processed/docs.jsonl --out reports/fairness_audit.md
 ```
@@ -178,6 +188,47 @@ Mitigasi red-team bersifat opt-in lewat `configs/b6_redteam.yaml`
 (`security.sanitize_evidence` + `security.redact_pii`); config B4/B5/B6 beku
 tidak berubah. Detail dan batasan ada di
 [`docs/handoff/w4-b.md`](docs/handoff/w4-b.md).
+
+## Week 4 — Serving API dan UI
+
+```powershell
+# API
+uv run uvicorn app.api:app --host 127.0.0.1 --port 8000
+# atau
+.\scripts\tasks.ps1 api
+
+# UI
+uv run python -m streamlit run app/ui.py
+# atau
+.\scripts\tasks.ps1 ui
+```
+
+Default endpoint publik memakai `configs/b6_redteam.yaml` (sanitasi evidence +
+redaksi PII). Endpoint: `GET /health`, `GET /ready`, `GET /configs`,
+`GET /benchmark`, `POST /ask`. Default timeout request 360 detik.
+
+UI berjalan di `http://localhost:8501`; tab **Chat** dan **Configs &
+Benchmark**, sidebar default terbuka, thread bot (header `Recipe Intelligence`,
+bubble berekor, composer pill yang selalu terlihat), mode B6 Guarded/B6 Agent
+off/B5 LoRA, evidence 3 kartu per halaman, history 20 pesan, trace/raw di
+expander, serta font self-hosted (Cormorant Garamond, Source Sans 3, IBM Plex
+Mono). UI memakai API untuk metadata dan
+`/ask` bila API hidup; bila mati, banner muncul dan service lokal dipakai.
+Screenshot ada di [`docs/screenshots/`](docs/screenshots/).
+
+Matriks final (7 config; default 115 query) **belum dijalankan penuh** karena
+biaya CPU. Runner-nya sudah tersedia; tambahkan `--limit` untuk smoke:
+
+```powershell
+uv run python tools/final_run.py
+# smoke cepat pada 50 query test
+uv run python tools/final_run.py --queries benchmark/queries_test.jsonl `
+  --out artifacts/runs/final50
+```
+
+Detail, fallback, dan batasan ada di
+[`docs/handoff/w4-c.md`](docs/handoff/w4-c.md) serta
+[`reports/serving.md`](reports/serving.md).
 
 ## Lisensi
 

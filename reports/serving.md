@@ -1,0 +1,248 @@
+# Week 4 C - Serving API, UI, dan Fallback
+
+- **Tanggal:** 2026-12-05
+- **Owner:** C (Dhea)
+- **Branch:** `feat/w4-c-serving`
+- **Base:** `feat/w4-b-redteam` (`289884e`)
+
+## Ringkasan
+
+Blok C menambahkan layer serving di atas pipeline B6:
+
+- FastAPI: `/health`, `/configs`, `/ask`
+- Streamlit UI: pilih config, tanya, lihat jawaban, claims, evidence, trace
+- Fallback eksplisit untuk lima kondisi gagal
+- Smoke test API dan unit test fallback
+
+Default endpoint publik memakai `configs/b6_redteam.yaml` dengan sanitasi
+evidence dan redaksi PII aktif.
+
+## File
+
+| File | Isi |
+| --- | --- |
+| `app/api.py` | FastAPI app dan endpoint |
+| `app/service.py` | lazy loader retriever/generator/verifier + fallback |
+| `app/fallback.py` | helper fallback schema-valid |
+| `app/ui.py` | Streamlit UI chat + landing, tab Configs & Benchmark |
+| `app/theme.py` | tema, font self-hosted, bubble compact, tabel benchmark |
+| `app/benchmark.py` | tabel B0-B6 + metadata mode (dipakai API dan UI) |
+| `app/static/fonts/` | woff2 Cormorant Garamond, Source Sans 3, IBM Plex Mono |
+| `tools/final_run.py` | runner matriks final + manifest hash |
+| `tests/integration/test_api_smoke.py` | smoke API dengan stub pipeline |
+| `tests/unit/test_app_fallback.py` | unit fallback |
+| `tests/unit/test_serving_service.py` | timeout, adapter, retriever/verifier, schema, tool warning |
+| `tests/unit/test_ui_helpers.py` | pagination history menjaga batas pesan user |
+
+## API
+
+Jalankan:
+
+```powershell
+uv run uvicorn app.api:app --host 127.0.0.1 --port 8000
+```
+
+Atau:
+
+```powershell
+.\scripts\tasks.ps1 api
+```
+
+Endpoint:
+
+### `GET /health`
+
+Contoh respons:
+
+```json
+{
+  "status": "ok",
+  "service": "recipe-intelligence",
+  "default_config": "b6_redteam",
+  "configs": 10
+}
+```
+
+### `GET /ready`
+
+Mengembalikan `200` dengan jumlah config yang berhasil dimuat, atau `503` bila
+tidak ada config yang bisa dimuat.
+
+### `GET /configs`
+
+Mengembalikan allowlist config. Path config arbitrer ditolak. Tiap item memuat
+`retrieval` (mode, chunking, rerank, final_k), `verification` (enabled, model),
+`abstain`, `budget`, dan `security` sehingga UI tidak perlu menebak komponen.
+
+### `GET /benchmark`
+
+Mengembalikan tabel B0-B6 test-50 (`schema_valid`, `abstain`, `answered`,
+provenance report/lokal), catatan “menjawab ≠ benar”, dan provenance. Sumber
+tunggalnya `app/benchmark.py`, dipakai juga saat API mati.
+
+### `POST /ask`
+
+Request:
+
+```json
+{
+  "question": "How long is the 1796 cheap seed cake baked?",
+  "config_id": "b6_redteam",
+  "query_id": "adhoc",
+  "as_of": 1796,
+  "filters": null,
+  "timeout_s": 360
+}
+```
+
+Default `timeout_s` adalah 360 detik. Nilai ini di atas p95 B6 test-50
+(~320 detik), tetapi ekor multi-hop masih bisa melewatinya (~680 detik);
+naikkan sampai 600 detik bila perlu.
+
+Respons memuat:
+
+- `answer`
+- `claims` + verdict
+- `retrieved` evidence
+- `agent.trace`
+- `schema_valid`
+- `latency_ms`
+- `fallback`/`warnings` jika ada
+
+Config tidak dikenal → `400`. Question kosong → `422`.
+
+## UI
+
+Jalankan:
+
+```powershell
+uv run python -m streamlit run app/ui.py
+```
+
+Atau:
+
+```powershell
+.\scripts\tasks.ps1 ui
+```
+
+UI menampilkan:
+
+- landing page editorial (hero image, floating nav, search, stats, features)
+- tab **Chat** dan **Configs & Benchmark**
+- mode utama **B6 Guarded / B6 Agent off / B5 LoRA** di sidebar; B0-B4 hanya di
+  expander **Advanced (B0-B4)**
+- thread chat: label `Kamu`, header bot `Recipe Intelligence` + status online +
+  pill mode + timestamp, bubble assistant dengan ekor, dan composer pill yang
+  selalu terlihat di bawah viewport
+- sidebar default terbuka; label mode/Advanced dibuat satu baris agar tidak
+  pecah di lebar 300 px
+- satu baris fakta per pesan: schema, jumlah retrieved/klaim, latency, dan
+  `via API`/`via lokal`
+- jawaban/abstain ringkas; 4 stat card lama dihapus
+- claims sebagai baris pill compact (verdict + as_of + jumlah bukti)
+- evidence **3 kartu per halaman** dengan `← Sebelumnya`, `Berikutnya →`, dan
+  `Lihat semua (N)`; halaman disimpan per pesan
+- riwayat **20 pesan** terakhir dengan tombol `Muat N pesan sebelumnya`
+  (window digeser agar tidak memotong pasangan user/assistant)
+- trace agent dan raw response di dalam expander
+- fallback/warning
+- tabel B0-B6: retrieval, verifier, agent, schema, abstain, menjawab, dan
+  provenance report/lokal, plus peringatan **menjawab ≠ benar**
+
+Font sekarang self-hosted di `app/static/fonts/`: **Cormorant Garamond** untuk
+display, **Source Sans 3** untuk body/UI, dan **IBM Plex Mono** untuk label
+teknis. Tidak ada lagi `@import` Google Fonts.
+
+Metadata config/benchmark diambil dari API (`/configs`, `/benchmark`) memakai
+`httpx`. Bila API hidup, `/ask` juga dikirim ke API; bila API mati, UI
+menampilkan banner dan memakai service lokal. Respons live menampilkan status
+bertahap dan timer; tombol “Lihat contoh instan” menampilkan contoh rice bread
+tanpa memanggil model.
+
+Screenshot UI terbaru:
+
+![Chat compact dan pagination](../docs/screenshots/ui_answer.png)
+
+![Tab Configs & Benchmark](../docs/screenshots/ui_benchmark.png)
+
+![Evidence dan trace](../docs/screenshots/ui_evidence_trace.png)
+
+![Landing page](../docs/screenshots/ui_landing.png)
+
+![Chat mobile](../docs/screenshots/ui_chat_mobile.png)
+
+![Landing mobile](../docs/screenshots/ui_landing_mobile.png)
+
+Screenshot diambil dengan API hidup pada `127.0.0.1:8000`; screenshot lama yang
+menampilkan timeout 120 detik sudah diganti (UI memakai timeout 360 detik).
+
+Validasi live di UI: pertanyaan `q008` (rice bread 1824) selesai dalam
+**124,5 detik**, menjawab “Six ounces of rice”, 5 retrieved passage, 1 claim
+SUPPORTED, dan 3 tool call. Ini membuktikan UI + pipeline berjalan, bukan hanya
+demo.
+
+## Analisis jawaban dan abstain
+
+Final B6 test-50 mencatat 9 jawaban schema-valid, tetapi spot-check manual
+menunjukkan **7/9 plausibel**: `q002` memakai passage roast veal (salah resep)
+dan `q056` tidak menjawab “dua resep”. Detail ada di
+[`reports/final_test50.md`](final_test50.md).
+
+Abstain 41/50 terdiri dari 40 `not_specified` dan 1 `format_error`. Tidak ada
+`no_recipe` karena retrieval selalu mengembalikan hit; jalur retrieval kosong
+tetap diuji di unit test.
+
+Latency B6: p50 **110 detik**, p95 **320 detik**, mean 147 detik; mean token
+agent 3.562 dan maksimum 5.703 dari budget 6.000. Ekor multi-hop p95 mencapai
+**680 detik**, di atas timeout UI 360 detik dan batas API 600 detik.
+
+## Fallback
+
+| Kondisi | Perilaku |
+| --- | --- |
+| Retrieval kosong | abstain `no_recipe` (pipeline, ditegakkan juga di service) |
+| Timeout > `timeout_s` | abstain `format_error` + flag timeout |
+| Adapter gagal load | coba base model + `adapter_error=true` |
+| Retriever gagal load | fallback `retriever_error` |
+| Verifier gagal load | fallback `verifier_error` |
+| Tool error | lanjut + warning |
+| Schema invalid setelah repair | abstain `format_error`, evidence/trace tetap disimpan |
+
+## Test dan validasi
+
+```powershell
+uv run pytest -q
+uv run ruff check src tests tools redteam app
+```
+
+Status:
+
+- Full suite lulus (**327 test**), termasuk smoke `/benchmark` dan pagination
+  history.
+- Ruff bersih (`uv run ruff check src tests tools redteam app`).
+- Smoke API dengan stub pipeline lulus.
+- `/health`, `/configs`, `/benchmark`, dan `/ask` dengan service asli/stub
+  lulus.
+- Fallback lima skenario tercakup unit test, termasuk retrieval kosong,
+  retriever gagal, verifier gagal, dan schema invalid yang tetap menyimpan
+  evidence/trace.
+- B6 final test-50 dijalankan terpisah: lihat `reports/final_test50.md`.
+- Verifikasi visual desktop + mobile: chat, pagination evidence, trace, tab
+  benchmark, landing. Final run 7×115 tetap **belum** dijalankan.
+
+## Batasan
+
+- Model dimuat lazy; request pertama akan lambat.
+- Timeout membatasi respons API, tetapi thread generation yang sedang berjalan
+  tidak bisa dibunuh paksa di Python.
+- Screenshot UI diambil dari mode demo, bukan request model live. Jalur
+  `UI → API /ask` sudah diimplementasikan dengan fallback service lokal, tetapi
+  belum diuji dengan request model live pada sesi ini (biaya CPU).
+- Tabel benchmark adalah ringkasan test-50, bukan evaluasi baru; angka B0-B5
+  tetap berasal dari report resmi, bukan run ulang.
+- Rencana awal final run adalah 7 config × 115 query. Yang tersedia lokal baru
+  B6 × 50; B0-B5 test-50 memakai report resmi karena artefaknya tidak ada.
+  Ini deviasi yang harus disebut saat demo.
+- A7 test-50 terpisah tidak dijalankan; keputusan 6k memakai A7 dev + B6 final.
+- Fairness audit r2 belum dijalankan ulang karena artefak B4/B5 r2 tidak ada
+  lokal.

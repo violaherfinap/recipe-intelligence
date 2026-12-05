@@ -312,3 +312,36 @@ bagian **Rebuild di laptop lain**.
 **Branch:** `feat/w4-b-redteam` (base `origin/feat/w4-a-b6` `3a26e29`). **Status lengkap:** `docs/handoff/w4-b.md`.
 
 **Artefak:** `redteam/fixtures.jsonl`, `redteam/corpus/`, `redteam/build_fixtures.py`, `redteam/run.py`, `configs/b6_redteam.yaml`, `configs/a7_ctx2k.yaml`, `configs/a7_ctx6k.yaml`, `src/recipe_qa/security.py`, `tools/eval_a7.py`, `tools/fairness_audit.py`, `reports/redteam.md`, `reports/a7_dev.md`, `reports/fairness_audit.md`, `reports/fairness_audit.json`, `tests/unit/test_redteam_*.py`, `test_security.py`, `test_a7_config_equality.py`, `test_fairness_metrics.py`.
+
+## Week 4 - Block C (Orang C) - 2026-12-05
+
+- **Branch:** `feat/w4-c-serving`, base `origin/feat/w4-b-redteam` (`289884e`, tag `w4-b-frozen`).
+- **Serving:** FastAPI `/health`, `/ready`, `/configs`, `/ask`; Streamlit UI chat; default publik `b6_redteam` dengan sanitasi evidence + redaksi PII; config allowlist.
+- **Fallback:** retrieval kosong `no_recipe`; timeout `format_error`; adapter gagal -> base model + `adapter_error`; tool error -> warning; schema invalid -> `format_error`.
+- **Tests:** 323 test lulus; `ruff` bersih; API smoke dengan stub lulus; `/health`/`/ready`/`/configs` service asli lulus; test timeout/adapter/retriever/verifier/schema/tool warning lulus.
+- **B6 final test-50:** schema 49/50, abstain 41/50, menjawab 9 (spot-check 7/9 plausibel; q002 salah resep, q056 bukan jawaban), verification 29 (9 supported / 10 refuted), 71 tool call, 0 unsafe, 0 budget overrun, mean tool correctness 0,9733, p50 110.208,76 ms, p95 319.736,84 ms; `q041` format error.
+- **A7 final:** pilih 6k; A7 dev 2k overrun 20/20 vs 6k 0/20; B6 final 0/50 overrun. A7 test-50 terpisah tidak dijalankan (deviasi).
+- **Final test-50:** B0 47/50, B1 47/50, B2 50/50, B3 43/50, B4 r2 49/50, B5 r2 50/50, B6 49/50 schema valid. B0-B5 memakai report resmi karena artefak lokal tidak ada.
+- **Screenshot:** `docs/screenshots/ui_answer.png`, `ui_evidence_trace.png`, `ui_form.png`, `ui_landing.png` sudah diperbarui dari UI mode demo.
+- **Belum/blocker:** final run 7×115 baru B6 × 50 yang punya artefak lokal (runner: `tools/final_run.py`); fairness r2 belum dijalankan ulang karena hasil B4 r2/B5 official tidak tersedia lokal.
+- **Handoff:** `docs/handoff/w4-c.md`; report `reports/serving.md`, `reports/final_test50.md`, `reports/a7_final.md`.
+- **Artefak lokal:** `artifacts/runs/final/b6-test50-s1/` dan `artifacts/runs/final/manifest.json` (gitignored).
+
+## Week 4 - Block C/UI v2 (Orang C) - 2026-12-05
+
+- **Font:** Cormorant Garamond (display), Source Sans 3 (body/UI), IBM Plex Mono (label teknis); woff2 self-hosted di `app/static/fonts/`, `@import` Google Fonts dihapus.
+- **Chat compact:** 4 stat card diganti satu baris meta (mode, timestamp, schema, retrieved, klaim, latency, via API/lokal); claims jadi baris pill; evidence 3 kartu per halaman + `Lihat semua`; history 20 pesan + `Muat sebelumnya`; trace/raw di expander.
+- **Chat bot look:** sidebar default terbuka (tidak lagi collapse otomatis), label sidebar tidak pecah; thread dengan label `Kamu`, header bot `Recipe Intelligence` + status/mode/timestamp, bubble assistant berekor, dan composer pill fixed di bawah viewport.
+- **Tab Configs & Benchmark:** tabel B0-B6 (retrieval, verifier, agent, schema, abstain, menjawab, provenance), peringatan `menjawab != benar`; mode utama B6 Guarded/B6 Agent off/B5 LoRA, B0-B4 di Advanced.
+- **API:** tambah `/benchmark`; `/configs` memuat metadata retrieval/verification/abstain/budget. UI memakai `httpx` untuk metadata dan `/ask` bila API hidup; banner + service lokal bila API mati.
+- **Verifikasi:** 327 test lulus; ruff bersih; screenshot desktop/mobile diperbarui (`ui_answer`, `ui_benchmark`, `ui_evidence_trace`, `ui_landing`, `ui_chat_mobile`, `ui_landing_mobile`, `ui_form`).
+- **Tetap ditunda:** final run 7x115; belum ada commit.
+
+## Week 3 - OOD 1824 v3 (Orang C) - 2026-12-06
+
+- **Definisi:** 12 query train-65 + 10 query test-50 yang menyebut 1824 = 22 query; 1824 tidak ada di dataset training.
+- **B5 k10:** schema 22/22, abstain 21, menjawab 1 (`q008`); test subset 10 query mereproduksi hasil resmi (1 dijawab, 9 abstain).
+- **B5 k3:** hanya 12 query dev, schema 12/12, abstain 11, menjawab 1 (`q040`, salah); tidak dijalankan di test-50.
+- **Artefak:** `reports/b5_ood1824.md`, `tools/ood_1824.py`, `artifacts/runs/ood1824/` (gitignored).
+- **Catatan:** schema valid bukan kualitas jawaban; B4 OOD tidak dihitung karena artefak B4 r2 train-65 tidak ada lokal.
+- **Spot-check test-50:** 8 jawaban B5 dibandingkan gold; 4/8 isi benar (1 tidak ringkas), 4/8 salah (`q025`, `q026`, `q062`, `q063`). `q025` gold rank 7, `q026` gold miss top 10. Detail: `reports/b5_answer_quality_test50.md`.
