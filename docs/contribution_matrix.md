@@ -177,6 +177,8 @@
 | Dataset v3 + audit | `train/dataset_v3.jsonl`, `train/dataset_v3.sha256`, `reports/b5_dataset_v3.md` | Dhea |
 | Adapter v3 + package | `train/adapter_v3/` (lokal), `w3-c-adapter-v3/` (lokal) | Dhea |
 | B5 v3 eval | `reports/b5_train65.md`, `reports/b5_test50.md` | Dhea |
+| B5 OOD 1824 | `reports/b5_ood1824.md`, `tools/ood_1824.py` | Dhea |
+| Spot-check kualitas B5 test-50 | `reports/b5_answer_quality_test50.md` | Dhea |
 
 ## Block D - Week 3 detail
 

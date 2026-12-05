@@ -32,7 +32,7 @@ bukan untuk tuning.**
 | Adapter v3 | selesai dilatih, candidate |
 | B5 train-65 r2 | selesai |
 | B5 test-50 r2 | selesai (Vio) |
-| B5 OOD 1824 v3 | belum |
+| B5 OOD 1824 v3 | selesai: 22 query (12 dev + 10 test); k10 1 menjawab, 21 abstain |
 | Report B5 train-65 | selesai, termasuk era r2 |
 | Report B5 test-50 | selesai (Vio) |
 | Stage 1a diagnostic | selesai, negative |
@@ -61,8 +61,8 @@ Kesimpulan:
 - B4 r2 tetap lebih baik: 11 menjawab.
 - B5 v3 tetap negative/candidate; B4 tetap baseline utama.
 - `k3` adalah varian retrieval, bukan B5 utama.
-- Akurasi jawaban belum dihitung; metrik yang dilaporkan adalah schema,
-  abstain/non-abstain, dan verifikasi bukti.
+- Akurasi penuh belum dihitung; spot-check 8 jawaban test-50 menunjukkan 4/8
+  isi benar dan 4/8 salah (lihat §4.2).
 
 ## 4. Hasil test-50 r2
 
@@ -78,6 +78,37 @@ Dijalankan Vio setelah `w3-config-frozen-r2`; tidak dipakai untuk tuning.
 
 B5 test-50 menjawab lebih banyak, tetapi retrieval B5 lebih rendah. Ini tidak
 mengubah keputusan bahwa B5 tetap kandidat/negative, bukan final.
+
+## 4.1 OOD 1824 v3
+
+Didefinisikan sebagai seluruh query benchmark yang menyebut tahun 1824:
+**12 query train-65 + 10 query test-50 = 22 query**. Tahun 1824 tidak ada di
+dataset training.
+
+| Run | n | Schema valid | Abstain | Menjawab |
+| --- | ---: | ---: | ---: | ---: |
+| B5 k10 | 22 | 22/22 | 21 | 1 (`q008`) |
+| B5 k3 | 12 (dev saja) | 12/12 | 11 | 1 (`q040`, salah) |
+
+- K10 test subset dijalankan ulang dengan config beku dan mereproduksi hasil
+  resmi: hanya `q008` dijawab, 9 abstain, 10/10 schema valid.
+- Hasil ini **bukan** bukti kualitas: schema valid 22/22, tetapi hanya 1 yang
+  tidak abstain dan jawabannya menyalin kalimat directions.
+- K3 tidak dijalankan di test-50; klaim “k3 terbaik” hanya berlaku di train-65.
+- Detail per query: `reports/b5_ood1824.md`; ringkasan:
+  `artifacts/runs/ood1824/summary.json`.
+
+## 4.2 Spot-check kualitas jawaban test-50
+
+Delapan jawaban B5 test-50 direproduksi dan dibandingkan dengan gold claim:
+
+- **4/8 mengandung isi benar**, tetapi `q008` menyalin kalimat directions
+  (tidak ringkas).
+- **4/8 salah**: `q025` (gold 20 menit, dijawab 5–10 menit), `q026` (gold
+  30–45 menit, dijawab “boil for two hours”), `q062` (“both peel”), dan
+  `q063` (“Yes.”).
+- Schema valid 8/8 dan verdict SUPPORTED tidak menjamin jawaban benar.
+- Detail: `reports/b5_answer_quality_test50.md`.
 
 ## 5. Mengapa B5 v3 belum dipakai
 

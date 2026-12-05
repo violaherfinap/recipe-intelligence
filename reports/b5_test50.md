@@ -90,6 +90,10 @@ B5 menjawab 8 query: `q002`, `q008`, `q025`, `q026`, `q028`, `q031`, `q062`,
   validity tidak menjamin kualitas jawaban.
 - `q002` (easy) dijawab benar secara tekstual, tetapi bukti yang dipakai
   berasal dari passage 1796 yang sama.
+- Spot-check 8 jawaban (`reports/b5_answer_quality_test50.md`): **4/8
+  mengandung isi benar, 4/8 salah**. `q025` (20 menit) dijawab 5–10 menit
+  karena gold di rank 7; `q026` (30–45 menit) dijawab "boil for two hours"
+  karena gold tidak masuk top 10. Schema valid 8/8 tidak berarti 8 benar.
 - Semua 11 query no-evidence tetap abstain; tidak ada false confident verdict
   no-evidence di run ini.
 - B5 train-65 r2 sudah tersedia (lihat `reports/b5_train65.md`); run ini

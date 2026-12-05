@@ -98,6 +98,23 @@ Kesimpulan r2:
 Detail dan artefak r2 ada di `reports/b5_train65.md` dan
 `docs/handoff/w3-c-final-handoff.md`.
 
+## OOD 1824 v3
+
+- Definisi: 12 query train-65 + 10 query test-50 = 22 query yang menyebut 1824.
+- B5 k10: schema 22/22, abstain 21, menjawab 1 (`q008`).
+- B5 k3: 12 query dev, schema 12/12, abstain 11, menjawab 1 (`q040`, salah).
+- K3 tidak dijalankan di test-50.
+- Detail: `reports/b5_ood1824.md`.
+
+## Spot-check kualitas test-50
+
+- 8 jawaban B5 dibandingkan dengan gold: 4/8 mengandung isi benar (1 tidak
+  ringkas), 4/8 salah (`q025`, `q026`, `q062`, `q063`).
+- `q025`/`q026` salah karena retrieval (`q025` gold rank 7; `q026` gold miss
+  top 10); `q062`/`q063` residual temporal/yes-no.
+- Schema valid 8/8 bukan ukuran kualitas.
+- Detail: `reports/b5_answer_quality_test50.md`.
+
 ## Acceptance Stage 1b
 
 - [x] Dataset v3 dibuat + audit

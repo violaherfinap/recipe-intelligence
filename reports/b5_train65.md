@@ -106,10 +106,22 @@ lebih baik dari B4** dalam hal coverage jawaban.
 - B4 dijadikan baseline utama untuk Week 3.
 - B5 v3-k3 boleh disimpan sebagai kandidat terbaik, bukan final.
 - **Test-50 r2 sudah dijalankan Vio; bukan untuk tuning.**
-- Akurasi jawaban belum dihitung; metrik yang dilaporkan adalah
-  schema, abstain/non-abstain, dan verifikasi bukti.
+- Akurasi penuh belum dihitung; spot-check 8 jawaban test-50 menemukan 4/8
+  isi benar dan 4/8 salah (`reports/b5_answer_quality_test50.md`).
 - Tidak ada klaim bahwa adapter v3 memperbaiki kualitas.
 - Retrain v3.1 tidak dilakukan tanpa bukti baru.
+
+## OOD 1824 v3
+
+Tahun 1824 dikeluarkan dari dataset training. Evaluasi OOD memakai seluruh
+query benchmark yang menyebut 1824: 12 query train-65 + 10 query test-50 = 22.
+
+| Run | n | Schema valid | Abstain | Menjawab |
+| --- | ---: | ---: | ---: | ---: |
+| B5 k10 | 22 | 22/22 | 21 | 1 (`q008`) |
+| B5 k3 | 12 (dev) | 12/12 | 11 | 1 (`q040`, salah) |
+
+K3 tidak dijalankan di test-50. Detail per query: `reports/b5_ood1824.md`.
 
 ## Konfigurasi
 
