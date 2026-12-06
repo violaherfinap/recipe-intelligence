@@ -5,9 +5,10 @@
 - **Owner berikutnya:** D (Lois)
 - **Branch:** `feat/w4-c-serving`
 - **Base:** `origin/feat/w4-b-redteam` (`289884e`, tag `w4-b-frozen`)
-- **Status:** API/UI/fallback selesai; UI clean full-screen selesai; B6 final
-  test-50 selesai; **final run 7×115 selesai** (2026-12-06, 13 jam 58 menit,
-  lihat `reports/final_7x115.md`); fairness r2 menunggu artefak B4/B5 resmi.
+- **Status:** API/UI/fallback selesai; UI clean full-screen selesai; live UI →
+  API **terverifikasi** 2026-12-06; B6 final test-50 selesai; **final run 7×115
+  selesai** (2026-12-06, 13 jam 58 menit, lihat `reports/final_7x115.md`);
+  fairness r2 menunggu artefak B4/B5 resmi.
 
 ## 1. Ringkasan
 
@@ -256,9 +257,11 @@ Status:
 
 ## 11. Handoff ke Lois
 
-1. Jalankan API dan UI; screenshot terbaru sudah ada di `docs/screenshots/`,
-   tinggal verifikasi satu request live lewat UI → API.
-2. Verifikasi `/health`, `/configs`, `/benchmark`, `/ask` dengan `b6_redteam`.
+1. Live UI → API **sudah diverifikasi** 2026-12-06 (`q008` menjawab lewat
+   `/ask`, Detail menulis “via API”); screenshot terbaru ada di
+   `docs/screenshots/`. Detail hasil: `reports/serving.md`.
+2. `/health`, `/configs`, `/benchmark`, `/ask` dengan `b6_redteam` sudah
+   diverifikasi live.
 3. Jalankan ulang fairness audit setelah artefak B4/B5 resmi tersedia.
 4. Jangan tuning dari test-50.
 5. Jangan commit adapter/logs/artifacts.

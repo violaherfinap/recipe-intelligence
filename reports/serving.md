@@ -230,14 +230,30 @@ Status:
 - Verifikasi visual desktop + mobile: chat, pagination evidence, trace, tab
   benchmark, landing.
 
+### Verifikasi live UI → API (2026-12-06)
+
+API `:8000` dan UI `:8501` dijalankan bersamaan; top bar UI menampilkan status
+**API**. Hasil:
+
+| Uji | Hasil |
+| --- | --- |
+| `q008` lewat UI: *How much rice goes into the 1824 rice bread?* | **Six ounces of rice**, SUPPORTED, confidence 0,90, 5 evidence, 2 mnt 31 dtk; panel Detail menulis **via API** |
+| `q028` lewat UI: *How long does the 1887 beefsteak roll bake in a brisk oven?* | abstain `not_specified`, baik tanpa maupun dengan `as_of 1887` |
+| `q021` lewat API (`as_of 1871`): *How long are the 1871 quinces steamed in the oven?* | **one hour**, SUPPORTED, 88 dtk |
+| `q031` lewat API (`as_of 1896`): *How long is the 1896 apple pie baked?* | **approximately 45 minutes**, SUPPORTED, 78 dtk |
+
+Kesimpulan: jalur **UI → `POST /ask` terbukti live**, bukan mock. Catatan: UI
+hanya mengirim `as_of`, bukan `filter` buku/tahun seperti runner benchmark,
+sehingga hasil ad-hoc bisa berbeda dari angka benchmark (contoh `q028` abstain
+di UI). Contoh demo yang aman: `q008`, `q021`, `q031` dengan toggle Tahun aktif.
+
 ## Batasan
 
 - Model dimuat lazy; request pertama akan lambat.
 - Timeout membatasi respons API, tetapi thread generation yang sedang berjalan
   tidak bisa dibunuh paksa di Python.
 - Screenshot UI diambil dari mode demo, bukan request model live. Jalur
-  `UI → API /ask` sudah diimplementasikan dengan fallback service lokal, tetapi
-  belum diuji dengan request model live pada sesi ini (biaya CPU).
+  `UI → API /ask` sudah diuji live terpisah pada 2026-12-06 (lihat di atas).
 - Tabel benchmark adalah ringkasan test-50, bukan evaluasi baru; angka B0-B5
   tetap berasal dari report resmi, bukan run ulang. Matriks 115 ada di
   `reports/final_7x115.md`.
