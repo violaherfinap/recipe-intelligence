@@ -358,5 +358,5 @@ bagian **Rebuild di laptop lain**.
 - **Artefak:** `artifacts/runs/final/{b0..b6_redteam}` + `manifest.json` (gitignored), hash lengkap di report.
 - **Report:** `reports/final_7x115.md`; deviasi acceptance 7×115 tertutup.
 - **UI:** clean full-screen (top bar tipis, expander Detail/Bukti, sidebar ramping, mobile drawer) selesai dan diverifikasi tanpa memanggil model.
-- **Live UI → API (2026-12-06):** `q008` lewat UI menjawab *six ounces of rice* (SUPPORTED, 2 mnt 31 dtk) dan Detail menulis “via API”; `q021`/`q031` lewat API menjawab benar. `q028` ad-hoc abstain karena UI tidak mengirim filter buku/tahun seperti runner. Detail: `reports/serving.md`.
+- **Live UI → API (2026-12-06):** `q008` lewat UI menjawab *six ounces of rice* (SUPPORTED, 2 mnt 31 dtk) dan Detail menulis “via API”; `q021`/`q031` lewat API menjawab benar. Awalnya `q028` ad-hoc abstain karena UI tidak mengirim filter. **Diperbaiki:** UI kini mengirim `year_min`/`year_max` dari toggle Tahun; `q028` (1887) → *half an hour* dan `q035` (1896) → *20 minutes*, keduanya SUPPORTED lewat API (2 `POST /ask` tercatat di log). Suite 334 test, ruff bersih. Detail: `reports/serving.md`.
 - **Peran:** sejak 2026-12-06 peran A dan D ditukar — **A = Vio, D = Lois**. Entri W1–W3, `docs/handoff/w1-*.md`–`w3-*.md`, dan `contribution_matrix.md` tetap historis; path artefak ber-suffix `-vio` tidak di-rename.

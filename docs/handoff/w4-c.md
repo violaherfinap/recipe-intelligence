@@ -6,9 +6,10 @@
 - **Branch:** `feat/w4-c-serving`
 - **Base:** `origin/feat/w4-b-redteam` (`289884e`, tag `w4-b-frozen`)
 - **Status:** API/UI/fallback selesai; UI clean full-screen selesai; live UI →
-  API **terverifikasi** 2026-12-06; B6 final test-50 selesai; **final run 7×115
-  selesai** (2026-12-06, 13 jam 58 menit, lihat `reports/final_7x115.md`);
-  fairness r2 menunggu artefak B4/B5 resmi.
+  API **terverifikasi** 2026-12-06 (termasuk filter tahun dari toggle Tahun);
+  B6 final test-50 selesai; **final run 7×115 selesai** (2026-12-06, 13 jam 58
+  menit, lihat `reports/final_7x115.md`); fairness r2 menunggu artefak B4/B5
+  resmi.
 
 ## 1. Ringkasan
 
@@ -246,7 +247,7 @@ uv run ruff check src tests tools redteam app
 
 Status:
 
-- Full suite lulus (330 test, termasuk retrieval kosong, retriever/verifier
+- Full suite lulus (334 test, termasuk retrieval kosong, retriever/verifier
   gagal, schema invalid, `/ready`, `/benchmark`, dan pagination history).
 - Ruff bersih.
 - API smoke dengan stub lulus.
@@ -257,9 +258,10 @@ Status:
 
 ## 11. Handoff ke Lois
 
-1. Live UI → API **sudah diverifikasi** 2026-12-06 (`q008` menjawab lewat
-   `/ask`, Detail menulis “via API”); screenshot terbaru ada di
-   `docs/screenshots/`. Detail hasil: `reports/serving.md`.
+1. Live UI → API **sudah diverifikasi** 2026-12-06 (`q008` tanpa filter,
+   `q028`/`q035` dengan toggle Tahun aktif, Detail menulis “via API”); screenshot
+   terbaru ada di `docs/screenshots/`. Detail hasil: `reports/serving.md`.
+   UI kini mengirim filter tahun (`year_min`/`year_max`) ke `POST /ask`.
 2. `/health`, `/configs`, `/benchmark`, `/ask` dengan `b6_redteam` sudah
    diverifikasi live.
 3. Jalankan ulang fairness audit setelah artefak B4/B5 resmi tersedia.

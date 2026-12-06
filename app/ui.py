@@ -276,26 +276,39 @@ def _new_id() -> str:
     return uuid.uuid4().hex[:10]
 
 
+def _build_filters(as_of: int | None) -> dict | None:
+    """Year filter mirroring the benchmark runner when a year is pinned."""
+
+    if as_of is None:
+        return None
+    year = int(as_of)
+    return {"year_min": year, "year_max": year}
+
+
 def _ask_via_api(
     question: str,
     *,
     config_id: str,
     as_of: int | None,
     timeout_s: float,
+    filters: dict | None = None,
 ) -> dict | None:
     """POST /ask to the serving API; None lets the caller use the local service."""
 
     if httpx is None:
         return None
+    payload = {
+        "question": question,
+        "config_id": config_id,
+        "as_of": as_of,
+        "timeout_s": timeout_s,
+    }
+    if filters:
+        payload["filters"] = filters
     try:
         response = httpx.post(
             f"{API_BASE}/ask",
-            json={
-                "question": question,
-                "config_id": config_id,
-                "as_of": as_of,
-                "timeout_s": timeout_s,
-            },
+            json=payload,
             timeout=httpx.Timeout(
                 connect=5.0,
                 read=timeout_s + 15.0,
@@ -763,6 +776,7 @@ def ask_with_progress(
     as_of: int | None,
     timeout_s: float = 360.0,
     prefer_api: bool = False,
+    filters: dict | None = None,
 ) -> dict:
     def run() -> dict:
         if prefer_api:
@@ -771,6 +785,7 @@ def ask_with_progress(
                 config_id=config_id,
                 as_of=as_of,
                 timeout_s=timeout_s,
+                filters=filters,
             )
             if remote is not None:
                 remote["served_by"] = "api"
@@ -780,6 +795,7 @@ def ask_with_progress(
             config_id=config_id,
             as_of=as_of,
             timeout_s=timeout_s,
+            filters=filters,
         )
         result["served_by"] = "local"
         return result
@@ -1324,6 +1340,7 @@ def render_chat_body(
                             config_id=str(message.get("config_id") or config_id),
                             as_of=message.get("as_of"),
                             prefer_api=prefer_api,
+                            filters=_build_filters(message.get("as_of")),
                         )
                     except Exception as exc:  # pragma: no cover - UI error boundary
                         error = str(exc)

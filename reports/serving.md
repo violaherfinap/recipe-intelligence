@@ -216,7 +216,7 @@ uv run ruff check src tests tools redteam app
 
 Status:
 
-- Full suite lulus (**330 test**), termasuk smoke `/benchmark` dan pagination
+- Full suite lulus (**334 test**), termasuk smoke `/benchmark` dan pagination
   history.
 - Ruff bersih (`uv run ruff check src tests tools redteam app`).
 - Smoke API dengan stub pipeline lulus.
@@ -238,14 +238,30 @@ API `:8000` dan UI `:8501` dijalankan bersamaan; top bar UI menampilkan status
 | Uji | Hasil |
 | --- | --- |
 | `q008` lewat UI: *How much rice goes into the 1824 rice bread?* | **Six ounces of rice**, SUPPORTED, confidence 0,90, 5 evidence, 2 mnt 31 dtk; panel Detail menulis **via API** |
-| `q028` lewat UI: *How long does the 1887 beefsteak roll bake in a brisk oven?* | abstain `not_specified`, baik tanpa maupun dengan `as_of 1887` |
+| `q028` lewat UI sebelum perbaikan filter: *How long does the 1887 beefsteak roll bake in a brisk oven?* | abstain `not_specified`, baik tanpa maupun dengan `as_of 1887` |
 | `q021` lewat API (`as_of 1871`): *How long are the 1871 quinces steamed in the oven?* | **one hour**, SUPPORTED, 88 dtk |
 | `q031` lewat API (`as_of 1896`): *How long is the 1896 apple pie baked?* | **approximately 45 minutes**, SUPPORTED, 78 dtk |
 
-Kesimpulan: jalur **UI → `POST /ask` terbukti live**, bukan mock. Catatan: UI
-hanya mengirim `as_of`, bukan `filter` buku/tahun seperti runner benchmark,
-sehingga hasil ad-hoc bisa berbeda dari angka benchmark (contoh `q028` abstain
-di UI). Contoh demo yang aman: `q008`, `q021`, `q031` dengan toggle Tahun aktif.
+### Perbaikan filter tahun UI (2026-12-06)
+
+Awalnya UI hanya mengirim `as_of`, bukan `filters` seperti runner benchmark,
+sehingga `q028` abstain. UI sekarang menurunkan filter tahun dari toggle
+**Tahun**: `{"year_min": as_of, "year_max": as_of}` (helper `_build_filters`),
+dikirim ke `POST /ask` dan ke fallback `service.ask`. Tanpa toggle, payload
+tidak berubah.
+
+| Uji setelah perbaikan | Hasil |
+| --- | --- |
+| `q028` lewat UI, Tahun **1887** | **half an hour**, SUPPORTED, confidence 0,90, 5 retrieved, 1 mnt 42 dtk, 2 langkah, 1 tool call; panel Detail menulis **via API** |
+| `q035` lewat UI, Tahun **1896** | **20 minutes**, SUPPORTED, 3 bukti, ~1 mnt; Detail **via API** |
+
+Log API mencatat tepat **2 `POST /ask`** untuk kedua pertanyaan itu, jadi
+jalurnya live, bukan mock. Filter buku belum ditambahkan karena filter tahun
+sudah cukup untuk kedua kasus ini.
+
+Kesimpulan: jalur **UI → `POST /ask` terbukti live**, dan toggle Tahun kini
+mengirim filter yang sama dengan runner benchmark. Contoh demo yang aman:
+`q008` (tanpa Tahun) serta `q028`/`q035` dengan Tahun aktif.
 
 ## Batasan
 
