@@ -22,6 +22,10 @@
 | 3 (seed) | [`seed_variance_test50.md`](seed_variance_test50.md) | D | Variance schema/abstain B4/B5 pada 3 seed, subset 20 query |
 | 3 (audit) | [`verifier_audit.md`](verifier_audit.md) | B | Diagnosis verifier/abstain: floor coverage, klaim agregat, citation gate, relevansi klaim |
 | 3 (fix) | [`verifier_fix_train65.md`](verifier_fix_train65.md) | B | Fix verify_claims + breakdown 27 abstain verifikasi dan 22 abstain sufficiency; usulan tau + gate split untuk ACC A |
+| 4 (final) | [`final_7x115.md`](final_7x115.md) | C | Final run 7 config × 115 query: schema, abstain, verifikasi, latency, B6 agent, hash |
+| 4 (test) | [`final_test50.md`](final_test50.md) | C | Matriks test-50 (pembanding historis); B6 run lokal |
+| 4 (serving) | [`serving.md`](serving.md) | C | API FastAPI, UI Streamlit, fallback, benchmark tab, batasan |
+| 4 (A7) | [`a7_final.md`](a7_final.md) | B | Keputusan konteks final 6k (overrun 2k vs 6k) |
 
 ## Konteks Week 2
 

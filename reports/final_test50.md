@@ -27,13 +27,13 @@ checkout ini. B6 dijalankan ulang pada checkout ini dengan
 ## Deviasi dari rencana
 
 Rencana blok C meminta **7 config × 115 query** di `artifacts/runs/final/`.
-Yang benar-benar tersedia lokal adalah B6 × 50. B4 test-50 lokal masih pra-r2;
-B0-B3 dan B5 hanya punya report resmi. Estimasi ulang 7×115 di mesin CPU ini
-adalah belasan jam (B0 saja ~31 s/query, B6 p50 ~110 s/query), jadi angka
-test-50 dipakai sebagai bukti final yang tersedia dan deviasi ini dicatat.
+Saat report ini ditulis, yang tersedia lokal baru B6 × 50; B4 test-50 lokal
+masih pra-r2 dan B0-B3/B5 hanya punya report resmi.
 
-`tools/final_run.py` disediakan untuk menjalankan 7×115 secara reproducible
-bila waktu mesin tersedia; lihat README.
+**Update 2026-12-06:** final run 7×115 sudah selesai dijalankan (13 jam 58
+menit, semua config punya artefak lokal + hash). Deviasi ini **tertutup**.
+Angka resmi untuk matriks 115 ada di `reports/final_7x115.md`; tabel test-50 di
+bawah tetap disimpan sebagai pembanding historis, bukan hasil final.
 
 ## B6 final
 
@@ -137,8 +137,9 @@ memakai A7 dev + bukti overrun B6 final. Ini dicatat sebagai deviasi.
 
 ## Batasan
 
-- Acceptance 7×115 belum terpenuhi; lihat bagian Deviasi.
-- B0-B5 tidak dijalankan ulang; angkanya berasal dari report resmi.
+- Acceptance 7×115 sudah terpenuhi lewat `reports/final_7x115.md`; tabel di
+  report ini adalah pembanding test-50, bukan hasil final.
+- B0-B5 di sini tidak dijalankan ulang; angkanya berasal dari report resmi.
 - B6 sangat mahal: p50 110 s, p95 320 s.
 - Schema valid bukan ukuran kualitas jawaban.
 - `q041` tetap `format_error`.

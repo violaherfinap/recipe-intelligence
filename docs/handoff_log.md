@@ -323,7 +323,7 @@ bagian **Rebuild di laptop lain**.
 - **A7 final:** pilih 6k; A7 dev 2k overrun 20/20 vs 6k 0/20; B6 final 0/50 overrun. A7 test-50 terpisah tidak dijalankan (deviasi).
 - **Final test-50:** B0 47/50, B1 47/50, B2 50/50, B3 43/50, B4 r2 49/50, B5 r2 50/50, B6 49/50 schema valid. B0-B5 memakai report resmi karena artefak lokal tidak ada.
 - **Screenshot:** `docs/screenshots/ui_answer.png`, `ui_evidence_trace.png`, `ui_form.png`, `ui_landing.png` sudah diperbarui dari UI mode demo.
-- **Belum/blocker:** final run 7×115 baru B6 × 50 yang punya artefak lokal (runner: `tools/final_run.py`); fairness r2 belum dijalankan ulang karena hasil B4 r2/B5 official tidak tersedia lokal.
+- **Belum/blocker:** final run 7×115 **selesai** 2026-12-06 (lihat entri di bawah); fairness r2 belum dijalankan ulang karena hasil B4 r2/B5 official tidak tersedia lokal.
 - **Handoff:** `docs/handoff/w4-c.md`; report `reports/serving.md`, `reports/final_test50.md`, `reports/a7_final.md`.
 - **Artefak lokal:** `artifacts/runs/final/b6-test50-s1/` dan `artifacts/runs/final/manifest.json` (gitignored).
 
@@ -332,10 +332,11 @@ bagian **Rebuild di laptop lain**.
 - **Font:** Cormorant Garamond (display), Source Sans 3 (body/UI), IBM Plex Mono (label teknis); woff2 self-hosted di `app/static/fonts/`, `@import` Google Fonts dihapus.
 - **Chat compact:** 4 stat card diganti satu baris meta (mode, timestamp, schema, retrieved, klaim, latency, via API/lokal); claims jadi baris pill; evidence 3 kartu per halaman + `Lihat semua`; history 20 pesan + `Muat sebelumnya`; trace/raw di expander.
 - **Chat bot look:** sidebar default terbuka (tidak lagi collapse otomatis), label sidebar tidak pecah; thread dengan label `Kamu`, header bot `Recipe Intelligence` + status/mode/timestamp, bubble assistant berekor, dan composer pill fixed di bawah viewport.
+- **Clean full-screen:** appbar marketing dihapus, diganti top bar tipis (Chat/Benchmark, mode, status, `+ Baru`); fakta/trace/raw masuk expander `Detail`, bukti masuk `Bukti · N`; tab Benchmark hanya tabel + catatan singkat; mobile memakai drawer dengan tombol menu dan tabel komponen disembunyikan.
 - **Tab Configs & Benchmark:** tabel B0-B6 (retrieval, verifier, agent, schema, abstain, menjawab, provenance), peringatan `menjawab != benar`; mode utama B6 Guarded/B6 Agent off/B5 LoRA, B0-B4 di Advanced.
 - **API:** tambah `/benchmark`; `/configs` memuat metadata retrieval/verification/abstain/budget. UI memakai `httpx` untuk metadata dan `/ask` bila API hidup; banner + service lokal bila API mati.
 - **Verifikasi:** 327 test lulus; ruff bersih; screenshot desktop/mobile diperbarui (`ui_answer`, `ui_benchmark`, `ui_evidence_trace`, `ui_landing`, `ui_chat_mobile`, `ui_landing_mobile`, `ui_form`).
-- **Tetap ditunda:** final run 7x115; belum ada commit.
+- **Tetap ditunda:** final run 7x115 (selesai 2026-12-06, lihat entri berikut); belum ada commit.
 
 ## Week 3 - OOD 1824 v3 (Orang C) - 2026-12-06
 
@@ -345,3 +346,15 @@ bagian **Rebuild di laptop lain**.
 - **Artefak:** `reports/b5_ood1824.md`, `tools/ood_1824.py`, `artifacts/runs/ood1824/` (gitignored).
 - **Catatan:** schema valid bukan kualitas jawaban; B4 OOD tidak dihitung karena artefak B4 r2 train-65 tidak ada lokal.
 - **Spot-check test-50:** 8 jawaban B5 dibandingkan gold; 4/8 isi benar (1 tidak ringkas), 4/8 salah (`q025`, `q026`, `q062`, `q063`). `q025` gold rank 7, `q026` gold miss top 10. Detail: `reports/b5_answer_quality_test50.md`.
+
+## Week 4 - Final Run 7×115 (Orang C) - 2026-12-06
+
+- **Run:** 7 config × 115 query, seed 1, commit `c8983dc`, 05:33–19:31 (**13 jam 58 menit**), runner `tools/final_run.py`.
+- **Hasil (schema / abstain / menjawab):** B0 107/10/105; B1 108/7/108; B2 113/2/113; B3 103/12/103; B4 111/98/17; B5 115/103/12; B6 112/99/16.
+- **Verifikasi:** B4 69 query (17 supported/32 refuted/71 dropped), B5 27 (12/14/22), B6 58 (16/21/54).
+- **B6 agent:** 167 tool call, 0 unsafe, 0 budget overrun, mean tool correctness 0,9748.
+- **Latency p50/p95 (dtk):** B0 32/93; B1 20/28; B2 34/49; B3 34/64; B4 70/187; B5 97/335; B6 69/220.
+- **Schema invalid B6:** `q024`, `q041`, `q046` (`format_error`).
+- **Artefak:** `artifacts/runs/final/{b0..b6_redteam}` + `manifest.json` (gitignored), hash lengkap di report.
+- **Report:** `reports/final_7x115.md`; deviasi acceptance 7×115 tertutup.
+- **UI:** clean full-screen (top bar tipis, expander Detail/Bukti, sidebar ramping, mobile drawer) selesai dan diverifikasi tanpa memanggil model.

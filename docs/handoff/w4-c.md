@@ -5,9 +5,9 @@
 - **Owner berikutnya:** D (Vio)
 - **Branch:** `feat/w4-c-serving`
 - **Base:** `origin/feat/w4-b-redteam` (`289884e`, tag `w4-b-frozen`)
-- **Status:** API/UI/fallback selesai; UI v2 (font self-hosted, chat compact,
-  pagination, tab Configs & Benchmark) selesai; B6 final test-50 selesai; final
-  run 7×115 belum lengkap (lihat §7); fairness r2 menunggu artefak B4/B5 resmi.
+- **Status:** API/UI/fallback selesai; UI clean full-screen selesai; B6 final
+  test-50 selesai; **final run 7×115 selesai** (2026-12-06, 13 jam 58 menit,
+  lihat `reports/final_7x115.md`); fairness r2 menunggu artefak B4/B5 resmi.
 
 ## 1. Ringkasan
 
@@ -20,7 +20,8 @@ Blok C menambahkan serving layer di atas B6:
 - Keputusan A7: konteks final **6k**
 
 B0-B5 final test-50 memakai report resmi karena artefak lokalnya tidak tersedia
-di checkout ini.
+di checkout ini. Pada 2026-12-06 seluruh 7 config dijalankan ulang pada 115
+query (`reports/final_7x115.md`).
 
 ## 2. File baru/berubah
 
@@ -96,24 +97,23 @@ UI memiliki dua tab: **Chat** dan **Configs & Benchmark**.
 
 Chat:
 
-- sidebar default terbuka; mode utama B6 Guarded / B6 Agent off / B5 LoRA;
-  B0-B4 di Advanced
-- thread chat: label `Kamu`, header bot `Recipe Intelligence` + status online +
-  pill mode + timestamp, bubble assistant dengan ekor, composer pill fixed di
-  bawah viewport
-- satu baris fakta per pesan (schema, retrieved, klaim, latency, via API/lokal)
-- claims ringkas; evidence 3 kartu per halaman + `Lihat semua`
+- layout **clean full-screen**: top bar tipis (Chat/Benchmark, mode, status,
+  `+ Baru`), thread scroll, composer fixed; appbar marketing dihapus
+- sidebar ramping: mode B6 Guarded / B6 Agent off / B5 LoRA, Advanced, toggle
+  tahun, bersihkan, Tentang
+- header bot ringkas; jawaban + klaim tanpa label `JAWABAN`
+- schema/retrieved/latency/confidence/trace/raw di expander **Detail**
+- evidence di expander **Bukti · N**, 3 kartu per halaman + `Lihat semua`
 - history 20 pesan + `Muat sebelumnya`
-- trace agent dan raw response di expander
-- fallback/warning
+- status API/lokal di top bar; banner panjang dihapus
+- mobile: drawer dengan tombol menu dan composer safe-area
 
 Configs & Benchmark:
 
-- tabel B0-B6 dengan retrieval, verifier, agent, schema, abstain, menjawab,
-  provenance report/lokal
-- peringatan **menjawab ≠ benar** dan catatan q002/q056
-- detail B6: tool calls, unsafe, budget overrun, correctness, latency
-- catatan deviasi 7×115 belum dijalankan
+- tabel B0-B6 saja; intro panjang dihapus
+- catatan singkat **menjawab ≠ benar**
+- provenance dan detail B6 di expander
+- di mobile kolom retrieval/verifier/agent disembunyikan agar tabel muat
 
 Font self-hosted di `app/static/fonts/` (Cormorant Garamond, Source Sans 3, IBM
 Plex Mono); tidak ada `@import` Google Fonts. UI mengambil metadata dari
@@ -129,8 +129,8 @@ Screenshot terbaru ada di `docs/screenshots/`:
 - `ui_chat_mobile.png` - chat mobile
 - `ui_landing_mobile.png` - landing mobile
 
-Screenshot diambil dari mode demo (`?view=chat&demo=1`) dengan API hidup agar
-tidak menunggu model. Satu request live sudah diverifikasi pada sesi
+Screenshot diambil dari mode demo (`?view=chat&demo=1`) tanpa memanggil model;
+status top bar menunjukkan `lokal` saat API tidak dijalankan. Satu request live sudah diverifikasi pada sesi
 sebelumnya: `q008` selesai ~124,5 detik, menjawab “Six ounces of rice”,
 5 retrieved, 1 claim SUPPORTED, 3 tool call. Jalur UI → API `/ask` belum diuji
 live pada sesi ini; fallback lokal tersedia.
@@ -186,10 +186,22 @@ Artefak:
 | B5 r2 | 50/50 | 42 | 8 |
 | B6 redteam | 49/50 | 41 | 9 |
 
-**Deviasi rencana:** acceptance awal adalah 7 config × 115 query. Yang tersedia
-lokal hanya B6 × 50 (artefak + hash); B4 test-50 juga ada tetapi masih pra-r2;
-B0-B5 lainnya hanya report resmi. Jalankan ulang 7×115 dengan
-`tools/final_run.py` bila mesin dan waktu tersedia (estimasi di README).
+**Deviasi rencana (tertutup):** acceptance awal adalah 7 config × 115 query.
+Tabel test-50 di atas adalah bukti historis; pada 2026-12-06 final run 7×115
+selesai (13 jam 58 menit) dan semua config kini punya artefak lokal + hash di
+`artifacts/runs/final/`. Ringkasan:
+
+| Config | Schema | Abstain | Menjawab |
+| --- | ---: | ---: | ---: |
+| B0 | 107/115 | 10 | 105 |
+| B1 | 108/115 | 7 | 108 |
+| B2 | 113/115 | 2 | 113 |
+| B3 | 103/115 | 12 | 103 |
+| B4 | 111/115 | 98 | 17 |
+| B5 | 115/115 | 103 | 12 |
+| B6 redteam | 112/115 | 99 | 16 |
+
+Detail verifikasi, slice, hash, dan catatan ada di `reports/final_7x115.md`.
 
 **Kualitas jawaban:** “9 menjawab” adalah schema-answered, bukan 9 benar.
 Spot-check manual: 7/9 plausibel; `q002` memakai passage roast veal (salah
@@ -233,14 +245,14 @@ uv run ruff check src tests tools redteam app
 
 Status:
 
-- Full suite lulus (327 test, termasuk retrieval kosong, retriever/verifier
+- Full suite lulus (330 test, termasuk retrieval kosong, retriever/verifier
   gagal, schema invalid, `/ready`, `/benchmark`, dan pagination history).
 - Ruff bersih.
 - API smoke dengan stub lulus.
 - `/health`, `/configs`, `/benchmark` service asli lulus.
 - Fallback lima skenario tercakup unit test.
 - UI diverifikasi visual desktop dan mobile; screenshot diperbarui.
-- Final run 7×115 tetap **belum dijalankan**.
+- Final run 7×115 **selesai** 2026-12-06; lihat `reports/final_7x115.md`.
 
 ## 11. Handoff ke Vio
 

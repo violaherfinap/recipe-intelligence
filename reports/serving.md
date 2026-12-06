@@ -128,26 +128,24 @@ Atau:
 UI menampilkan:
 
 - landing page editorial (hero image, floating nav, search, stats, features)
-- tab **Chat** dan **Configs & Benchmark**
+- layout **clean full-screen**: top bar tipis untuk tab Chat/Benchmark, mode,
+  status sumber, dan `+ Baru`; tidak ada hero/appbar marketing di halaman chat
 - mode utama **B6 Guarded / B6 Agent off / B5 LoRA** di sidebar; B0-B4 hanya di
-  expander **Advanced (B0-B4)**
-- thread chat: label `Kamu`, header bot `Recipe Intelligence` + status online +
-  pill mode + timestamp, bubble assistant dengan ekor, dan composer pill yang
-  selalu terlihat di bawah viewport
-- sidebar default terbuka; label mode/Advanced dibuat satu baris agar tidak
-  pecah di lebar 300 px
-- satu baris fakta per pesan: schema, jumlah retrieved/klaim, latency, dan
-  `via API`/`via lokal`
-- jawaban/abstain ringkas; 4 stat card lama dihapus
-- claims sebagai baris pill compact (verdict + as_of + jumlah bukti)
-- evidence **3 kartu per halaman** dengan `← Sebelumnya`, `Berikutnya →`, dan
-  `Lihat semua (N)`; halaman disimpan per pesan
+  expander **Advanced**
+- header bot `Recipe Intelligence` + pill mode + badge contoh + jam;
+  bubble user dan assistant compact, tanpa label `Kamu`/`JAWABAN`
+- jawaban dan klaim ringkas; schema, retrieved, latency, confidence, trace, dan
+  raw response dipindah ke expander **Detail**
+- evidence masuk expander **Bukti · N**, **3 kartu per halaman** dengan
+  `← Sebelumnya`, `Berikutnya →`, dan `Lihat semua`; halaman disimpan per pesan
 - riwayat **20 pesan** terakhir dengan tombol `Muat N pesan sebelumnya`
-  (window digeser agar tidak memotong pasangan user/assistant)
-- trace agent dan raw response di dalam expander
-- fallback/warning
-- tabel B0-B6: retrieval, verifier, agent, schema, abstain, menjawab, dan
-  provenance report/lokal, plus peringatan **menjawab ≠ benar**
+- top bar menampilkan status `API`/`lokal`; banner API panjang dihapus
+- tab Benchmark hanya berisi tabel B0-B6 + catatan singkat; provenance dan
+  detail B6 ada di expander
+- sidebar lebih ramping: mode, Advanced, toggle tahun, bersihkan, dan Tentang;
+  input tahun hanya muncul saat toggle aktif
+- mobile: sidebar drawer dengan tombol menu, composer safe-area, dan tabel
+  benchmark menyembunyikan kolom komponen agar tidak perlu scroll horizontal
 
 Font sekarang self-hosted di `app/static/fonts/`: **Cormorant Garamond** untuk
 display, **Source Sans 3** untuk body/UI, dan **IBM Plex Mono** untuk label
@@ -173,8 +171,9 @@ Screenshot UI terbaru:
 
 ![Landing mobile](../docs/screenshots/ui_landing_mobile.png)
 
-Screenshot diambil dengan API hidup pada `127.0.0.1:8000`; screenshot lama yang
-menampilkan timeout 120 detik sudah diganti (UI memakai timeout 360 detik).
+Screenshot diambil dari mode demo tanpa memanggil model; status `lokal`
+ditampilkan karena API tidak dijalankan. Screenshot lama yang menampilkan
+timeout 120 detik sudah diganti (UI memakai timeout 360 detik).
 
 Validasi live di UI: pertanyaan `q008` (rice bread 1824) selesai dalam
 **124,5 detik**, menjawab “Six ounces of rice”, 5 retrieved passage, 1 claim
@@ -217,7 +216,7 @@ uv run ruff check src tests tools redteam app
 
 Status:
 
-- Full suite lulus (**327 test**), termasuk smoke `/benchmark` dan pagination
+- Full suite lulus (**330 test**), termasuk smoke `/benchmark` dan pagination
   history.
 - Ruff bersih (`uv run ruff check src tests tools redteam app`).
 - Smoke API dengan stub pipeline lulus.
@@ -226,9 +225,10 @@ Status:
 - Fallback lima skenario tercakup unit test, termasuk retrieval kosong,
   retriever gagal, verifier gagal, dan schema invalid yang tetap menyimpan
   evidence/trace.
+- Final run **7 config × 115 query** selesai: `reports/final_7x115.md`.
 - B6 final test-50 dijalankan terpisah: lihat `reports/final_test50.md`.
 - Verifikasi visual desktop + mobile: chat, pagination evidence, trace, tab
-  benchmark, landing. Final run 7×115 tetap **belum** dijalankan.
+  benchmark, landing.
 
 ## Batasan
 
@@ -239,10 +239,10 @@ Status:
   `UI → API /ask` sudah diimplementasikan dengan fallback service lokal, tetapi
   belum diuji dengan request model live pada sesi ini (biaya CPU).
 - Tabel benchmark adalah ringkasan test-50, bukan evaluasi baru; angka B0-B5
-  tetap berasal dari report resmi, bukan run ulang.
-- Rencana awal final run adalah 7 config × 115 query. Yang tersedia lokal baru
-  B6 × 50; B0-B5 test-50 memakai report resmi karena artefaknya tidak ada.
-  Ini deviasi yang harus disebut saat demo.
+  tetap berasal dari report resmi, bukan run ulang. Matriks 115 ada di
+  `reports/final_7x115.md`.
+- Final run 7×115 selesai 2026-12-06 (13 jam 58 menit); artefak dan hash ada di
+  `artifacts/runs/final/` (gitignored), ringkasan di `reports/final_7x115.md`.
 - A7 test-50 terpisah tidak dijalankan; keputusan 6k memakai A7 dev + B6 final.
 - Fairness audit r2 belum dijalankan ulang karena artefak B4/B5 r2 tidak ada
   lokal.

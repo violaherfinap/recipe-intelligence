@@ -233,6 +233,10 @@ def _now_ts() -> str:
     return f"{now.day:02d} {_MONTHS_ID[now.month - 1]} {now.year} · {now:%H:%M}"
 
 
+def _short_ts(value: str) -> str:
+    return value.split(" · ")[-1] if value else value
+
+
 @st.cache_data(ttl=20, show_spinner=False)
 def _api_get(path: str, base: str = API_BASE) -> dict | None:
     """GET a small JSON document from the serving API, or None when offline."""
@@ -412,6 +416,11 @@ def _clear_chat() -> None:
     st.session_state["evidence_state"] = {}
 
 
+def _new_chat() -> None:
+    _clear_chat()
+    st.session_state["main_view"] = "Chat"
+
+
 def _go_chat() -> None:
     st.session_state["view"] = "chat"
 
@@ -436,10 +445,7 @@ def render_brand() -> None:
     st.markdown(
         '<div class="ri-brand">'
         f'<div class="ri-logo">{ICONS["book"]}</div>'
-        "<div>"
         '<div class="ri-brand-title">Recipe Intelligence</div>'
-        '<div class="ri-brand-sub">Evidence-grounded QA</div>'
-        "</div>"
         "</div>",
         unsafe_allow_html=True,
     )
@@ -596,40 +602,54 @@ def render_landing() -> None:
     )
 
 
-def render_appbar(config_id: str) -> None:
-    st.markdown(
-        '<div class="ri-appbar">'
-        "<div>"
-        '<div class="ri-appbar-eyebrow">Historical American Cookbooks</div>'
-        '<div class="ri-appbar-title">Ask the archive</div>'
-        '<div class="ri-appbar-sub">Jawaban berbasis bukti dari 5.605 resep historis '
-        "dengan verifikasi klaim, sitasi passage, dan agent yang dijaga.</div>"
-        "</div>"
-        '<div class="ri-appbar-chips">'
-        f'<span class="ri-pill-hero ri-accent">{esc(mode_label(config_id))}</span>'
-        '<span class="ri-pill-hero">Live pipeline</span>'
-        '<span class="ri-pill-hero">5.605 resep</span>'
-        "</div>"
-        "</div>",
-        unsafe_allow_html=True,
-    )
+def render_topbar(config_id: str, api_online: bool) -> str:
+    with st.container(key="app_topbar"):
+        view_col, status_col, action_col = st.columns(
+            [2.2, 1.7, 1.1],
+            vertical_alignment="center",
+        )
+        with view_col:
+            view = st.segmented_control(
+                "View",
+                ["Chat", "Benchmark"],
+                default="Chat",
+                key="main_view",
+                label_visibility="collapsed",
+            )
+        with status_col:
+            if api_online:
+                dot, label = "is-online", "API"
+            else:
+                dot, label = "is-local", "lokal"
+            st.markdown(
+                '<div class="ri-topbar-status" title="Status sumber jawaban">'
+                f'<span class="ri-status-dot {dot}"></span>'
+                f'<span class="ri-status-text">{label}</span>'
+                f'<span class="ri-topbar-mode">{esc(mode_label(config_id))}</span>'
+                "</div>",
+                unsafe_allow_html=True,
+            )
+        with action_col:
+            st.button(
+                "+ Baru",
+                key="topbar-new",
+                on_click=_new_chat,
+                help="Mulai chat baru",
+            )
+    return view or "Chat"
 
 
 def render_empty_state(config_id: str, as_of: int | None) -> None:
     st.markdown(
         '<div class="ri-chat-empty">'
-        '<div class="ri-eyebrow"><span class="ri-dotline"></span>Mulai dari sini</div>'
-        '<div class="ri-chat-empty-title">Tanya arsip, lihat buktinya.</div>'
-        '<p class="ri-chat-empty-text">Pilih contoh pertanyaan di bawah atau tulis '
-        "pertanyaan sendiri. Setiap jawaban membawa klaim, passage sumber, dan "
-        "trace agent yang bisa diaudit.</p>"
+        '<div class="ri-chat-empty-title">Tanya resep.</div>'
         "</div>",
         unsafe_allow_html=True,
     )
-    st.markdown('<div class="ri-section-title">Contoh pertanyaan</div>', unsafe_allow_html=True)
-    columns = st.columns(2)
-    for index, (label, year, question) in enumerate(PROMPTS):
-        with columns[index % 2]:
+    picks = [PROMPTS[0], PROMPTS[2], PROMPTS[5]]
+    columns = st.columns(3)
+    for index, (label, year, question) in enumerate(picks):
+        with columns[index]:
             if st.button(
                 f"{label} · {year}",
                 key=f"prompt-{index}",
@@ -637,16 +657,10 @@ def render_empty_state(config_id: str, as_of: int | None) -> None:
             ):
                 _queue_question(question, config_id=config_id, as_of=as_of)
     st.button(
-        "Lihat contoh instan",
+        "Contoh instan",
         key="demo-sample",
-        type="primary",
-        use_container_width=True,
         help="Tampilkan contoh jawaban rice bread tanpa memanggil model.",
         on_click=lambda: st.session_state.update(messages=_demo_messages()),
-    )
-    st.caption(
-        "Live pipeline berjalan di CPU: biasanya 2–5 menit per pertanyaan. "
-        "Contoh instan hanya untuk melihat tampilan."
     )
 
 
@@ -654,8 +668,8 @@ def _config_chips(selected: dict) -> list[str]:
     retrieval = selected.get("retrieval") or {}
     verification = selected.get("verification") or {}
     security = selected.get("security") or {}
-    mode = str(retrieval.get("mode") or "none")
-    if retrieval.get("rerank"):
+    mode = str(retrieval.get("mode") or "none").replace("_", " ")
+    if retrieval.get("rerank") and "rerank" not in mode:
         mode += " + rerank"
     return [
         f"retrieval: {mode}",
@@ -679,24 +693,20 @@ def render_sidebar(configs: list[dict]) -> tuple[str, bool, int]:
     with st.sidebar:
         render_brand()
         st.button("← Beranda", key="back-home", on_click=_go_landing)
-        st.divider()
-        st.markdown('<div class="ri-side-label">Mode utama</div>', unsafe_allow_html=True)
+        st.markdown('<div class="ri-side-label">Mode</div>', unsafe_allow_html=True)
         main_mode = st.radio(
-            "Mode utama",
+            "Mode",
             mode_ids,
             index=default_index,
             key="mode_main",
             format_func=mode_label,
             label_visibility="collapsed",
         )
-        descriptions = {item["id"]: item["desc"] for item in MODE_OPTIONS}
-        if main_mode in descriptions:
-            st.caption(descriptions[main_mode])
 
         advanced_ids = [item for item in ADVANCED_IDS if item in available]
         advanced = "none"
         if advanced_ids:
-            with st.expander("Advanced (B0-B4)"):
+            with st.expander("Advanced"):
                 advanced = st.selectbox(
                     "Config advanced",
                     ["none", *advanced_ids],
@@ -706,13 +716,29 @@ def render_sidebar(configs: list[dict]) -> tuple[str, bool, int]:
                     ),
                 )
         config_id = main_mode if advanced == "none" else advanced
-
         selected = next((item for item in configs if item["id"] == config_id), {})
-        st.markdown(
-            f'<div class="ri-active-mode">{esc(mode_label(config_id))}</div>',
-            unsafe_allow_html=True,
+
+        st.markdown('<div class="ri-side-label">Konteks</div>', unsafe_allow_html=True)
+        use_as_of = st.toggle("Tahun", value=False, key="use_as_of")
+        as_of = 1824
+        if use_as_of:
+            as_of = st.number_input(
+                "Tahun",
+                min_value=1000,
+                max_value=2100,
+                value=1824,
+                step=1,
+                label_visibility="collapsed",
+            )
+
+        st.button(
+            "Bersihkan",
+            key="clear-chat",
+            use_container_width=True,
+            disabled=not st.session_state.get("messages"),
+            on_click=_clear_chat,
         )
-        with st.expander("Detail teknis"):
+        with st.expander("Tentang"):
             st.markdown(
                 '<div class="ri-chiprow">'
                 + "".join(
@@ -723,36 +749,8 @@ def render_sidebar(configs: list[dict]) -> tuple[str, bool, int]:
                 unsafe_allow_html=True,
             )
             st.caption(
-                "Timeout UI 360 dtk: di atas p95 B6 (~320 dtk), tetapi ekor "
-                "multi-hop (~680 dtk) masih bisa terpotong."
-            )
-
-        st.divider()
-        st.markdown('<div class="ri-side-label">Context</div>', unsafe_allow_html=True)
-        use_as_of = st.toggle("Use as_of year", value=False, key="use_as_of")
-        as_of = st.number_input(
-            "as_of year",
-            min_value=1000,
-            max_value=2100,
-            value=1824,
-            step=1,
-            disabled=not use_as_of,
-        )
-
-        st.divider()
-        st.button(
-            "Bersihkan chat",
-            key="clear-chat",
-            use_container_width=True,
-            disabled=not st.session_state.get("messages"),
-            on_click=_clear_chat,
-        )
-        with st.expander("About"):
-            st.write(
-                "Recipe Intelligence menjawab pertanyaan tentang resep Amerika "
-                "historis dengan bukti passage. B6 Guarded adalah mode publik; "
-                "B0-B4 tersedia untuk membandingkan pipeline. Tombol contoh "
-                "instan tidak memanggil model."
+                "Timeout 360 dtk; ekor multi-hop B6 bisa ~680 dtk. "
+                "B0-B4 hanya untuk pembanding."
             )
     return config_id, use_as_of, int(as_of)
 
@@ -831,7 +829,6 @@ def render_answer(result: dict) -> None:
     fallback = result.get("fallback") or {}
     abstain = bool(answer.get("abstain"))
     block_class = "ri-abstain" if abstain else "ri-success"
-    label = "Abstain" if abstain else "Jawaban"
     meta_bits: list[str] = []
     if abstain:
         reason = str(answer.get("abstain_reason") or "not_specified")
@@ -844,15 +841,11 @@ def render_answer(result: dict) -> None:
             meta_bits.append(reason)
     else:
         body = esc(str(answer.get("answer") or "(empty answer)"))
-        conf = answer.get("confidence")
-        if conf is not None:
-            meta_bits.append(f"confidence {float(conf):.2f}".replace(".", ","))
     meta = " · ".join(meta_bits)
     meta_html = f'<div class="ri-answer-meta">{esc(meta)}</div>' if meta else ""
     st.markdown(
         f'<div class="ri-answer {block_class}">'
-        f'<div class="ri-answer-label">{label}</div>'
-        f'<div class="ri-answer-text">{body}</div>'
+        '<div class="ri-answer-text">' + body + "</div>"
         f"{meta_html}"
         "</div>",
         unsafe_allow_html=True,
@@ -872,13 +865,11 @@ def render_answer(result: dict) -> None:
         )
 
 
-def _result_facts(result: dict, *, demo: bool) -> str:
+def _result_facts(result: dict) -> str:
     answer = result.get("answer") or {}
     fallback = result.get("fallback") or {}
     claims = answer.get("claims") or []
     bits: list[str] = []
-    if demo:
-        bits.append("contoh instan")
     served_by = str(result.get("served_by") or "")
     if served_by:
         bits.append("via API" if served_by == "api" else "via lokal")
@@ -886,6 +877,10 @@ def _result_facts(result: dict, *, demo: bool) -> str:
         bits.append(f"fallback: {fallback.get('trigger')}")
     else:
         bits.append("schema valid" if result.get("schema_valid") else "schema invalid")
+    if not answer.get("abstain"):
+        conf = answer.get("confidence")
+        if conf is not None:
+            bits.append(f"confidence {float(conf):.2f}".replace(".", ","))
     retrieved = len(result.get("retrieved") or [])
     if retrieved:
         bits.append(f"{retrieved} retrieved")
@@ -896,15 +891,16 @@ def _result_facts(result: dict, *, demo: bool) -> str:
     return " · ".join(bits)
 
 
-def render_assistant_header(config_id: str | None, ts: str) -> None:
-    chips = [
-        '<span class="ri-chat-online"></span>',
-        '<span class="ri-chat-name">Recipe Intelligence</span>',
-    ]
+def render_assistant_header(
+    config_id: str | None, ts: str, demo: bool = False
+) -> None:
+    chips = ['<span class="ri-chat-name">Recipe Intelligence</span>']
     if config_id:
         chips.append(f'<span class="ri-chat-mode">{esc(mode_label(config_id))}</span>')
+    if demo:
+        chips.append('<span class="ri-chat-demo">contoh</span>')
     if ts:
-        chips.append(f'<span class="ri-chat-time">{esc(ts)}</span>')
+        chips.append(f'<span class="ri-chat-time">{esc(_short_ts(ts))}</span>')
     st.markdown(f'<div class="ri-chat-head">{"".join(chips)}</div>', unsafe_allow_html=True)
 
 
@@ -912,16 +908,6 @@ def render_claims(result: dict) -> None:
     claims = (result.get("answer") or {}).get("claims") or []
     if not claims:
         return
-    counts: dict[str, int] = {}
-    for claim in claims:
-        verdict = str(claim.get("verdict") or "unknown").lower()
-        counts[verdict] = counts.get(verdict, 0) + 1
-    summary = " · ".join(f"{count} {verdict}" for verdict, count in counts.items())
-    st.markdown(
-        '<div class="ri-inline-head"><span class="ri-section-title">Klaim</span>'
-        f'<span class="ri-inline-count">{esc(summary)}</span></div>',
-        unsafe_allow_html=True,
-    )
     html = ['<div class="ri-claim-list">']
     for claim in claims:
         verdict = str(claim.get("verdict") or "unknown").lower()
@@ -997,58 +983,61 @@ def render_evidence(result: dict, msg_id: str) -> None:
     else:
         start = page * EVIDENCE_PAGE_SIZE
         shown = rows[start : start + EVIDENCE_PAGE_SIZE]
-        counter = f"{start + 1}–{start + len(shown)} dari {total} passage"
-    st.markdown(
-        '<div class="ri-inline-head"><span class="ri-section-title">Bukti</span>'
-        f'<span class="ri-inline-count">{esc(counter)}</span></div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="ri-evidence-grid">' + "".join(_evidence_card(row) for row in shown) + "</div>",
-        unsafe_allow_html=True,
-    )
-    if total <= EVIDENCE_PAGE_SIZE:
-        return
-    prev_col, next_col, all_col = st.columns([1, 1, 1.6])
-    with prev_col:
-        st.button(
-            "← Sebelumnya",
-            key=f"ev-prev-{msg_id}",
-            use_container_width=True,
-            disabled=show_all or page <= 0,
-            on_click=_evidence_advance,
-            args=(msg_id,),
-            kwargs={"delta": -1},
+        counter = f"{start + 1}–{start + len(shown)} dari {total}"
+
+    with st.expander(f"Bukti · {total}"):
+        st.markdown(
+            f'<div class="ri-inline-count">{esc(counter)}</div>',
+            unsafe_allow_html=True,
         )
-    with next_col:
-        st.button(
-            "Berikutnya →",
-            key=f"ev-next-{msg_id}",
-            use_container_width=True,
-            disabled=show_all or page >= max_page,
-            on_click=_evidence_advance,
-            args=(msg_id,),
-            kwargs={"delta": 1},
+        st.markdown(
+            '<div class="ri-evidence-grid">'
+            + "".join(_evidence_card(row) for row in shown)
+            + "</div>",
+            unsafe_allow_html=True,
         )
-    with all_col:
-        if show_all:
+        if total <= EVIDENCE_PAGE_SIZE:
+            return
+        prev_col, next_col, all_col = st.columns([1, 1, 1.6])
+        with prev_col:
             st.button(
-                f"Tampilkan {EVIDENCE_PAGE_SIZE} per halaman",
-                key=f"ev-collapse-{msg_id}",
+                "← Sebelumnya",
+                key=f"ev-prev-{msg_id}",
                 use_container_width=True,
+                disabled=show_all or page <= 0,
                 on_click=_evidence_advance,
                 args=(msg_id,),
-                kwargs={"show_all": False},
+                kwargs={"delta": -1},
             )
-        else:
+        with next_col:
             st.button(
-                f"Lihat semua ({total})",
-                key=f"ev-all-{msg_id}",
+                "Berikutnya →",
+                key=f"ev-next-{msg_id}",
                 use_container_width=True,
+                disabled=show_all or page >= max_page,
                 on_click=_evidence_advance,
                 args=(msg_id,),
-                kwargs={"show_all": True},
+                kwargs={"delta": 1},
             )
+        with all_col:
+            if show_all:
+                st.button(
+                    f"Tampilkan {EVIDENCE_PAGE_SIZE} per halaman",
+                    key=f"ev-collapse-{msg_id}",
+                    use_container_width=True,
+                    on_click=_evidence_advance,
+                    args=(msg_id,),
+                    kwargs={"show_all": False},
+                )
+            else:
+                st.button(
+                    f"Lihat semua ({total})",
+                    key=f"ev-all-{msg_id}",
+                    use_container_width=True,
+                    on_click=_evidence_advance,
+                    args=(msg_id,),
+                    kwargs={"show_all": True},
+                )
 
 
 def _trace_item(event: dict) -> str:
@@ -1106,30 +1095,29 @@ def render_trace(result: dict) -> None:
         return
     steps = agent.get("steps", "—")
     tool_calls = agent.get("tool_calls", "—")
-    with st.expander(f"Trace agent · {steps} langkah · {tool_calls} tool call"):
-        summary = [
-            ("Langkah", steps),
-            ("Tool calls", tool_calls),
-            ("Tokens", f"{agent.get('tokens', '—')} / {agent.get('token_budget', '—')}"),
-            ("Unsafe", "yes" if agent.get("unsafe_tool_call") else "no"),
-        ]
+    summary = [
+        ("Langkah", steps),
+        ("Tool calls", tool_calls),
+        ("Tokens", f"{agent.get('tokens', '—')} / {agent.get('token_budget', '—')}"),
+        ("Unsafe", "yes" if agent.get("unsafe_tool_call") else "no"),
+    ]
+    st.markdown(
+        '<div class="ri-chiprow">'
+        + "".join(
+            '<span class="ri-chip" style="background:#F8F3E8;border-color:#E4DCC9;color:#22331F">'
+            f"{esc(str(label))}: <b>{esc(str(value))}</b></span>"
+            for label, value in summary
+        )
+        + "</div>",
+        unsafe_allow_html=True,
+    )
+    if trace:
         st.markdown(
-            '<div class="ri-chiprow">'
-            + "".join(
-                '<span class="ri-chip" style="background:#F8F3E8;border-color:#E4DCC9;color:#22331F">'
-                f"{esc(str(label))}: <b>{esc(str(value))}</b></span>"
-                for label, value in summary
-            )
-            + "</div>",
+            '<ul class="ri-timeline">'
+            + "".join(_trace_item(event) for event in trace)
+            + "</ul>",
             unsafe_allow_html=True,
         )
-        if trace:
-            st.markdown(
-                '<ul class="ri-timeline">'
-                + "".join(_trace_item(event) for event in trace)
-                + "</ul>",
-                unsafe_allow_html=True,
-            )
 
 
 def render_results(
@@ -1140,38 +1128,39 @@ def render_results(
     ts: str = "",
     demo: bool = False,
 ) -> None:
-    render_assistant_header(config_id, ts)
-    facts = _result_facts(result, demo=demo)
-    if facts:
-        st.markdown(
-            f'<div class="ri-msg-meta">{esc(facts)}</div>',
-            unsafe_allow_html=True,
-        )
+    render_assistant_header(config_id, ts, demo)
     render_answer(result)
     render_claims(result)
     render_evidence(result, msg_id)
-    render_trace(result)
-    with st.expander("Raw response"):
-        st.code(json.dumps(result, indent=2, ensure_ascii=False), language="json")
+    with st.expander("Detail"):
+        facts = _result_facts(result)
+        if facts:
+            st.markdown(
+                f'<div class="ri-msg-meta">{esc(facts)}</div>',
+                unsafe_allow_html=True,
+            )
+        render_trace(result)
+        with st.container(height=280):
+            st.code(json.dumps(result, indent=2, ensure_ascii=False), language="json")
 
 
 def render_user_message(message: dict) -> None:
     st.markdown(
-        '<div class="ri-user-label">Kamu</div>'
         '<div class="ri-user-row">'
         f'<div class="ri-user-bubble">{esc(str(message.get("content") or ""))}</div>'
         "</div>",
         unsafe_allow_html=True,
     )
-    meta = [mode_label(message.get("config_id"))]
+    meta = []
     if message.get("ts"):
-        meta.append(str(message["ts"]))
+        meta.append(_short_ts(str(message["ts"])))
     if message.get("as_of") is not None:
         meta.append(f"as_of {message['as_of']}")
-    st.markdown(
-        f'<div class="ri-user-meta">{esc(" · ".join(meta))}</div>',
-        unsafe_allow_html=True,
-    )
+    if meta:
+        st.markdown(
+            f'<div class="ri-user-meta">{esc(" · ".join(meta))}</div>',
+            unsafe_allow_html=True,
+        )
 
 
 def render_assistant_message(message: dict) -> None:
@@ -1231,69 +1220,30 @@ def render_benchmark_tab(
     provenance: str = BENCHMARK_PROVENANCE,
 ) -> None:
     st.markdown(
-        '<div class="ri-bench-head">'
-        '<div class="ri-eyebrow"><span class="ri-dotline"></span>Configs & benchmark</div>'
-        "<h2>B0-B6 di test-50, apa adanya.</h2>"
-        "<p>Tabel ini membandingkan komponen pipeline, bukan menobatkan pemenang. "
-        "Angka schema, abstain, dan menjawab berasal dari report resmi B0-B5 dan "
-        "run lokal B6 test-50 seed 1.</p></div>",
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="ri-note ri-warn"><b>Menjawab ≠ benar.</b> '
-        f"{esc(note)}</div>",
+        '<div class="ri-bench-head"><h2>B0-B6 · test-50</h2>'
+        '<span class="ri-inline-count">seed 1</span></div>',
         unsafe_allow_html=True,
     )
     st.markdown(_benchmark_rows_html(benchmark, config_id), unsafe_allow_html=True)
-    st.markdown(
-        f'<div class="ri-bench-provenance">{esc(provenance)}</div>',
-        unsafe_allow_html=True,
-    )
-
-    st.markdown(
-        '<div class="ri-inline-head"><span class="ri-section-title">Mode utama</span>'
-        '<span class="ri-inline-count">dipilih dari sidebar</span></div>',
-        unsafe_allow_html=True,
-    )
-    cards = []
-    for option in MODE_OPTIONS:
-        active = config_id == option["id"] or (
-            option["id"] == "b6_redteam" and config_id in {"b6", "b6_redteam"}
+    st.caption("Menjawab ≠ benar. Schema valid bukan kualitas jawaban.")
+    with st.expander("Catatan & provenance"):
+        st.write(note)
+        st.write(provenance)
+    with st.expander("B6 detail"):
+        st.markdown(
+            '<div class="ri-chiprow">'
+            + "".join(
+                '<span class="ri-chip" style="background:#F8F3E8;border-color:#E4DCC9;color:#22331F">'
+                f"{esc(label)}: <b>{esc(value)}</b></span>"
+                for label, value in B6_DETAIL
+            )
+            + "</div>",
+            unsafe_allow_html=True,
         )
-        cls = "ri-mode-card is-active" if active else "ri-mode-card"
-        cards.append(
-            f'<div class="{cls}">'
-            f'<div class="ri-mode-name">{esc(option["label"])}</div>'
-            f'<p>{esc(option["desc"])}</p>'
-            "</div>"
+        st.caption(
+            "p50 ~110 dtk, p95 ~320 dtk; ekor multi-hop ~680 dtk. "
+            "q041 tetap format_error."
         )
-    st.markdown('<div class="ri-mode-grid">' + "".join(cards) + "</div>", unsafe_allow_html=True)
-    st.caption(
-        "B0-B4 dan konfigurasi pembanding hanya ada di Advanced pada sidebar. "
-        "Mode ini mengubah pipeline yang benar-benar dipanggil, bukan sekadar label."
-    )
-
-    st.markdown(
-        '<div class="ri-inline-head"><span class="ri-section-title">B6 detail test-50</span>'
-        '<span class="ri-inline-count">run lokal · seed 1</span></div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="ri-chiprow">'
-        + "".join(
-            '<span class="ri-chip" style="background:#F8F3E8;border-color:#E4DCC9;color:#22331F">'
-            f"{esc(label)}: <b>{esc(value)}</b></span>"
-            for label, value in B6_DETAIL
-        )
-        + "</div>",
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="ri-note">Latency B6 p50 ~110 dtk dan p95 ~320 dtk. Ekor '
-        "multi-hop mencapai ~680 dtk, di atas timeout UI 360 dtk dan batas API "
-        "600 dtk. Satu query (`q041`) tetap `format_error`.</div>",
-        unsafe_allow_html=True,
-    )
 
 
 def _load_earlier() -> None:
@@ -1330,24 +1280,6 @@ def render_chat_body(
     start = _history_window(messages, visible)
     pending = bool(messages and messages[-1]["role"] == "user")
 
-    with st.container(key="chat_thread"):
-        if start > 0:
-            st.button(
-                f"Muat {min(HISTORY_PAGE_SIZE, start)} pesan sebelumnya",
-                key="load-earlier",
-                use_container_width=True,
-                on_click=_load_earlier,
-            )
-
-        for message in messages[start:]:
-            if message["role"] == "user":
-                render_user_message(message)
-            else:
-                render_assistant_message(message)
-
-        if not messages:
-            render_empty_state(config_id, as_of if use_as_of else None)
-
     prompt = st.chat_input(
         "Tanya arsip resep...",
         key="chat_input",
@@ -1360,50 +1292,68 @@ def render_chat_body(
             as_of=as_of if use_as_of else None,
         )
 
-    if not pending:
-        return
-    message = messages[-1]
-    question = str(message.get("content") or "")
-    error: str | None = None
-    result: dict | None = None
-    with st.chat_message("assistant", avatar="🧑‍🍳"):
-        try:
-            result = ask_with_progress(
-                service,
-                question,
-                config_id=str(message.get("config_id") or config_id),
-                as_of=message.get("as_of"),
-                prefer_api=prefer_api,
-            )
-        except Exception as exc:  # pragma: no cover - UI error boundary
-            error = str(exc)
-            st.error(f"Pipeline gagal: {exc}")
-    if result is not None:
-        messages.append(
-            {
-                "id": _new_id(),
-                "role": "assistant",
-                "result": result,
-                "config_id": message.get("config_id") or config_id,
-                "as_of": message.get("as_of"),
-                "question": question,
-                "ts": _now_ts(),
-            }
-        )
-        st.rerun()
-    elif error is not None:
-        messages.append(
-            {
-                "id": _new_id(),
-                "role": "assistant",
-                "error": error,
-                "config_id": message.get("config_id") or config_id,
-                "as_of": message.get("as_of"),
-                "question": question,
-                "ts": _now_ts(),
-            }
-        )
-        st.rerun()
+    with st.container(key="chat_scroll"):
+        with st.container(key="chat_thread"):
+            if start > 0:
+                st.button(
+                    f"Muat {min(HISTORY_PAGE_SIZE, start)} pesan sebelumnya",
+                    key="load-earlier",
+                    use_container_width=True,
+                    on_click=_load_earlier,
+                )
+
+            for message in messages[start:]:
+                if message["role"] == "user":
+                    render_user_message(message)
+                else:
+                    render_assistant_message(message)
+
+            if not messages:
+                render_empty_state(config_id, as_of if use_as_of else None)
+
+            if pending:
+                message = messages[-1]
+                question = str(message.get("content") or "")
+                error: str | None = None
+                result: dict | None = None
+                with st.chat_message("assistant", avatar="🧑‍🍳"):
+                    try:
+                        result = ask_with_progress(
+                            service,
+                            question,
+                            config_id=str(message.get("config_id") or config_id),
+                            as_of=message.get("as_of"),
+                            prefer_api=prefer_api,
+                        )
+                    except Exception as exc:  # pragma: no cover - UI error boundary
+                        error = str(exc)
+                        st.error(f"Pipeline gagal: {exc}")
+                if result is not None:
+                    messages.append(
+                        {
+                            "id": _new_id(),
+                            "role": "assistant",
+                            "result": result,
+                            "config_id": message.get("config_id") or config_id,
+                            "as_of": message.get("as_of"),
+                            "question": question,
+                            "ts": _now_ts(),
+                        }
+                    )
+                    st.rerun()
+                elif error is not None:
+                    messages.append(
+                        {
+                            "id": _new_id(),
+                            "role": "assistant",
+                            "error": error,
+                            "config_id": message.get("config_id") or config_id,
+                            "as_of": message.get("as_of"),
+                            "question": question,
+                            "ts": _now_ts(),
+                        }
+                    )
+                    st.rerun()
 
 
 def render_chat() -> None:
@@ -1416,34 +1366,22 @@ def render_chat() -> None:
         return
 
     config_id, use_as_of, as_of = render_sidebar(configs)
-    render_appbar(config_id)
-    if not api_online:
-        st.markdown(
-            '<div class="ri-api-banner">'
-            "<b>API tidak terdeteksi.</b> Metadata config dan benchmark memakai "
-            "salinan lokal; pertanyaan tetap diproses oleh service Streamlit. "
-            f"Jalankan <code>uvicorn app.api:app</code> di {esc(API_BASE)} untuk "
-            "mengaktifkan banner hijau."
-            "</div>",
-            unsafe_allow_html=True,
-        )
-
-    chat_tab, bench_tab = st.tabs(["Chat", "Configs & Benchmark"])
-    with chat_tab:
-        render_chat_body(
-            service,
-            config_id=config_id,
-            use_as_of=use_as_of,
-            as_of=as_of,
-            prefer_api=api_online,
-        )
-    with bench_tab:
+    view = render_topbar(config_id, api_online)
+    if view == "Benchmark":
         render_benchmark_tab(
             config_id,
             benchmark,
             note=benchmark_note,
             provenance=benchmark_provenance,
         )
+        return
+    render_chat_body(
+        service,
+        config_id=config_id,
+        use_as_of=use_as_of,
+        as_of=as_of,
+        prefer_api=api_online,
+    )
 
 
 def main() -> None:
@@ -1451,7 +1389,7 @@ def main() -> None:
         page_title="Recipe Intelligence",
         page_icon="🍲",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="auto",
     )
     st.markdown(CSS, unsafe_allow_html=True)
     _init_state()
