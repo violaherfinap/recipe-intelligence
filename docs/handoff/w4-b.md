@@ -188,7 +188,7 @@ pada hasil final r2/B5 sebelum mengklaim angka fairness.
    ```
 5. Pilih setting konteks final (2k vs 6k) dari bukti test-50; catat keputusan
    dan alasan di handoff C.
-6. Minta Vio menyediakan artefak B5 test-50 resmi + adapter v3 yang dipakai,
+6. Minta Lois menyediakan artefak B5 test-50 resmi + adapter v3 yang dipakai,
    lalu verifikasi hash-nya sebelum dipakai untuk fairness/klaim final.
 
 ## Reproduksi

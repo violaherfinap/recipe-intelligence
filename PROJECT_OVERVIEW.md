@@ -101,12 +101,15 @@ salah satunya akan membuat hasil terlihat kontradiktif.
 
 | Penamaan | Level | Arti | Contoh |
 | --- | --- | --- | --- |
-| **A, B, C, D** | Orang / blok kerja | Pembagian peran dalam satu minggu; bukan nama sistem | Week 3: A=Lois, B=Anin, C=Dhea, D=Vio |
+| **A, B, C, D** | Orang / blok kerja | Pembagian peran dalam satu minggu; bukan nama sistem | Week 3: A=Lois, B=Anin, C=Dhea, D=Vio; Week 4: A=Vio, B=Anin, C=Dhea, D=Lois |
 | **A1–A7** | Eksperimen | Ablasi satu faktor untuk menjawab satu pertanyaan | A1 chunking, A2 retrieval, A3 verifier on/off, A4 adapter, A5 agent, A6 fixed vs adaptive, A7 budget token |
 | **B0–B6** | Varian sistem | Versi pipeline yang dibandingkan satu sama lain | B0 tanpa retrieval ... B4 baseline utama, B5 + LoRA, B6 agent |
 
 Yang perlu diingat:
 
+- **Peran A dan D ditukar sejak Week 4 (2026-12-06).** Week 4: A = Vio,
+  D = Lois. Bagian Week 1–3 di dokumen ini tetap memakai nama saat itu; path
+  artefak ber-suffix `-vio` juga tidak di-rename.
 - **Tidak ada B7.** Varian sistem berhenti di B6, dan B6 baru dikerjakan pada
   Week 4. Bila ada catatan lama menyebut B7, itu kekeliruan penomoran.
 - **A4 bukan sistem baru.** A4 memakai config yang sama dengan B5, jadi hasilnya

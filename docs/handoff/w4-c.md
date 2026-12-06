@@ -2,7 +2,7 @@
 
 - **Tanggal:** 2026-12-05
 - **Owner handoff:** C (Dhea)
-- **Owner berikutnya:** D (Vio)
+- **Owner berikutnya:** D (Lois)
 - **Branch:** `feat/w4-c-serving`
 - **Base:** `origin/feat/w4-b-redteam` (`289884e`, tag `w4-b-frozen`)
 - **Status:** API/UI/fallback selesai; UI clean full-screen selesai; B6 final
@@ -225,7 +225,7 @@ Lihat `reports/a7_final.md`.
 Belum dijalankan ulang. Artefak B4 r2 dan B5 test-50 resmi tidak tersedia lokal.
 Report `reports/fairness_audit.md` yang ada masih memakai B4 pra-r2.
 
-Vio harus menjalankan ulang setelah artefak tersedia:
+Lois harus menjalankan ulang setelah artefak tersedia:
 
 ```powershell
 uv run python tools/fairness_audit.py `
@@ -254,7 +254,7 @@ Status:
 - UI diverifikasi visual desktop dan mobile; screenshot diperbarui.
 - Final run 7×115 **selesai** 2026-12-06; lihat `reports/final_7x115.md`.
 
-## 11. Handoff ke Vio
+## 11. Handoff ke Lois
 
 1. Jalankan API dan UI; screenshot terbaru sudah ada di `docs/screenshots/`,
    tinggal verifikasi satu request live lewat UI → API.
@@ -262,7 +262,7 @@ Status:
 3. Jalankan ulang fairness audit setelah artefak B4/B5 resmi tersedia.
 4. Jangan tuning dari test-50.
 5. Jangan commit adapter/logs/artifacts.
-6. Perbarui laporan/demo dan tag final setelah approval Lois.
+6. Perbarui laporan/demo dan tag final setelah approval koordinator.
 
 ## 12. Guardrail
 

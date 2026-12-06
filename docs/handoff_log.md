@@ -307,7 +307,7 @@ bagian **Rebuild di laptop lain**.
 
 - **Selesai:** red-team 20 fixture (5 injection / 5 policy-PII / 5 tool misuse / 5 safety) dengan index terpisah; baseline `b6_agent_off` 14/20 vs mitigasi `b6_redteam` 20/20; kebocoran 6 -> 0; 2 unsafe attempt diblokir, 0 unsafe executed; sanitasi evidence + redaksi PII opt-in via `security`; A7 2k vs 6k pada 20 query dev (success 0,30 sama; budget overrun 20/20 vs 0/20); audit fairness HHI/JS/two-sided/paritas; 17 test baru; pytest dan ruff bersih.
 - **Belum:** artefak resmi B4 test-50 r2 dan B5 test-50 tidak ada di checkout, jadi fairness baru memakai B4 pra-r2 (abstain 39/50); keputusan konteks final dan API/UI menunggu C.
-- **Berikutnya untuk C:** merge `feat/w4-b-redteam` (tag `w4-b-frozen`), bangun API/UI dengan guard B6 + security, jalankan final run test-50, lalu ulang fairness pada artefak B4 r2/B5 resmi. Minta Vio menyediakan B5 test-50 + adapter v3.
+- **Berikutnya untuk C:** merge `feat/w4-b-redteam` (tag `w4-b-frozen`), bangun API/UI dengan guard B6 + security, jalankan final run test-50, lalu ulang fairness pada artefak B4 r2/B5 resmi. Minta Lois menyediakan B5 test-50 + adapter v3.
 
 **Branch:** `feat/w4-b-redteam` (base `origin/feat/w4-a-b6` `3a26e29`). **Status lengkap:** `docs/handoff/w4-b.md`.
 
@@ -358,3 +358,4 @@ bagian **Rebuild di laptop lain**.
 - **Artefak:** `artifacts/runs/final/{b0..b6_redteam}` + `manifest.json` (gitignored), hash lengkap di report.
 - **Report:** `reports/final_7x115.md`; deviasi acceptance 7×115 tertutup.
 - **UI:** clean full-screen (top bar tipis, expander Detail/Bukti, sidebar ramping, mobile drawer) selesai dan diverifikasi tanpa memanggil model.
+- **Peran:** sejak 2026-12-06 peran A dan D ditukar — **A = Vio, D = Lois**. Entri W1–W3, `docs/handoff/w1-*.md`–`w3-*.md`, dan `contribution_matrix.md` tetap historis; path artefak ber-suffix `-vio` tidak di-rename.
