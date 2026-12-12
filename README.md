@@ -114,6 +114,11 @@ build bisa diverifikasi.
   [`reports/final_7x115.md`](reports/final_7x115.md). 330 test lulus; ruff
   bersih. Fairness r2 menunggu artefak B4/B5 resmi. Handoff:
   [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
+- **Week 4, blok D:** dalam proses - draft laporan akhir
+  [`docs/laporan.md`](docs/laporan.md); fairness B4 r2 parsial
+  [`reports/fairness_audit_b4r2.md`](reports/fairness_audit_b4r2.md);
+  variance 7 config, hallucination audit, dan blind output review menunggu
+  artefak run B5/B6 serta anotasi manusia.
 
 ## Benchmark
 
@@ -230,6 +235,13 @@ uv run python tools/final_run.py --out artifacts/runs/final --skip-existing
 Detail, fallback, dan batasan ada di
 [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md) serta
 [`reports/serving.md`](reports/serving.md).
+
+## Laporan akhir
+
+Draft laporan lengkap (latar belakang, data, arsitektur, hasil B0-B6/A1-A7,
+red-team, serving, fairness, keterbatasan, reproducibility, kontribusi) ada di
+[`docs/laporan.md`](docs/laporan.md). Indeks laporan per eksperimen ada di
+[`reports/README.md`](reports/README.md).
 
 ## Lisensi
 

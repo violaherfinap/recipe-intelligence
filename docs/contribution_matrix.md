@@ -14,6 +14,9 @@
 | 3 | C | Dhea | 13 | — | Dataset LoRA v3, training adapter v3, evaluasi B5 (negative result) | done |
 | 3 | D | Vio | 13 | — | B4/B5 test-50 resmi, A3/A4/A6, 3 seed subset, reports, Gate 3 | done |
 | 4 | B | Anin | 13 | — | Red-team 20 fixture, A7 2k vs 6k, audit fairness, handoff C | done |
+| 4 | A | Vio | 13 | - | B6 guarded agent (4 tool, authorization, budget, trace), A5 tool on/off | done |
+| 4 | C | Dhea | 12 | - | API/UI/fallback, final run 7x115, A7 final, serving docs | done |
+| 4 | D | Lois | 13 | - | 3 seed variance, hallucination audit, laporan, demo, Gate 4 | in progress |
 
 `≈` berarti estimasi jam kerja, bukan timer otomatis. Nilai D mencakup
 2-3 jam closeout qrels v2, A1 v2, dan dokumentasi.

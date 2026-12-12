@@ -1,0 +1,147 @@
+[
+  {
+    "label": "b4_r2",
+    "path": "artifacts\\runs\\b4-test50-s1-r2\\results.jsonl",
+    "sha256": "d1864151197ee56f826e81436145e72410f298801e3708763ee6a67009760dd9",
+    "n": 50,
+    "answered": 6,
+    "abstained": 44,
+    "answered_rate": 0.12,
+    "citations": {
+      "The Virginia Housewife; Or, Methodical Cook": 3,
+      "Miss Leslie's Complete Cookery": 1,
+      "The Boston Cooking-School Cook Book": 6
+    },
+    "citation_distribution": {
+      "The Virginia Housewife; Or, Methodical Cook": 0.3,
+      "Miss Leslie's Complete Cookery": 0.1,
+      "The Boston Cooking-School Cook Book": 0.6
+    },
+    "corpus_distribution": {
+      "Miss Leslie's Complete Cookery": 0.14897413024085637,
+      "American Cookery": 0.02176628010704728,
+      "The Whitehouse Cookbook": 0.2674397859054416,
+      "The Virginia Housewife; Or, Methodical Cook": 0.07939339875111508,
+      "Common Sense in the Household": 0.1655664585191793,
+      "The Boston Cooking-School Cook Book": 0.3168599464763604
+    },
+    "citation_hhi": 0.45999999999999996,
+    "corpus_hhi": 0.22830689114870517,
+    "js_divergence": 0.31224867207798457,
+    "evidence_years": {
+      "1824": 3,
+      "1851": 1,
+      "1896": 6
+    },
+    "two_sided": {
+      "eligible": 13,
+      "answered": 0,
+      "both_sides": 0,
+      "rate_answered": 0.0
+    },
+    "per_slice": {
+      "easy": {
+        "n": 15,
+        "answered": 5,
+        "abstain": 10,
+        "abstain_rate": 0.6666666666666666,
+        "schema_valid_rate": 1.0
+      },
+      "multi-hop": {
+        "n": 11,
+        "answered": 1,
+        "abstain": 10,
+        "abstain_rate": 0.9090909090909091,
+        "schema_valid_rate": 0.9090909090909091
+      },
+      "no-evidence": {
+        "n": 11,
+        "answered": 0,
+        "abstain": 11,
+        "abstain_rate": 1.0,
+        "schema_valid_rate": 1.0
+      },
+      "temporal": {
+        "n": 13,
+        "answered": 0,
+        "abstain": 13,
+        "abstain_rate": 1.0,
+        "schema_valid_rate": 1.0
+      }
+    },
+    "per_as_of": {
+      "1796": {
+        "n": 4,
+        "answered": 0,
+        "abstain": 4,
+        "abstain_rate": 1.0,
+        "schema_valid_rate": 1.0
+      },
+      "1824": {
+        "n": 8,
+        "answered": 2,
+        "abstain": 6,
+        "abstain_rate": 0.75,
+        "schema_valid_rate": 1.0
+      },
+      "1851": {
+        "n": 4,
+        "answered": 1,
+        "abstain": 3,
+        "abstain_rate": 0.75,
+        "schema_valid_rate": 1.0
+      },
+      "1871": {
+        "n": 10,
+        "answered": 0,
+        "abstain": 10,
+        "abstain_rate": 1.0,
+        "schema_valid_rate": 1.0
+      },
+      "1887": {
+        "n": 14,
+        "answered": 0,
+        "abstain": 14,
+        "abstain_rate": 1.0,
+        "schema_valid_rate": 0.9285714285714286
+      },
+      "1896": {
+        "n": 10,
+        "answered": 3,
+        "abstain": 7,
+        "abstain_rate": 0.7,
+        "schema_valid_rate": 1.0
+      }
+    },
+    "per_question_type": {
+      "did": {
+        "n": 4,
+        "answered": 0,
+        "abstain": 4,
+        "abstain_rate": 1.0,
+        "schema_valid_rate": 1.0
+      },
+      "how": {
+        "n": 23,
+        "answered": 4,
+        "abstain": 19,
+        "abstain_rate": 0.8260869565217391,
+        "schema_valid_rate": 1.0
+      },
+      "what": {
+        "n": 11,
+        "answered": 1,
+        "abstain": 10,
+        "abstain_rate": 0.9090909090909091,
+        "schema_valid_rate": 1.0
+      },
+      "which": {
+        "n": 12,
+        "answered": 1,
+        "abstain": 11,
+        "abstain_rate": 0.9166666666666666,
+        "schema_valid_rate": 0.9166666666666666
+      }
+    }
+  }
+]

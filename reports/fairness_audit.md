@@ -4,6 +4,10 @@
 > final dengan B4 r2 dan B5 test-50 resmi belum dilakukan karena artefak
 > results-nya tidak tersedia di checkout ini. Jangan memakai angka ini sebagai
 > klaim fairness final.
+>
+> **Rerun parsial (2026-12-07, D):** B4 r2 sudah dihitung di
+> [`fairness_audit_b4r2.md`](fairness_audit_b4r2.md) (HHI sitasi 0,4600, JS
+> 0,3122). B5/B6 masih menunggu artefak.
 
 - Dokumen korpus: 5605
 - Query: 50

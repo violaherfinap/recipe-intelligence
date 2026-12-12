@@ -360,3 +360,10 @@ bagian **Rebuild di laptop lain**.
 - **UI:** clean full-screen (top bar tipis, expander Detail/Bukti, sidebar ramping, mobile drawer) selesai dan diverifikasi tanpa memanggil model.
 - **Live UI → API (2026-12-06):** `q008` lewat UI menjawab *six ounces of rice* (SUPPORTED, 2 mnt 31 dtk) dan Detail menulis “via API”; `q021`/`q031` lewat API menjawab benar. Awalnya `q028` ad-hoc abstain karena UI tidak mengirim filter. **Diperbaiki:** UI kini mengirim `year_min`/`year_max` dari toggle Tahun; `q028` (1887) → *half an hour* dan `q035` (1896) → *20 minutes*, keduanya SUPPORTED lewat API (2 `POST /ask` tercatat di log). Suite 334 test, ruff bersih. Detail: `reports/serving.md`.
 - **Peran:** sejak 2026-12-06 peran A dan D ditukar — **A = Vio, D = Lois**. Entri W1–W3, `docs/handoff/w1-*.md`–`w3-*.md`, dan `contribution_matrix.md` tetap historis; path artefak ber-suffix `-vio` tidak di-rename.
+
+## Week 4 - Block D (Orang D) - 2026-12-07
+
+- **Branch:** `feat/w4-c-serving` (pekerjaan D dilakukan di atas blok C yang belum ditutup).
+- **Selesai:** draft laporan akhir `docs/laporan.md` (semua bagian spek: definisi klaim, arsitektur, hasil B0-B6/A1-A7, red-team, serving, fairness, keterbatasan, reproducibility, kontribusi); fairness parsial B4 r2 (`reports/fairness_audit_b4r2.md`: HHI sitasi 0,4600 vs korpus 0,2283, JS 0,3122, 0/13 temporal dua sisi); `docs/contribution_matrix.md` dan `README.md` diperbarui untuk Week 4.
+- **Belum:** variance 3 seed untuk 7 config, hallucination audit 120 klaim, blind output review, fairness final B5/B6, demo dan tag final.
+- **Berikutnya:** sediakan artefak hasil B5/B6 (test-50 dan/atau final 115) atau jalankan ulang; lalu sampling audit, anotasi 2 orang, adjudikasi, dan Gate 4.

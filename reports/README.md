@@ -26,6 +26,7 @@
 | 4 (test) | [`final_test50.md`](final_test50.md) | C | Matriks test-50 (pembanding historis); B6 run lokal |
 | 4 (serving) | [`serving.md`](serving.md) | C | API FastAPI, UI Streamlit, fallback, benchmark tab, batasan |
 | 4 (A7) | [`a7_final.md`](a7_final.md) | B | Keputusan konteks final 6k (overrun 2k vs 6k) |
+| 4 (fairness) | [`fairness_audit_b4r2.md`](fairness_audit_b4r2.md) | D | Rerun parsial B4 r2: HHI sitasi 0,4600 vs korpus 0,2283, JS 0,3122; B5/B6 belum tersedia |
 
 ## Konteks Week 2
 
