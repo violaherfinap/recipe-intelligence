@@ -1,6 +1,6 @@
 PYTHON := uv run python
 
-.PHONY: setup corpus index bm25 dense test lint smoke benchmark pool all passages-fixed passages-hierarchical index-fixed index-hierarchical b2-smoke b3-smoke retrieval-smoke
+.PHONY: setup corpus index bm25 dense test lint smoke benchmark pool all passages-fixed passages-hierarchical index-fixed index-hierarchical b2-smoke b3-smoke retrieval-smoke api ui
 
 setup:
 	uv sync --extra dev
@@ -21,7 +21,7 @@ test:
 	uv run pytest
 
 lint:
-	uv run ruff check src tests tools
+	uv run ruff check src tests tools app
 
 smoke:
 	$(PYTHON) -m recipe_qa.index.cli smoke --query "tomato soup"
@@ -52,5 +52,11 @@ b3-smoke:
 
 retrieval-smoke:
 	$(PYTHON) -m recipe_qa.retrieval.cli --config configs/retrieval_hybrid_rerank.yaml --limit 10
+
+api:
+	uv run uvicorn app.api:app --host 127.0.0.1 --port 8000
+
+ui:
+	uv run python -m streamlit run app/ui.py
 
 all: corpus index test

@@ -1,0 +1,182 @@
+"""Run the Week 4 final matrix and write a reproducible manifest.
+
+The per-config runner lives in ``tools/run_config.py``. This wrapper runs the
+seven frozen configs (B0-B6) over one query file, then records paths, hashes,
+and aggregate counts in ``artifacts/runs/final/manifest.json``.
+
+Example (the planned 7 x 115 final run)::
+
+    uv run python tools/final_run.py
+
+A faster smoke run on 50 test queries::
+
+    uv run python tools/final_run.py --queries benchmark/queries_test.jsonl \
+        --out artifacts/runs/final50
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+from recipe_qa.config import load_system_config
+
+DEFAULT_CONFIGS = ("b0", "b1", "b2", "b3", "b4", "b5_final", "b6_redteam")
+DEFAULT_QUERIES = Path("benchmark/queries.jsonl")
+DEFAULT_OUT = Path("artifacts/runs/final")
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def sha256_bytes(payload: bytes) -> str:
+    return hashlib.sha256(payload).hexdigest()
+
+
+def sha256_file(path: Path) -> str:
+    return sha256_bytes(path.read_bytes())
+
+
+def sha256_lf(path: Path) -> str:
+    """Hash text as LF so Windows and Unix checkout match."""
+    return sha256_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
+
+
+def git_commit() -> str:
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "unknown"
+
+
+def run_one(
+    config_id: str,
+    *,
+    config_dir: Path,
+    queries: Path,
+    out_dir: Path,
+    limit: int,
+    no_generate: bool,
+    query_ids_file: Path | None,
+    skip_existing: bool,
+) -> Path:
+    target = out_dir / config_id
+    if skip_existing and (target / "summary.json").exists():
+        print(f"[skip] {config_id}: {target}")
+        return target
+
+    command = [
+        sys.executable,
+        str(ROOT / "tools/run_config.py"),
+        "--config",
+        str(config_dir / f"{config_id}.yaml"),
+        "--queries",
+        str(queries),
+        "--out-dir",
+        str(target),
+    ]
+    if limit:
+        command.extend(["--limit", str(limit)])
+    if no_generate:
+        command.append("--no-generate")
+    if query_ids_file:
+        command.extend(["--query-ids-file", str(query_ids_file)])
+
+    print(f"[run] {config_id} -> {target}", flush=True)
+    subprocess.run(command, check=True, cwd=ROOT)
+    return target
+
+
+def summarize_config(
+    config_id: str,
+    *,
+    config_dir: Path,
+    target: Path,
+    seed: int,
+) -> dict[str, Any]:
+    config_path = config_dir / f"{config_id}.yaml"
+    summary = json.loads((target / "summary.json").read_text(encoding="utf-8"))
+    overall = summary["overall"]
+    record: dict[str, Any] = {
+        "config": str(config_path),
+        "config_sha256_lf": sha256_lf(config_path),
+        "seed": seed,
+        "out_dir": str(target),
+        "results_sha256": sha256_file(target / "results.jsonl"),
+        "summary_sha256": sha256_file(target / "summary.json"),
+        "queries": overall["n"],
+        "schema_valid": overall["schema_valid"],
+        "abstain": overall["abstain"],
+        "answered": overall["n"] - overall["abstain"],
+    }
+    trace_path = target / "trace.jsonl"
+    if trace_path.exists():
+        record["trace_sha256"] = sha256_file(trace_path)
+    return record
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Run all final configs and write a manifest.")
+    parser.add_argument("--configs", nargs="*", default=list(DEFAULT_CONFIGS))
+    parser.add_argument("--config-dir", type=Path, default=Path("configs"))
+    parser.add_argument("--queries", type=Path, default=DEFAULT_QUERIES)
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--no-generate", action="store_true")
+    parser.add_argument("--query-ids-file", type=Path, default=None)
+    parser.add_argument("--skip-existing", action="store_true")
+    args = parser.parse_args(argv)
+
+    if not args.queries.exists():
+        raise SystemExit(f"query file not found: {args.queries}")
+
+    args.out.mkdir(parents=True, exist_ok=True)
+    configs: dict[str, Any] = {}
+    for config_id in args.configs:
+        config_path = args.config_dir / f"{config_id}.yaml"
+        if not config_path.exists():
+            raise SystemExit(f"config not found: {config_path}")
+        load_system_config(config_path)  # fail before a long run
+        target = run_one(
+            config_id,
+            config_dir=args.config_dir,
+            queries=args.queries,
+            out_dir=args.out,
+            limit=args.limit,
+            no_generate=args.no_generate,
+            query_ids_file=args.query_ids_file,
+            skip_existing=args.skip_existing,
+        )
+        configs[config_id] = summarize_config(
+            config_id,
+            config_dir=args.config_dir,
+            target=target,
+            seed=args.seed,
+        )
+
+    query_count = next(iter(configs.values()))["queries"] if configs else 0
+    manifest = {
+        "run_id": f"w4-final-{len(args.configs)}x{query_count}-s{args.seed}",
+        "date": datetime.now(UTC).date().isoformat(),
+        "split": str(args.queries),
+        "queries": query_count,
+        "seed": args.seed,
+        "git_commit": git_commit(),
+        "configs": configs,
+    }
+    manifest_path = args.out / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(manifest, indent=2))
+    print(f"\nwrote {manifest_path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

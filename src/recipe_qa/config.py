@@ -24,6 +24,7 @@ class ModelConfig(_Model):
     top_p: float = 0.9
     repetition_penalty: float = 1.05
     seed: int = 1
+    adapter: str | None = None
 
 
 class PromptConfig(_Model):
@@ -51,21 +52,57 @@ class RetrievalConfig(_Model):
 
 class VerificationConfig(_Model):
     enabled: bool = False
+    nli_model: str = "cross-encoder/nli-deberta-v3-base"
     nli_threshold: float = 0.5
     max_repair_rounds: int = 2
+    keep_refuted: bool = False
+    abstain_on_unsupported: bool = True
+    premise_context: bool = False
 
 
 class AbstainConfig(_Model):
     enabled: bool = False
+    sufficiency: bool = False
     sufficiency_threshold: float = 0.35
+    # `legacy` keeps the frozen B4 behavior: one score gate. `split` adds an
+    # independent coverage gate and must only be enabled after A/ACC.
+    gate: Literal["legacy", "split"] = "legacy"
+    coverage_threshold: float = 0.4
+    citations: bool = False
+    temporal: bool = False
+    require_evidence: bool = False
+
+
+class PlannerConfig(_Model):
+    enabled: bool = False
+    mode: Literal["rule", "llm"] = "rule"
+    max_subqueries: int = 3
+
+
+class RetryConfig(_Model):
+    enabled: bool = False
+    max_retries: int = 2
+    min_sufficiency: float = 0.35
 
 
 class AgentConfig(_Model):
     enabled: bool = False
+    mode: Literal["llm", "rule"] = "llm"
+    max_steps: int = 4
+    max_tool_calls: int = 3
+    max_context_tokens: int = 6000
+    max_invalid_args: int = 2
 
 
 class BudgetConfig(_Model):
     context_tokens: int = 2000
+
+
+class SecurityConfig(_Model):
+    """Optional hardening used by the red-team mitigation run."""
+
+    sanitize_evidence: bool = False
+    redact_pii: bool = False
 
 
 class SystemConfig(_Model):
@@ -76,8 +113,11 @@ class SystemConfig(_Model):
     retrieval: RetrievalConfig = Field(default_factory=RetrievalConfig)
     verification: VerificationConfig = Field(default_factory=VerificationConfig)
     abstain: AbstainConfig = Field(default_factory=AbstainConfig)
+    planner: PlannerConfig = Field(default_factory=PlannerConfig)
+    retry: RetryConfig = Field(default_factory=RetryConfig)
     agent: AgentConfig = Field(default_factory=AgentConfig)
     budget: BudgetConfig = Field(default_factory=BudgetConfig)
+    security: SecurityConfig = Field(default_factory=SecurityConfig)
 
 
 class RetrievalExperimentConfig(_Model):

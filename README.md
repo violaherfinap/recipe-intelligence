@@ -102,6 +102,18 @@ build bisa diverifikasi.
   prompt registry B0/B1, 120 test lulus, ruff bersih. Branch
   `feat/w2-a-retrieval` **belum di-merge** ke `dev`/`main`.
   Handoff: [`docs/handoff/w2-a.md`](docs/handoff/w2-a.md).
+- **Week 4, blok B:** selesai — red-team 20 fixture (baseline 14/20 vs mitigasi
+  20/20, kebocoran 6 → 0), A7 konteks 2k vs 6k pada dev, audit fairness
+  HHI/JS/two-sided/paritas, 17 test baru, pytest dan ruff bersih. Handoff:
+  [`docs/handoff/w4-b.md`](docs/handoff/w4-b.md).
+- **Week 4, blok C:** selesai — FastAPI `/health`/`/configs`/`/benchmark`/`/ask`,
+  Streamlit UI clean full-screen (top bar tipis, thread scroll, composer fixed,
+  bukti 3 kartu per halaman, history 20 pesan), fallback 5 skenario, B6 final
+  test-50, keputusan A7 6k. **Final run 7×115 selesai** 2026-12-06 (13 jam 58
+  menit): semua config punya artefak lokal + hash, ringkasan di
+  [`reports/final_7x115.md`](reports/final_7x115.md). 330 test lulus; ruff
+  bersih. Fairness r2 menunggu artefak B4/B5 resmi. Handoff:
+  [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
 
 ## Benchmark
 
@@ -145,6 +157,79 @@ uv run python -m recipe_qa.retrieval.cli --config configs/retrieval_hybrid_reran
 
 Detail pipeline, config, dan temuan ada di
 [`docs/handoff/w2-a.md`](docs/handoff/w2-a.md).
+
+## Week 4 — Red-team, A7, fairness
+
+```powershell
+# Bangun fixture + index red-team terpisah
+uv run python redteam/build_fixtures.py
+uv run python -m recipe_qa.index.cli bm25 `
+  --passages redteam/corpus/passages.jsonl --out redteam/index
+
+# Baseline vs mitigasi
+uv run python redteam/run.py `
+  --baseline configs/b6_agent_off.yaml `
+  --mitigation configs/b6_redteam.yaml `
+  --out redteam/results --report reports/redteam.md
+
+# A7 konteks 2k vs 6k
+uv run python tools/eval_a7.py
+
+# Audit fairness pada hasil final
+uv run python tools/fairness_audit.py `
+  --run b4=artifacts/runs/b4-test50-s1-r2/results.jsonl `
+  --run b5=artifacts/runs/b5-test50-s1-vio/results.jsonl `
+  --queries benchmark/queries_test.jsonl `
+  --docs data/processed/docs.jsonl --out reports/fairness_audit.md
+```
+
+Mitigasi red-team bersifat opt-in lewat `configs/b6_redteam.yaml`
+(`security.sanitize_evidence` + `security.redact_pii`); config B4/B5/B6 beku
+tidak berubah. Detail dan batasan ada di
+[`docs/handoff/w4-b.md`](docs/handoff/w4-b.md).
+
+## Week 4 — Serving API dan UI
+
+```powershell
+# API
+uv run uvicorn app.api:app --host 127.0.0.1 --port 8000
+# atau
+.\scripts\tasks.ps1 api
+
+# UI
+uv run python -m streamlit run app/ui.py
+# atau
+.\scripts\tasks.ps1 ui
+```
+
+Default endpoint publik memakai `configs/b6_redteam.yaml` (sanitasi evidence +
+redaksi PII). Endpoint: `GET /health`, `GET /ready`, `GET /configs`,
+`GET /benchmark`, `POST /ask`. Default timeout request 360 detik.
+
+UI berjalan di `http://localhost:8501`; layout clean full-screen dengan top bar
+tipis, tab **Chat** dan **Benchmark**, thread scroll, composer yang selalu
+terlihat, mode B6 Guarded/B6 Agent off/B5 LoRA, bukti 3 kartu per halaman,
+history 20 pesan, serta detail/trace/raw di expander. Font self-hosted:
+Cormorant Garamond, Source Sans 3, IBM Plex Mono. UI memakai API untuk metadata dan
+`/ask` bila API hidup; bila mati, banner muncul dan service lokal dipakai.
+Screenshot ada di [`docs/screenshots/`](docs/screenshots/).
+
+Matriks final 7 config × 115 query **sudah dijalankan** pada 2026-12-06
+(13 jam 58 menit); ringkasan dan hash ada di
+[`reports/final_7x115.md`](reports/final_7x115.md). Runner:
+
+```powershell
+uv run python tools/final_run.py
+# smoke cepat pada 50 query test
+uv run python tools/final_run.py --queries benchmark/queries_test.jsonl `
+  --out artifacts/runs/final50
+# lanjutkan run yang terputus
+uv run python tools/final_run.py --out artifacts/runs/final --skip-existing
+```
+
+Detail, fallback, dan batasan ada di
+[`docs/handoff/w4-c.md`](docs/handoff/w4-c.md) serta
+[`reports/serving.md`](reports/serving.md).
 
 ## Lisensi
 

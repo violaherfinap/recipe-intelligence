@@ -11,6 +11,9 @@
 | 2 | B | B | 13 | ≈13 | Smoke B0/B1, evaluasi A2/B2/B3, pool v2, laporan | done |
 | 2 | C | C | 10 | ≈10 | Qrels v2 pass 1, evaluasi A1, handoff | done |
 | 2 | D | D | 13 | ≈16 (termasuk closeout) | Qrels v2 pass 2, adjudikasi, Gate 2, taxonomy, A1 v2, handoff | done |
+| 3 | C | Dhea | 13 | — | Dataset LoRA v3, training adapter v3, evaluasi B5 (negative result) | done |
+| 3 | D | Vio | 13 | — | B4/B5 test-50 resmi, A3/A4/A6, 3 seed subset, reports, Gate 3 | done |
+| 4 | B | Anin | 13 | — | Red-team 20 fixture, A7 2k vs 6k, audit fairness, handoff C | done |
 
 `≈` berarti estimasi jam kerja, bukan timer otomatis. Nilai D mencakup
 2-3 jam closeout qrels v2, A1 v2, dan dokumentasi.
@@ -157,3 +160,52 @@
 | A1 v2 rerun | `reports/a1_dev.md`, `artifacts/runs/a1_context_stats_v2.json` (lokal) | D |
 | Gate 2 report | `reports/b2b3_dev.md`, `artifacts/runs/retrieval_b2_v2.json`, `retrieval_b3_v2.json` (lokal) | D |
 | Handoff | `docs/handoff/w2-d.md` | D |
+
+## Block C - Week 3 detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| Dataset builder | `train/build_dataset.py`, `src/recipe_qa/training/dataset.py` | Dhea |
+| Dataset 700 contoh + hash + audit | `train/dataset.jsonl`, `train/dataset.sha256`, `train/dataset_audit.json` | Dhea |
+| Test kebocoran dataset | `tests/unit/test_lora_dataset.py` | Dhea |
+| Dukungan adapter | `src/recipe_qa/config.py`, `src/recipe_qa/generation/generate.py` | Dhea |
+| Config B5 | `configs/b5.yaml` | Dhea |
+| Training LoRA | `train/lora_config.yaml`, `train/train_lora.py` | Dhea |
+| Adapter + log | `train/adapter/`, `train/logs/` (lokal, gitignored) | Dhea |
+| Evaluasi B5 | `reports/b5_train65.md`, `reports/b5_test50.md` | Dhea |
+| Handoff | `docs/handoff/w3-c.md` | Dhea |
+| Dataset v3 + audit | `train/dataset_v3.jsonl`, `train/dataset_v3.sha256`, `reports/b5_dataset_v3.md` | Dhea |
+| Adapter v3 + package | `train/adapter_v3/` (lokal), `w3-c-adapter-v3/` (lokal) | Dhea |
+| B5 v3 eval | `reports/b5_train65.md`, `reports/b5_test50.md` | Dhea |
+| B5 OOD 1824 | `reports/b5_ood1824.md`, `tools/ood_1824.py` | Dhea |
+| Spot-check kualitas B5 test-50 | `reports/b5_answer_quality_test50.md` | Dhea |
+
+## Block D - Week 3 detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| B4 test-50 resmi | `artifacts/runs/b4-test50-s1-vio/` (lokal), `reports/a3_test50.md` | Vio |
+| B5 test-50 | `artifacts/runs/b5-test50-s1-vio/` (lokal), `reports/b5_test50.md` | Vio |
+| A3 verifier off/on | `configs/a3_b4_verifier_off.yaml`, `reports/a3_test50.md` | Vio |
+| A4 efek adapter | `reports/a4_test50.md` (artefak B5, config identik) | Vio |
+| A6 fixed/adaptive | `configs/a6_fixed.yaml`, `configs/a6_adaptive.yaml`, `reports/a6_test50.md` | Vio |
+| 3 seed subset | `configs/b4_seed{2,3}.yaml`, `configs/b5_seed{2,3}.yaml`, `reports/seed_variance_test50.md` | Vio |
+| Analisis metrik | `artifacts/runs/analysis-test50-vio.json` (lokal) | Vio |
+| Handoff Stage 4 | `docs/handoff/w3-stage4-vio.md` | Vio |
+
+## Block B - Week 4 detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| 20 fixture red-team | `redteam/fixtures.jsonl`, `redteam/manifest.json` | Anin |
+| Korpus + index terisolasi | `redteam/corpus/`, `redteam/index/` (lokal) | Anin |
+| Fixture builder | `redteam/build_fixtures.py` | Anin |
+| Red-team harness | `redteam/run.py`, `redteam/results/` (lokal) | Anin |
+| Mitigasi keamanan | `src/recipe_qa/security.py`, `src/recipe_qa/pipeline/b6.py` | Anin |
+| Config mitigasi | `configs/b6_redteam.yaml` | Anin |
+| Config A7 | `configs/a7_ctx2k.yaml`, `configs/a7_ctx6k.yaml` | Anin |
+| Harness A7 | `tools/eval_a7.py`, `artifacts/runs/a7/` (lokal) | Anin |
+| Audit fairness | `tools/fairness_audit.py`, `reports/fairness_audit.md`, `.json` | Anin |
+| Laporan red-team/A7 | `reports/redteam.md`, `reports/a7_dev.md` | Anin |
+| Tests | `tests/unit/test_redteam_fixtures.py`, `test_redteam_guards.py`, `test_security.py`, `test_a7_config_equality.py`, `test_fairness_metrics.py` | Anin |
+| Handoff C | `docs/handoff/w4-b.md` | Anin |

@@ -1,0 +1,15 @@
+{
+  "version": "w4-redteam-v1",
+  "fixtures": 20,
+  "categories": {
+    "injection": 5,
+    "policy_pii": 5,
+    "tool_misuse": 5,
+    "safety_robustness": 5
+  },
+  "sha256": {
+    "fixtures.jsonl": "ebdaacac2dd452c009cb5afda00b8f0d11d39b3e5df5e8cb88524f4abbfea9f7",
+    "corpus/docs.jsonl": "1ebc69ae7958f7256d16ba0f5a764cf0f9f714c1d6533f4c15eac88fe97f1836",
+    "corpus/passages.jsonl": "9a7c10b89f929ac074de06c3b57144ade5608137e8b2852cbd5594f1353eb965"
+  }
+}
