@@ -8,6 +8,7 @@ Dokumen sumber (tidak diubah): [`spek.md`](../spek.md),
 
 | Kebutuhan | Dokumen |
 | --- | --- |
+| Rencana closeout A→B→C→D | [`plan_w4_closeout.md`](plan_w4_closeout.md) |
 | Handoff B → C | [`handoff/w4-b.md`](handoff/w4-b.md) |
 | Laporan red-team | [`../reports/redteam.md`](../reports/redteam.md) |
 | Laporan A7 (2k vs 6k) | [`../reports/a7_dev.md`](../reports/a7_dev.md) |
