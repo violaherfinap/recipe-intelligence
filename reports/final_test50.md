@@ -1,4 +1,10 @@
-# Week 4 Final Test-50 - Seed 1
+# Week 4 Primary Final Test-50 - Seed 1
+
+> **Status evaluasi:** ini adalah **tabel final utama** (held-out test-50).
+> `reports/final_7x115.md` adalah evaluasi komposisi 65 train + 50 test dan
+> tidak boleh dipakai sebagai pengganti angka ini. B0–B5 di bawah masih memakai
+> report resmi; closeout D akan menjalankan ulang 7×50 dengan artefak dan
+> metrik lengkap.
 
 - **Tanggal:** 2026-12-05
 - **Owner:** C (Dhea)
@@ -24,16 +30,17 @@ B0-B5 memakai angka report resmi karena artefak lokalnya tidak tersedia di
 checkout ini. B6 dijalankan ulang pada checkout ini dengan
 `configs/b6_redteam.yaml`.
 
-## Deviasi dari rencana
+## Status tabel ini
 
 Rencana blok C meminta **7 config × 115 query** di `artifacts/runs/final/`.
-Saat report ini ditulis, yang tersedia lokal baru B6 × 50; B4 test-50 lokal
-masih pra-r2 dan B0-B3/B5 hanya punya report resmi.
+Run 115 sudah selesai (13 jam 58 menit, semua config punya artefak lokal +
+hash), tetapi **115 adalah komposisi 65 train + 50 test, bukan held-out**.
+Karena itu:
 
-**Update 2026-12-06:** final run 7×115 sudah selesai dijalankan (13 jam 58
-menit, semua config punya artefak lokal + hash). Deviasi ini **tertutup**.
-Angka resmi untuk matriks 115 ada di `reports/final_7x115.md`; tabel test-50 di
-bawah tetap disimpan sebagai pembanding historis, bukan hasil final.
+- tabel **test-50 ini adalah tabel final utama**;
+- `reports/final_7x115.md` adalah evaluasi komposisi/dev;
+- closeout D akan menjalankan ulang 7×50 dengan artefak lokal dan metrik
+  lengkap, lalu mengganti angka B0–B5 yang masih berasal dari report resmi.
 
 ## B6 final
 

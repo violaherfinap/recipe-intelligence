@@ -1,10 +1,16 @@
-# Week 4 Final Run 7×115 - Seed 1
+# Week 4 Composition Run 7×115 - Seed 1
+
+> **Status evaluasi:** ini **bukan** tabel final held-out. `queries.jsonl` berisi
+> 115 query = **65 train + 50 test**; B5 dilatih dari dokumen split train.
+> Tabel final utama ada di [`final_test50.md`](final_test50.md). Gunakan angka
+> 115 hanya untuk komposisi/dev dan jangan memakainya untuk tuning atau klaim
+> final B5.
 
 - **Tanggal:** 2026-12-06
 - **Owner:** C (Dhea)
 - **Branch:** `feat/w4-c-serving`
 - **Git commit:** `c8983dc` (kode yang dijalankan, UI clean full-screen belum masuk commit ini)
-- **Data:** `benchmark/queries.jsonl` (115 query)
+- **Data:** `benchmark/queries.jsonl` (115 query: 65 train + 50 test)
 - **Seed:** 1
 - **Runner:** `uv run python tools/final_run.py --out artifacts/runs/final`
 - **Manifest:** `artifacts/runs/final/manifest.json` (lokal, gitignored)
@@ -12,7 +18,8 @@
 
 ## Ringkasan
 
-Semua 7 config dijalankan pada 115 query yang sama.
+Semua 7 config dijalankan pada 115 query yang sama (komposisi train+test, bukan
+held-out).
 
 | Config | Schema valid | Abstain | Menjawab | Verifikasi | p50 (dtk) | p95 (dtk) | Mean (dtk) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |

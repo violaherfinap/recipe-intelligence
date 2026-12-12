@@ -360,3 +360,11 @@ bagian **Rebuild di laptop lain**.
 - **UI:** clean full-screen (top bar tipis, expander Detail/Bukti, sidebar ramping, mobile drawer) selesai dan diverifikasi tanpa memanggil model.
 - **Live UI → API (2026-12-06):** `q008` lewat UI menjawab *six ounces of rice* (SUPPORTED, 2 mnt 31 dtk) dan Detail menulis “via API”; `q021`/`q031` lewat API menjawab benar. Awalnya `q028` ad-hoc abstain karena UI tidak mengirim filter. **Diperbaiki:** UI kini mengirim `year_min`/`year_max` dari toggle Tahun; `q028` (1887) → *half an hour* dan `q035` (1896) → *20 minutes*, keduanya SUPPORTED lewat API (2 `POST /ask` tercatat di log). Suite 334 test, ruff bersih. Detail: `reports/serving.md`.
 - **Peran:** sejak 2026-12-06 peran A dan D ditukar — **A = Vio, D = Lois**. Entri W1–W3, `docs/handoff/w1-*.md`–`w3-*.md`, dan `contribution_matrix.md` tetap historis; path artefak ber-suffix `-vio` tidak di-rename.
+
+## Week 4 - Blok C merged to dev (integrasi) - 2026-12-12
+
+- **Branch:** eat/w4-c-serving @ `1a6b55f` di-merge ke `dev` lewat PR #2 (merge commit `a65a923`).
+- **Tag:** `w4-c-done` diperbaiki ke `1a6b55f` (sebelumnya menunjuk `f08f77b`, sebelum fix filter tahun UI).
+- **Status:** blok C selesai; blok D (variance semua config, fairness final, A7 test-50, hallucination audit, blind review, demo) belum.
+- **Koreksi evaluasi:** 7x115 adalah komposisi 65 train + 50 test, bukan held-out. Tabel final utama adalah test-50.
+- **Repo:** `dev` sekarang memuat seluruh W3-W4; `main` masih tertinggal dan perlu keputusan promosi terpisah.

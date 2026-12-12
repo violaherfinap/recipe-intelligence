@@ -111,8 +111,10 @@ build bisa diverifikasi.
   bukti 3 kartu per halaman, history 20 pesan), fallback 5 skenario, B6 final
   test-50, keputusan A7 6k. **Final run 7×115 selesai** 2026-12-06 (13 jam 58
   menit): semua config punya artefak lokal + hash, ringkasan di
-  [`reports/final_7x115.md`](reports/final_7x115.md). 330 test lulus; ruff
-  bersih. Fairness r2 menunggu artefak B4/B5 resmi. Handoff:
+  [`reports/final_7x115.md`](reports/final_7x115.md). Catatan: 115 query =
+  65 train + 50 test, jadi angka ini adalah **evaluasi komposisi/dev**, bukan
+  held-out; tabel final utama tetap test-50. 334 test lulus; ruff bersih.
+  Fairness final dan audit lanjutan menjadi pekerjaan blok D. Handoff:
   [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
 
 ## Benchmark
@@ -214,9 +216,11 @@ Cormorant Garamond, Source Sans 3, IBM Plex Mono. UI memakai API untuk metadata 
 `/ask` bila API hidup; bila mati, banner muncul dan service lokal dipakai.
 Screenshot ada di [`docs/screenshots/`](docs/screenshots/).
 
-Matriks final 7 config × 115 query **sudah dijalankan** pada 2026-12-06
+Matriks 7 config × 115 query **sudah dijalankan** pada 2026-12-06
 (13 jam 58 menit); ringkasan dan hash ada di
-[`reports/final_7x115.md`](reports/final_7x115.md). Runner:
+[`reports/final_7x115.md`](reports/final_7x115.md). Ini adalah evaluasi
+komposisi (65 train + 50 test), **bukan held-out**; untuk angka final gunakan
+`benchmark/queries_test.jsonl` (50 query). Runner:
 
 ```powershell
 uv run python tools/final_run.py
