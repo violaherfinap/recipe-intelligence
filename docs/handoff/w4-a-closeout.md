@@ -2,7 +2,7 @@
 
 - **Tanggal:** 2026-12-13
 - **Owner:** A (Vio)
-- **Branch:** `feat/w4-a-closeout` @ `fe952b2`
+- **Branch:** `feat/w4-a-closeout` @ `7a45986`; merged ke `dev` (`464787d`)
 - **Status:** A0-A5 selesai; blocker B5 sudah digantikan rerun B2 dengan adapter v3.
 - **Handoff berikutnya:** B (Anin) - gate A->B sudah dilalui secara fungsional.
 
