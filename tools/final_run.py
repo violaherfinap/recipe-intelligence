@@ -25,7 +25,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from recipe_qa.config import load_system_config
+from recipe_qa.config import SystemConfig, load_system_config
 
 DEFAULT_CONFIGS = ("b0", "b1", "b2", "b3", "b4", "b5_final", "b6_redteam")
 DEFAULT_QUERIES = Path("benchmark/queries.jsonl")
@@ -46,6 +46,48 @@ def sha256_lf(path: Path) -> str:
     return sha256_bytes(path.read_bytes().replace(b"\r\n", b"\n"))
 
 
+def sha256_paths(paths: list[Path]) -> str | None:
+    existing = sorted(path for path in paths if path.is_file())
+    if not existing:
+        return None
+    digest = hashlib.sha256()
+    for path in existing:
+        digest.update(path.name.encode("utf-8"))
+        digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def corpus_hash() -> str | None:
+    path = ROOT / "data/processed/docs.jsonl"
+    return sha256_file(path) if path.exists() else None
+
+
+def index_hash() -> str | None:
+    index_dir = ROOT / "indexes"
+    paths = [index_dir / "dense.npy", index_dir / "dense_meta.parquet"]
+    bm25_dir = index_dir / "bm25"
+    if bm25_dir.is_dir():
+        paths.extend(path for path in bm25_dir.iterdir() if path.is_file())
+    return sha256_paths(paths)
+
+
+def prompt_hash(config: SystemConfig) -> str | None:
+    paths = [ROOT / "prompts/registry" / f"{config.prompt.registry_id}.yaml"]
+    if config.agent.enabled:
+        paths.append(ROOT / "prompts/registry/agent_v1.yaml")
+    return sha256_paths(paths)
+
+
+def adapter_hash(config: SystemConfig) -> str | None:
+    if not config.model.adapter:
+        return None
+    adapter = Path(config.model.adapter)
+    if not adapter.is_absolute():
+        adapter = ROOT / adapter
+    model_file = adapter / "adapter_model.safetensors" if adapter.is_dir() else adapter
+    return sha256_file(model_file) if model_file.exists() else None
+
+
 def git_commit() -> str:
     try:
         return subprocess.check_output(
@@ -62,6 +104,7 @@ def run_one(
     queries: Path,
     out_dir: Path,
     limit: int,
+    seed: int,
     no_generate: bool,
     query_ids_file: Path | None,
     skip_existing: bool,
@@ -80,6 +123,8 @@ def run_one(
         str(queries),
         "--out-dir",
         str(target),
+        "--seed",
+        str(seed),
     ]
     if limit:
         command.extend(["--limit", str(limit)])
@@ -96,6 +141,7 @@ def run_one(
 def summarize_config(
     config_id: str,
     *,
+    config: SystemConfig,
     config_dir: Path,
     target: Path,
     seed: int,
@@ -106,7 +152,10 @@ def summarize_config(
     record: dict[str, Any] = {
         "config": str(config_path),
         "config_sha256_lf": sha256_lf(config_path),
-        "seed": seed,
+        "seed": summary.get("seed", seed),
+        "seed_source": summary.get("seed_source", "config"),
+        "prompt_hash": prompt_hash(config),
+        "adapter_hash": adapter_hash(config),
         "out_dir": str(target),
         "results_sha256": sha256_file(target / "results.jsonl"),
         "summary_sha256": sha256_file(target / "summary.json"),
@@ -143,32 +192,51 @@ def main(argv: list[str] | None = None) -> int:
         config_path = args.config_dir / f"{config_id}.yaml"
         if not config_path.exists():
             raise SystemExit(f"config not found: {config_path}")
-        load_system_config(config_path)  # fail before a long run
+        config = load_system_config(config_path)  # fail before a long run
         target = run_one(
             config_id,
             config_dir=args.config_dir,
             queries=args.queries,
             out_dir=args.out,
             limit=args.limit,
+            seed=args.seed,
             no_generate=args.no_generate,
             query_ids_file=args.query_ids_file,
             skip_existing=args.skip_existing,
         )
         configs[config_id] = summarize_config(
             config_id,
+            config=config,
             config_dir=args.config_dir,
             target=target,
             seed=args.seed,
         )
 
     query_count = next(iter(configs.values()))["queries"] if configs else 0
+    actual_seed = next(iter(configs.values())).get("seed", args.seed) if configs else args.seed
     manifest = {
-        "run_id": f"w4-final-{len(args.configs)}x{query_count}-s{args.seed}",
+        "run_id": f"w4-final-{len(args.configs)}x{query_count}-s{actual_seed}",
         "date": datetime.now(UTC).date().isoformat(),
+        "created_at": datetime.now(UTC).isoformat(),
+        "command": subprocess.list2cmdline([sys.executable, *sys.argv]),
         "split": str(args.queries),
         "queries": query_count,
-        "seed": args.seed,
+        "seed": actual_seed,
         "git_commit": git_commit(),
+        "corpus_hash": corpus_hash(),
+        "index_hash": index_hash(),
+        "prompt_hash": {
+            config_id: record["prompt_hash"] for config_id, record in configs.items()
+        },
+        "adapter_hash": {
+            config_id: record["adapter_hash"] for config_id, record in configs.items()
+        },
+        "hash_method": {
+            "corpus": "sha256(data/processed/docs.jsonl)",
+            "index": "sha256(default dense + bm25 index files)",
+            "prompt": "sha256(prompt registry yaml files)",
+            "adapter": "sha256(adapter_model.safetensors)",
+        },
         "configs": configs,
     }
     manifest_path = args.out / "manifest.json"

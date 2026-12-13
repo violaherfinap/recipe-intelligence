@@ -114,8 +114,11 @@ build bisa diverifikasi.
   [`reports/final_7x115.md`](reports/final_7x115.md). Catatan: 115 query =
   65 train + 50 test, jadi angka ini adalah **evaluasi komposisi/dev**, bukan
   held-out; tabel final utama tetap test-50. 334 test lulus; ruff bersih.
-  Fairness final dan audit lanjutan menjadi pekerjaan blok D. Handoff:
-  [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
+  Fairness final menjadi C2; audit pass 2, blind review, dan demo menjadi D.
+  Handoff: [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
+- **Week 4 closeout A:** selesai - protokol test-50 primary, ADR 003-007/009/010,
+  claim definitions, compliance matrix, seed/manifest reproducibility, dan
+  handoff A. Commit `fe952b2` di `feat/w4-a-closeout`.
 
 ## Benchmark
 

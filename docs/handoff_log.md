@@ -365,6 +365,14 @@ bagian **Rebuild di laptop lain**.
 
 - **Branch:** eat/w4-c-serving @ `1a6b55f` di-merge ke `dev` lewat PR #2 (merge commit `a65a923`).
 - **Tag:** `w4-c-done` diperbaiki ke `1a6b55f` (sebelumnya menunjuk `f08f77b`, sebelum fix filter tahun UI).
-- **Status:** blok C selesai; blok D (variance semua config, fairness final, A7 test-50, hallucination audit, blind review, demo) belum.
+- **Status:** blok C selesai; closeout A selesai; closeout B/C/D (final test-50, A7 test-50, variance, fairness, audit, blind review, demo) belum. Sesuai `plan_w4_closeout.md`, variance/fairness/A7 berada di C/B, bukan D.
 - **Koreksi evaluasi:** 7x115 adalah komposisi 65 train + 50 test, bukan held-out. Tabel final utama adalah test-50.
 - **Repo:** `dev` sekarang memuat seluruh W3-W4; `main` masih tertinggal dan perlu keputusan promosi terpisah.
+
+## Week 4 - Blok A closeout (GitHub, artefak, protokol, reproducibility) - 2026-12-12
+
+- **Selesai:** tag `w4-c-done` diverifikasi di `1a6b55f`; `dev` head `5bfb364`; B4 r2 cocok hash; adapter v3 dipulihkan dan 14/14 `SHA256SUMS.txt` cocok; `docs/eval_protocol_w4.md`, `claim_definitions.md`, `compliance_matrix.md`, dan ADR-003–007/009/010 dibuat; `run_config.py --seed`, manifest hash lengkap, dan `make eval` ditambahkan; smoke `b0` seed 2 lolos.
+- **Belum:** B5 test-50 resmi tidak ada; sudah digantikan rerun B2 dengan adapter v3. `make` tidak terpasang lokal, tetapi perintah ekuivalen divalidasi. Commit closeout A: `fe952b2` di `feat/w4-a-closeout`; PR/merge ke `dev` menyusul.
+- **Berikutnya untuk B:** baca `docs/eval_protocol_w4.md`; gunakan manifest baru; jalankan B2/B3/B4; jangan ubah config beku B4/B5/B6; jangan pakai angka 115 sebagai held-out.
+- **Handoff:** `docs/handoff/w4-a-closeout.md`.
+- **Artefak lokal:** `artifacts/runs/README_artifacts.md`, `train/adapter_v3/`, `artifacts/runs/a4-final-smoke/` (gitignored).
