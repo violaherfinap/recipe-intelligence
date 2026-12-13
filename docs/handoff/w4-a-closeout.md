@@ -10,8 +10,8 @@
 
 - PR #2 `feat/w4-c-serving` -> `dev` sudah **MERGED** (`a65a923`).
 - Commit dokumentasi closeout C ada di `dev` (`b9d7d6a`).
-- `dev` sebelum merge A: `5bfb364` (`docs(w4): add sequential closeout plan for A/B/C/D`).
-- Commit closeout A: `fe952b2` di `feat/w4-a-closeout`; PR/merge ke `dev` dilakukan setelah dokumen ini.
+- `dev` setelah merge A: `464787d` (`Merge PR #3: W4 A closeout`).
+- Commit closeout A: `fe952b2` + `7a45986` di `feat/w4-a-closeout`; PR #3 sudah **MERGED**.
 - Tag `w4-c-done` = `1a6b55f`; sudah diverifikasi di remote dan sudah di-fetch lokal.
 - `main` masih tertinggal dari `dev`; promosi `dev` -> `main` belum dilakukan dan menunggu izin.
 

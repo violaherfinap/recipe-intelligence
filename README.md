@@ -118,7 +118,7 @@ build bisa diverifikasi.
   Handoff: [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
 - **Week 4 closeout A:** selesai - protokol test-50 primary, ADR 003-007/009/010,
   claim definitions, compliance matrix, seed/manifest reproducibility, dan
-  handoff A. Commit `fe952b2` di `feat/w4-a-closeout`.
+  handoff A. Commit `fe952b2`; merged ke `dev` via PR #3 (`464787d`).
 
 ## Benchmark
 
