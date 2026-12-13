@@ -372,7 +372,7 @@ bagian **Rebuild di laptop lain**.
 ## Week 4 - Blok A closeout (GitHub, artefak, protokol, reproducibility) - 2026-12-12
 
 - **Selesai:** tag `w4-c-done` diverifikasi di `1a6b55f`; `dev` head `5bfb364`; B4 r2 cocok hash; adapter v3 dipulihkan dan 14/14 `SHA256SUMS.txt` cocok; `docs/eval_protocol_w4.md`, `claim_definitions.md`, `compliance_matrix.md`, dan ADR-003–007/009/010 dibuat; `run_config.py --seed`, manifest hash lengkap, dan `make eval` ditambahkan; smoke `b0` seed 2 lolos.
-- **Belum:** B5 test-50 resmi tidak ada; B2 harus rerun B5 dengan adapter v3. `make` tidak terpasang lokal, tetapi perintah ekuivalen divalidasi. Belum ada commit untuk perubahan closeout A.
+- **Belum:** B5 test-50 resmi tidak ada; sudah digantikan rerun B2 dengan adapter v3. `make` tidak terpasang lokal, tetapi perintah ekuivalen divalidasi. Commit closeout A: `fe952b2` di `feat/w4-a-closeout`; PR/merge ke `dev` menyusul.
 - **Berikutnya untuk B:** baca `docs/eval_protocol_w4.md`; gunakan manifest baru; jalankan B2/B3/B4; jangan ubah config beku B4/B5/B6; jangan pakai angka 115 sebagai held-out.
 - **Handoff:** `docs/handoff/w4-a-closeout.md`.
 - **Artefak lokal:** `artifacts/runs/README_artifacts.md`, `train/adapter_v3/`, `artifacts/runs/a4-final-smoke/` (gitignored).
