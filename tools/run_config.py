@@ -81,11 +81,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--query-ids", nargs="*", default=None)
     parser.add_argument("--query-ids-file", type=Path, default=None)
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--no-generate", action="store_true")
     parser.add_argument("--out-dir", type=Path, required=True)
     args = parser.parse_args(argv)
 
     config = load_system_config(args.config)
+    seed_source = "config"
+    if args.seed is not None:
+        config.model.seed = args.seed
+        seed_source = "cli"
     queries = list(read_jsonl(args.queries))
     query_rows = {row["query_id"]: row for row in queries}
 
@@ -151,6 +156,8 @@ def main(argv: list[str] | None = None) -> int:
         "config": config.id,
         "config_path": str(args.config),
         "queries": len(rows),
+        "seed": config.model.seed,
+        "seed_source": seed_source,
         **summarize(rows),
     }
     (args.out_dir / "summary.json").write_text(

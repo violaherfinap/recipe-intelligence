@@ -1,6 +1,7 @@
 PYTHON := uv run python
+LIMIT ?=
 
-.PHONY: setup corpus index bm25 dense test lint smoke benchmark pool all passages-fixed passages-hierarchical index-fixed index-hierarchical b2-smoke b3-smoke retrieval-smoke api ui
+.PHONY: setup corpus index bm25 dense test lint smoke benchmark pool all passages-fixed passages-hierarchical index-fixed index-hierarchical b2-smoke b3-smoke retrieval-smoke api ui eval
 
 setup:
 	uv sync --extra dev
@@ -52,6 +53,13 @@ b3-smoke:
 
 retrieval-smoke:
 	$(PYTHON) -m recipe_qa.retrieval.cli --config configs/retrieval_hybrid_rerank.yaml --limit 10
+
+eval:
+	$(PYTHON) tools/run_config.py --config configs/$(CONFIG).yaml \
+	  --queries benchmark/queries_$(SPLIT).jsonl \
+	  --seed $(SEED) \
+	  --out-dir artifacts/runs/$(CONFIG)-$(SPLIT)-s$(SEED) \
+	  $(if $(LIMIT),--limit $(LIMIT),)
 
 api:
 	uv run uvicorn app.api:app --host 127.0.0.1 --port 8000
