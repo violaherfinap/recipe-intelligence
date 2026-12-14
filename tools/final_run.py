@@ -97,11 +97,35 @@ def git_commit() -> str:
         return "unknown"
 
 
+def git_state() -> dict[str, Any]:
+    """Record commit plus tracked worktree dirtiness for reproducibility."""
+    try:
+        commit = git_commit()
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain", "--untracked-files=no"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        diff = subprocess.check_output(
+            ["git", "diff", "HEAD"],
+            stderr=subprocess.DEVNULL,
+        )
+        dirty = bool(status)
+        return {
+            "commit": commit,
+            "dirty": dirty,
+            "worktree_diff_sha256": sha256_bytes(diff) if dirty else None,
+        }
+    except (OSError, subprocess.CalledProcessError):
+        return {"commit": "unknown", "dirty": None, "worktree_diff_sha256": None}
+
+
 def run_one(
     config_id: str,
     *,
     config_dir: Path,
     queries: Path,
+    qrels: Path,
     out_dir: Path,
     limit: int,
     seed: int,
@@ -121,6 +145,8 @@ def run_one(
         str(config_dir / f"{config_id}.yaml"),
         "--queries",
         str(queries),
+        "--qrels",
+        str(qrels),
         "--out-dir",
         str(target),
         "--seed",
@@ -151,6 +177,7 @@ def summarize_config(
     overall = summary["overall"]
     record: dict[str, Any] = {
         "config": str(config_path),
+        "config_sha256_raw": sha256_file(config_path),
         "config_sha256_lf": sha256_lf(config_path),
         "seed": summary.get("seed", seed),
         "seed_source": summary.get("seed_source", "config"),
@@ -175,6 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--configs", nargs="*", default=list(DEFAULT_CONFIGS))
     parser.add_argument("--config-dir", type=Path, default=Path("configs"))
     parser.add_argument("--queries", type=Path, default=DEFAULT_QUERIES)
+    parser.add_argument("--qrels", type=Path, default=Path("benchmark/qrels.jsonl"))
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--limit", type=int, default=0)
@@ -197,6 +225,7 @@ def main(argv: list[str] | None = None) -> int:
             config_id,
             config_dir=args.config_dir,
             queries=args.queries,
+            qrels=args.qrels,
             out_dir=args.out,
             limit=args.limit,
             seed=args.seed,
@@ -214,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
 
     query_count = next(iter(configs.values()))["queries"] if configs else 0
     actual_seed = next(iter(configs.values())).get("seed", args.seed) if configs else args.seed
+    state = git_state()
     manifest = {
         "run_id": f"w4-final-{len(args.configs)}x{query_count}-s{actual_seed}",
         "date": datetime.now(UTC).date().isoformat(),
@@ -221,8 +251,13 @@ def main(argv: list[str] | None = None) -> int:
         "command": subprocess.list2cmdline([sys.executable, *sys.argv]),
         "split": str(args.queries),
         "queries": query_count,
+        "queries_sha256": sha256_file(args.queries),
+        "qrels": str(args.qrels),
+        "qrels_sha256": sha256_file(args.qrels) if args.qrels.exists() else None,
         "seed": actual_seed,
-        "git_commit": git_commit(),
+        "git_commit": state["commit"],
+        "git_dirty": state["dirty"],
+        "worktree_diff_sha256": state["worktree_diff_sha256"],
         "corpus_hash": corpus_hash(),
         "index_hash": index_hash(),
         "prompt_hash": {
@@ -236,6 +271,10 @@ def main(argv: list[str] | None = None) -> int:
             "index": "sha256(default dense + bm25 index files)",
             "prompt": "sha256(prompt registry yaml files)",
             "adapter": "sha256(adapter_model.safetensors)",
+            "queries": "sha256(query file bytes)",
+            "qrels": "sha256(qrels file bytes)",
+            "config_raw": "sha256(config file bytes, platform checkout)",
+            "config_lf": "sha256(config bytes with CRLF normalized to LF)",
         },
         "configs": configs,
     }
