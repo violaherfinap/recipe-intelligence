@@ -29,6 +29,10 @@ artifacts/cache/
 /redteam/index/
 /redteam/results/
 
+# W4-B audit labels stay local so pass 2 annotators do not see them
+/artifacts/audit/hallucination_sample.jsonl
+/artifacts/audit/hallucination_pass1_b.jsonl
+
 # Local presentation artifacts (not committed)
 /docs/presentasi/
 
