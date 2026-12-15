@@ -22,10 +22,15 @@
 | 3 (seed) | [`seed_variance_test50.md`](seed_variance_test50.md) | D | Variance schema/abstain B4/B5 pada 3 seed, subset 20 query |
 | 3 (audit) | [`verifier_audit.md`](verifier_audit.md) | B | Diagnosis verifier/abstain: floor coverage, klaim agregat, citation gate, relevansi klaim |
 | 3 (fix) | [`verifier_fix_train65.md`](verifier_fix_train65.md) | B | Fix verify_claims + breakdown 27 abstain verifikasi dan 22 abstain sufficiency; usulan tau + gate split untuk ACC A |
-| 4 (final) | [`final_7x115.md`](final_7x115.md) | C | Final run 7 config × 115 query: schema, abstain, verifikasi, latency, B6 agent, hash |
-| 4 (test) | [`final_test50.md`](final_test50.md) | C | Matriks test-50 (pembanding historis); B6 run lokal |
-| 4 (serving) | [`serving.md`](serving.md) | C | API FastAPI, UI Streamlit, fallback, benchmark tab, batasan |
-| 4 (A7) | [`a7_final.md`](a7_final.md) | B | Keputusan konteks final 6k (overrun 2k vs 6k) |
+| 4 (komposisi) | [`final_7x115.md`](final_7x115.md) | C | Run komposisi 7 config × 115 (65 train + 50 test), **bukan held-out** |
+| 4 (test) | [`final_test50.md`](final_test50.md) | B | **Tabel final utama test-50** batch B2 (`w4-final-7x50-s1`) + metrik otomatis + CI |
+| 4 (serving) | [`serving.md`](serving.md) | C | API FastAPI (`/runs`, request log JSONL), UI Streamlit, fallback, benchmark tab, batasan |
+| 4 (A7 dev) | [`a7_dev.md`](a7_dev.md) | B | A7 awal 2k vs 6k pada 20 query dev |
+| 4 (A7 test-50) | [`a7_test50.md`](a7_test50.md) | B | A7 2k vs 6k pada test-50; 2k overrun 50/50, 6k 0/50 |
+| 4 (A7 final) | [`a7_final.md`](a7_final.md) | B | Keputusan konteks final 6k (dev + test-50) |
+| 4 (variance) | [`variance_final.md`](variance_final.md) | C | Variance 3 seed × subset 20 query untuk 7 config + cek determinisme seed 1 |
+| 4 (fairness) | [`fairness_audit.md`](fairness_audit.md) | C | Fairness final B4 r2 + B5 `b5_final` (HHI, JS, two-sided, paritas) |
+| 4 (audit) | [`../docs/handoff/w4-b2.md`](../docs/handoff/w4-b2.md) | B | Handoff audit halusinasi pass 1 (file blind + label) |
 
 ## Konteks Week 2
 

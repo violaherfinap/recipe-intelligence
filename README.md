@@ -119,6 +119,17 @@ build bisa diverifikasi.
 - **Week 4 closeout A:** selesai - protokol test-50 primary, ADR 003-007/009/010,
   claim definitions, compliance matrix, seed/manifest reproducibility, dan
   handoff A. Commit `fe952b2`; merged ke `dev` via PR #3 (`464787d`).
+- **Week 4 closeout B:** selesai - library metrik + CI, batch final test-50
+  `w4-final-7x50-s1` (7 config × 50, 1 seed, 1 corpus/index), A7 2k vs 6k
+  test-50 (keputusan tetap 6k), audit halusinasi 120 klaim (pass 1 manusia
+  final: 30 supported / 1 contradicted / 89 unsupported). Handoff:
+  [`docs/handoff/w4-b2.md`](docs/handoff/w4-b2.md). Merged via PR #5
+  (`31fbffd`).
+- **Week 4 closeout C:** selesai - `/runs/{run_id}`, request log
+  `logs/serving.jsonl`, `/health` flags, alias `query`/`config`, default
+  timeout API 120 detik, variance 3 seed × 20 query untuk 7 config, fairness
+  final B4 r2 + B5 `b5_final`, README/report sync. Handoff:
+  [`docs/handoff/w4-c2.md`](docs/handoff/w4-c2.md).
 
 ## Benchmark
 
@@ -180,12 +191,22 @@ uv run python redteam/run.py `
 # A7 konteks 2k vs 6k
 uv run python tools/eval_a7.py
 
-# Audit fairness pada hasil final
+# Audit fairness pada hasil final test-50
 uv run python tools/fairness_audit.py `
-  --run b4=artifacts/runs/b4-test50-s1-r2/results.jsonl `
-  --run b5=artifacts/runs/b5-test50-s1-vio/results.jsonl `
+  --run b4_r2=artifacts/runs/b4-test50-s1-r2/results.jsonl `
+  --run b5_final=artifacts/runs/final-test50/b5_final/results.jsonl `
   --queries benchmark/queries_test.jsonl `
   --docs data/processed/docs.jsonl --out reports/fairness_audit.md
+
+# Variance 3 seed pada subset 20 query (7 config x 3 seed)
+foreach ($cfg in @('b0','b1','b2','b3','b4','b5_final','b6_redteam')) {
+  foreach ($seed in @(1,2,3)) {
+    uv run python tools/run_config.py --config "configs/$cfg.yaml" `
+      --queries benchmark/subset20_variance.jsonl --seed $seed `
+      --out-dir "artifacts/runs/variance/$cfg-s$seed"
+  }
+}
+uv run python tools/variance_report.py
 ```
 
 Mitigasi red-team bersifat opt-in lewat `configs/b6_redteam.yaml`
@@ -209,7 +230,14 @@ uv run python -m streamlit run app/ui.py
 
 Default endpoint publik memakai `configs/b6_redteam.yaml` (sanitasi evidence +
 redaksi PII). Endpoint: `GET /health`, `GET /ready`, `GET /configs`,
-`GET /benchmark`, `POST /ask`. Default timeout request 360 detik.
+`GET /benchmark`, `GET /runs/{run_id}`, `POST /ask`.
+
+Default timeout API adalah **120 detik** sesuai spesifikasi; UI mengirim 360
+detik secara eksplisit karena ekor multi-hop B6 bisa lebih lama (maksimum
+override 600 detik). Setiap request ditulis ke `logs/serving.jsonl`
+(gitignored); pertanyaan disimpan sebagai SHA-256, bukan teks mentah. `/ask`
+menerima `question`/`config_id` maupun alias `query`/`config` serta field
+opsional `scope`.
 
 UI berjalan di `http://localhost:8501`; layout clean full-screen dengan top bar
 tipis, tab **Chat** dan **Benchmark**, thread scroll, composer yang selalu
@@ -226,13 +254,19 @@ komposisi (65 train + 50 test), **bukan held-out**; untuk angka final gunakan
 `benchmark/queries_test.jsonl` (50 query). Runner:
 
 ```powershell
-uv run python tools/final_run.py
-# smoke cepat pada 50 query test
+# batch final held-out test-50 (7 config x 50, seed 1)
 uv run python tools/final_run.py --queries benchmark/queries_test.jsonl `
-  --out artifacts/runs/final50
-# lanjutkan run yang terputus
-uv run python tools/final_run.py --out artifacts/runs/final --skip-existing
+  --out artifacts/runs/final-test50 --seed 1
+# matriks komposisi 7x115 (65 train + 50 test)
+uv run python tools/final_run.py
+# satu config, satu split, seed eksplisit
+make eval CONFIG=b4 SPLIT=test SEED=1
 ```
+
+Tabel final utama dan metrik lengkap + CI:
+[`reports/final_test50.md`](reports/final_test50.md). Variance:
+[`reports/variance_final.md`](reports/variance_final.md). Fairness:
+[`reports/fairness_audit.md`](reports/fairness_audit.md).
 
 Detail, fallback, dan batasan ada di
 [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md) serta

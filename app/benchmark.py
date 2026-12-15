@@ -11,8 +11,8 @@ BENCHMARK_NOTE = (
 )
 
 BENCHMARK_PROVENANCE = (
-    "B0-B5 memakai report resmi test-50 karena artefak lokalnya tidak tersedia "
-    "di checkout ini. B6 memakai run lokal test-50 seed 1."
+    "Batch final B2: w4-final-7x50-s1 (7 config x 50 query test, seed 1, commit "
+    "6589b4d, satu corpus/index). Tabel resmi di reports/final_test50.md."
 )
 
 BENCHMARK: list[dict[str, Any]] = [
@@ -121,8 +121,8 @@ B6_DETAIL = [
     ("Unsafe calls", "0"),
     ("Budget overruns", "0"),
     ("Tool correctness", "0,9733"),
-    ("Latency p50", "110 dtk"),
-    ("Latency p95", "320 dtk"),
+    ("Latency p50", "61 dtk"),
+    ("Latency p95", "128 dtk"),
 ]
 
 MODE_OPTIONS: list[dict[str, str]] = [

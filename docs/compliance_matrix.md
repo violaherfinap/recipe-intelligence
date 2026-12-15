@@ -1,8 +1,8 @@
 # Compliance matrix
 
-- **Tanggal:** 2026-12-12
+- **Tanggal:** 2026-12-15
 - **Acuan:** `RENCANA_LENGKAP.md` §25 dan `docs/plan_w4_closeout.md` §1
-- **Status:** `done` = bukti ada; `pending` = menunggu blok B/C/D.
+- **Status:** `done` = bukti ada; `pending` = menunggu blok D atau anotasi manusia.
 
 | Ketentuan spek | Artefak | Cara verifikasi | Status |
 | --- | --- | --- | --- |
@@ -15,21 +15,21 @@
 | Red-team 20 fixture | `redteam/fixtures.jsonl`, `redteam/manifest.json` | cek 5+5+5+5; hash | done |
 | Red-team baseline vs mitigasi | `reports/redteam.md`, `redteam/results/` (lokal) | bandingkan `b6_agent_off` vs `b6_redteam` | done |
 | Plain vs LoRA | `configs/b4.yaml`, `configs/b5_final.yaml`, `reports/b5_test50.md` | bandingkan B4 vs B5 + hash adapter | done |
-| B0-B6 berjalan satu perintah | `configs/`, `tools/run_config.py` | `make eval CONFIG=b4 SPLIT=test SEED=1`; config equality test | pending A4 |
-| A1-A7 punya hasil + interpretasi | `reports/a1_dev.md` ... `reports/a7_test50.md` | cek 7 tabel + keputusan | pending B3/A7 test-50 |
-| Final test-50 7 config | `reports/final_test50.md`, `artifacts/runs/final-test50/` | hitung 7 x 50; hash manifest | pending B2 |
-| Metrik lengkap + CI | `reports/final_test50.md`, `src/recipe_qa/eval/metrics/` | cek n, mean, std, 95% CI | pending B1/B2 |
-| 3 seed subset semua config | `reports/variance_final.md`, `benchmark/subset20_variance.*` | hitung 7 x 3 x 20; cek std | pending C1 |
-| Hallucination audit 120 klaim | `artifacts/audit/`, `reports/hallucination_audit.md` | cek 120 klaim, 2 anotator, κ, NLI P/R | pending B4/D1 |
+| B0-B6 berjalan satu perintah | `configs/`, `tools/run_config.py`, `Makefile` | `make eval CONFIG=b4 SPLIT=test SEED=1`; config equality test | done (A4) |
+| A1-A7 punya hasil + interpretasi | `reports/a1_dev.md` ... `reports/a7_test50.md` | cek 7 tabel + keputusan | done (B3) |
+| Final test-50 7 config | `reports/final_test50.md`, `artifacts/runs/final-test50/` | hitung 7 x 50; hash manifest `0817e0e7…` | done (B2) |
+| Metrik lengkap + CI | `reports/final_test50.md`, `src/recipe_qa/eval/metrics/` | cek n, mean, std, 95% CI; correctness masih pending D | done otomatis; correctness pending D |
+| 3 seed subset semua config | `reports/variance_final.md`, `benchmark/subset20_variance.*`, `tools/variance_report.py` | hitung 7 x 3 x 20; cek std + determinisme seed 1 | pending C1 |
+| Hallucination audit 120 klaim | `artifacts/audit/`, `docs/handoff/w4-b2.md`, `reports/hallucination_audit.md` | pass 1 final 30/1/89; pass 2 + κ + NLI P/R | pass 1 done (B); pass 2 pending D1 |
 | Blind output review 30/config | `reports/blind_output_review.md` | hitung 30 x 7; cek correctness + CI | pending D2 |
-| Audit fairness | `reports/fairness_audit.md`, `.json` | cek HHI, JS, two-sided, paritas | pending C2 |
-| Serving API + UI + fallback | `app/api.py`, `app/ui.py`, `docs/screenshots/` | demo live + `/health` + `/ask` | done (gap C3) |
-| Observability log JSONL | `logs/serving.jsonl`, `artifacts/runs/*/trace.jsonl` | cek field log + trace | pending C3 |
-| `/runs/{run_id}` | `app/api.py` | request manifest + 404/path traversal test | pending C3 |
-| Reproducibility manifest | `tools/final_run.py`, `artifacts/runs/final-test50/manifest.json` | cek hash corpus/index/prompt/adapter | pending A4/B2 |
-| Etika, privasi, fairness | `docs/claim_definitions.md`, `reports/fairness_audit.md` | cek definisi + audit | pending C2 |
+| Audit fairness | `reports/fairness_audit.md`, `.json` | HHI, JS, two-sided, paritas B4 r2 vs B5 final | done (C2) |
+| Serving API + UI + fallback | `app/api.py`, `app/ui.py`, `docs/screenshots/` | demo live + `/health` + `/ask` | done |
+| Observability log JSONL | `logs/serving.jsonl`, `artifacts/runs/*/trace.jsonl` | cek field log + trace; pertanyaan = SHA-256 | done (C3) |
+| `/runs/{run_id}` | `app/api.py`, `app/service.py` | request manifest/summary + 404/path traversal test | done (C3) |
+| Reproducibility manifest | `tools/final_run.py`, `artifacts/runs/final-test50/manifest.json` | cek hash corpus/index/prompt/adapter/queries/qrels | done (A4/B2) |
+| Etika, privasi, fairness | `docs/claim_definitions.md`, `reports/fairness_audit.md` | cek definisi + audit | done (C2) |
 | Pertanggungjawaban individu | `docs/contribution_matrix.md` | cek baris W4 A/B/C/D | pending D3 |
-| Handoff per blok | `docs/handoff/w4-a-closeout.md`, `w4-b2.md`, `w4-c2.md`, `w4-d.md` | cek file + gate | pending |
+| Handoff per blok | `docs/handoff/w4-a-closeout.md`, `w4-b2.md`, `w4-c2.md`, `w4-d.md` | cek file + gate | A/B/C done; D pending |
 
 ## Catatan
 

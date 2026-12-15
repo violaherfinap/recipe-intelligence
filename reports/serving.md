@@ -9,7 +9,8 @@
 
 Blok C menambahkan layer serving di atas pipeline B6:
 
-- FastAPI: `/health`, `/configs`, `/ask`
+- FastAPI: `/health`, `/ready`, `/configs`, `/benchmark`, `/runs/{run_id}`, `/ask`
+- Structured request log: `logs/serving.jsonl` (gitignored, tanpa teks pertanyaan mentah)
 - Streamlit UI: pilih config, tanya, lihat jawaban, claims, evidence, trace
 - Fallback eksplisit untuk lima kondisi gagal
 - Smoke test API dan unit test fallback
@@ -59,9 +60,14 @@ Contoh respons:
   "status": "ok",
   "service": "recipe-intelligence",
   "default_config": "b6_redteam",
-  "configs": 10
+  "configs": 10,
+  "model_loaded": false,
+  "index_loaded": false
 }
 ```
+
+`model_loaded`/`index_loaded` menjadi `true` setelah model/index pertama kali
+dimuat (lazy).
 
 ### `GET /ready`
 
@@ -80,6 +86,13 @@ Mengembalikan tabel B0-B6 test-50 (`schema_valid`, `abstain`, `answered`,
 provenance report/lokal), catatan “menjawab ≠ benar”, dan provenance. Sumber
 tunggalnya `app/benchmark.py`, dipakai juga saat API mati.
 
+### `GET /runs/{run_id}`
+
+Mengembalikan `summary` dan (bila ada) `manifest` dari run yang selesai.
+`run_id` dicari di `artifacts/runs/<run_id>/` lalu subdirektori
+`final-test50/`, `final/`, `variance/`. `run_id` divalidasi dengan pola
+allowlist dan penolakan `..`/path traversal; run yang tidak ada → `404`.
+
 ### `POST /ask`
 
 Request:
@@ -91,16 +104,29 @@ Request:
   "query_id": "adhoc",
   "as_of": 1796,
   "filters": null,
+  "scope": null,
   "timeout_s": 360
 }
 ```
 
-Default `timeout_s` adalah 360 detik. Nilai ini di atas p95 B6 test-50
-(~320 detik), tetapi ekor multi-hop masih bisa melewatinya (~680 detik);
-naikkan sampai 600 detik bila perlu.
+Alias `query` dan `config` juga diterima di samping `question`/`config_id`.
+Field `scope` opsional diteruskan ke query runner.
+
+Default API `timeout_s` adalah **120 detik** sesuai spesifikasi. UI mengirim
+**360 detik** secara eksplisit karena p95 B6 test-50 ~320 detik; ekor
+multi-hop masih bisa melewati 360 detik (~680 detik), jadi client boleh
+menaikkan sampai 600 detik.
+
+Setiap request ditulis ke `logs/serving.jsonl` (gitignored) dengan field:
+`request_id`, `timestamp`, `config_id`, `query_id`, `question_sha256`
+(bukan teks mentah), `as_of`, `filters`, `scope`, `latency_ms`, `wall_ms`,
+`schema_valid`, `abstain`, `abstain_reason`, `fallback_trigger`,
+`fallback_triggered`, `error`, `served_by`. Append dijaga lock; kegagalan log
+tidak menggagalkan request.
 
 Respons memuat:
 
+- `request_id`
 - `answer`
 - `claims` + verdict
 - `retrieved` evidence
@@ -216,12 +242,13 @@ uv run ruff check src tests tools redteam app
 
 Status:
 
-- Full suite lulus (**334 test**), termasuk smoke `/benchmark` dan pagination
-  history.
+- Full suite lulus (**TEST_COUNT test**), termasuk smoke `/benchmark`,
+  `/runs`, request log, dan pagination history.
 - Ruff bersih (`uv run ruff check src tests tools redteam app`).
 - Smoke API dengan stub pipeline lulus.
-- `/health`, `/configs`, `/benchmark`, dan `/ask` dengan service asli/stub
-  lulus.
+- `/health`, `/configs`, `/benchmark`, `/runs/{run_id}`, dan `/ask` dengan
+  service asli/stub lulus; path traversal ditolak dan log tidak memuat
+  pertanyaan mentah.
 - Fallback lima skenario tercakup unit test, termasuk retrieval kosong,
   retriever gagal, verifier gagal, dan schema invalid yang tetap menyimpan
   evidence/trace.
@@ -270,11 +297,11 @@ mengirim filter yang sama dengan runner benchmark. Contoh demo yang aman:
   tidak bisa dibunuh paksa di Python.
 - Screenshot UI diambil dari mode demo, bukan request model live. Jalur
   `UI → API /ask` sudah diuji live terpisah pada 2026-12-06 (lihat di atas).
-- Tabel benchmark adalah ringkasan test-50, bukan evaluasi baru; angka B0-B5
-  tetap berasal dari report resmi, bukan run ulang. Matriks 115 ada di
+- Tabel benchmark adalah ringkasan test-50; angka final resmi ada di
+  `reports/final_test50.md` (batch B2). Matriks 115 (komposisi) ada di
   `reports/final_7x115.md`.
 - Final run 7×115 selesai 2026-12-06 (13 jam 58 menit); artefak dan hash ada di
   `artifacts/runs/final/` (gitignored), ringkasan di `reports/final_7x115.md`.
-- A7 test-50 terpisah tidak dijalankan; keputusan 6k memakai A7 dev + B6 final.
-- Fairness audit r2 belum dijalankan ulang karena artefak B4/B5 r2 tidak ada
-  lokal.
+- A7 test-50 sudah dijalankan B (`reports/a7_test50.md`); keputusan tetap 6k.
+- Fairness final memakai B4 r2 + B5 `b5_final` batch test-50
+  (`reports/fairness_audit.md`).
