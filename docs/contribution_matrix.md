@@ -13,7 +13,11 @@
 | 2 | D | D | 13 | ≈16 (termasuk closeout) | Qrels v2 pass 2, adjudikasi, Gate 2, taxonomy, A1 v2, handoff | done |
 | 3 | C | Dhea | 13 | — | Dataset LoRA v3, training adapter v3, evaluasi B5 (negative result) | done |
 | 3 | D | Vio | 13 | — | B4/B5 test-50 resmi, A3/A4/A6, 3 seed subset, reports, Gate 3 | done |
-| 4 | B | Anin | 13 | — | Red-team 20 fixture, A7 2k vs 6k, audit fairness, handoff C | done |
+| 4 | A | Vio | 13 | — | Closeout A: PR #3, protokol test-50, ADR 003-007/009/010, claim definitions, compliance matrix, reproducibility | done |
+| 4 | B | Anin | 13 | — | Red-team 20 fixture, A7 2k vs 6k dev, audit fairness awal, handoff C | done |
+| 4 | B closeout | Anin | — | — | Metrik final + CI, batch final test-50 7x50, A7 test-50, pass 1 audit 120 klaim, handoff w4-b2 | done |
+| 4 | C closeout | Dhea | — | — | Serving gaps (`/runs`, log JSONL, health flags, timeout 120), variance 3 seed subset 20, fairness final, README/report, handoff w4-c2 | done |
+| 4 | D | Lois | 13 | — | Pass 2 audit, blind review 30/config, contribution matrix, demo, closeout (laporan dikecualikan) | pending |
 
 `≈` berarti estimasi jam kerja, bukan timer otomatis. Nilai D mencakup
 2-3 jam closeout qrels v2, A1 v2, dan dokumentasi.
@@ -209,3 +213,36 @@
 | Laporan red-team/A7 | `reports/redteam.md`, `reports/a7_dev.md` | Anin |
 | Tests | `tests/unit/test_redteam_fixtures.py`, `test_redteam_guards.py`, `test_security.py`, `test_a7_config_equality.py`, `test_fairness_metrics.py` | Anin |
 | Handoff C | `docs/handoff/w4-b.md` | Anin |
+
+## Week 4 - Closeout A detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| Protokol test-50 vs 115 | `docs/eval_protocol_w4.md` | Vio |
+| Definisi klaim | `docs/claim_definitions.md` | Vio |
+| Compliance matrix | `docs/compliance_matrix.md` | Vio |
+| ADR 003-007/009/010 | `docs/adr/` | Vio |
+| Reproducibility (`--seed`, manifest hash, `make eval`) | `tools/run_config.py`, `tools/final_run.py`, `Makefile` | Vio |
+| Handoff | `docs/handoff/w4-a-closeout.md` | Vio |
+
+## Week 4 - Closeout B detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| Metrik final + CI | `src/recipe_qa/eval/metrics/` (answer, citations, evidence, run, stats, temporal) | Anin |
+| Batch final test-50 | `artifacts/runs/final-test50/` (lokal), `reports/final_test50.md` | Anin |
+| A7 test-50 | `reports/a7_test50.md`, `tools/eval_a7.py` | Anin |
+| Sampler + pass 1 audit | `tools/audit_claims.py`, `tools/audit_review.py`, `artifacts/audit/hallucination_blind.jsonl` | Anin |
+| Handoff | `docs/handoff/w4-b2.md` | Anin |
+
+## Week 4 - Closeout C detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| Endpoint `/runs/{run_id}` | `app/service.py`, `app/api.py`, `tests/integration/test_api_smoke.py` | Dhea |
+| Structured request log | `logs/serving.jsonl` (gitignored), `app/service.py` | Dhea |
+| Health flags, alias, timeout 120 | `app/api.py`, `app/service.py` | Dhea |
+| Variance 3 seed subset 20 | `benchmark/subset20_variance.*`, `tools/variance_report.py`, `reports/variance_final.md` | Dhea |
+| Fairness final | `tools/fairness_audit.py`, `reports/fairness_audit.md`, `.json` | Dhea |
+| Sync README/report/benchmark | `README.md`, `reports/serving.md`, `app/benchmark.py` | Dhea |
+| Handoff | `docs/handoff/w4-c2.md` | Dhea |

@@ -99,3 +99,79 @@ def test_ask_rejects_unknown_config() -> None:
 def test_ask_rejects_empty_question() -> None:
     response = _client().post("/ask", json={"question": "", "config_id": "b6_redteam"})
     assert response.status_code == 422
+
+
+class RunStubService(StubService):
+    last_kwargs: dict[str, Any] = {}
+
+    def get_run(self, run_id: str) -> dict[str, Any]:
+        if run_id != "b4":
+            raise KeyError(f"run not found: {run_id}")
+        return {"run_id": "b4", "summary": {"overall": {"n": 50}}, "manifest": {}}
+
+    def health_state(self) -> dict[str, Any]:
+        return {"model_loaded": True, "index_loaded": False, "configs": 2}
+
+    def ask(self, question: str, **kwargs: Any) -> dict[str, Any]:
+        self.last_kwargs = dict(kwargs)
+        return super().ask(question, **kwargs)
+
+
+def _run_client() -> tuple[TestClient, RunStubService]:
+    service = RunStubService()
+    return TestClient(create_app(service)), service
+
+
+def test_health_reports_loaded_flags() -> None:
+    payload = _client().get("/health").json()
+    assert payload["model_loaded"] is False
+    assert payload["index_loaded"] is False
+    client, _ = _run_client()
+    payload = client.get("/health").json()
+    assert payload["model_loaded"] is True
+    assert payload["index_loaded"] is False
+
+
+def test_run_detail() -> None:
+    client, _ = _run_client()
+    response = client.get("/runs/b4")
+    assert response.status_code == 200
+    assert response.json()["run_id"] == "b4"
+    assert response.json()["summary"]["overall"]["n"] == 50
+
+
+def test_run_detail_unknown_is_404() -> None:
+    assert _client().get("/runs/not-real").status_code == 404
+
+
+def test_ask_accepts_query_and_config_aliases() -> None:
+    client, _ = _run_client()
+    response = client.post(
+        "/ask",
+        json={"query": "How long is the cake baked?", "config": "b4"},
+    )
+    assert response.status_code == 200
+    assert response.json()["answer"]["answer"] == "ok"
+
+
+def test_ask_default_timeout_is_120_and_accepts_override() -> None:
+    client, service = _run_client()
+    response = client.post("/ask", json={"question": "hello", "config_id": "b4"})
+    assert response.status_code == 200
+    assert service.last_kwargs["timeout_s"] == 120.0
+    response = client.post(
+        "/ask",
+        json={"question": "hello", "config_id": "b4", "timeout_s": 360},
+    )
+    assert response.status_code == 200
+    assert service.last_kwargs["timeout_s"] == 360.0
+
+
+def test_ask_passes_scope() -> None:
+    client, service = _run_client()
+    response = client.post(
+        "/ask",
+        json={"question": "hello", "config_id": "b4", "scope": "year:1796"},
+    )
+    assert response.status_code == 200
+    assert service.last_kwargs["scope"] == "year:1796"

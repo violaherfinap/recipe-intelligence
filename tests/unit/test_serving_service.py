@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import time
 from typing import Any
 
@@ -155,3 +156,83 @@ def test_service_adds_warning_for_failed_tool() -> None:
     result = _service(runner).ask("question", config_id="b6_redteam")
     assert result["warnings"]
     assert "tool call" in result["warnings"][0]
+
+
+def test_service_writes_structured_log_without_raw_question(tmp_path) -> None:
+    log_path = tmp_path / "serving.jsonl"
+
+    def runner(*args: Any, **kwargs: Any) -> dict:
+        return {"answer": dict(ANSWER), "schema_valid": True, "latency_ms": 12.5}
+
+    service = ServingService(
+        generator_factory=lambda config: object(),
+        retriever_factory=lambda config: object(),
+        verifier_factory=lambda model: object(),
+        log_path=log_path,
+    )
+    service._runner = runner
+
+    result = service.ask(
+        "How long is the secret cake baked?",
+        config_id="b6_redteam",
+        query_id="adhoc",
+        filters={"year_min": 1887, "year_max": 1887},
+    )
+    assert result["request_id"]
+    records = [json.loads(line) for line in log_path.read_text(encoding="utf-8").splitlines()]
+    assert len(records) == 1
+    record = records[0]
+    assert record["config_id"] == "b6_redteam"
+    assert record["query_id"] == "adhoc"
+    assert record["filters"] == {"year_min": 1887, "year_max": 1887}
+    assert record["request_id"] == result["request_id"]
+    assert "secret cake" not in log_path.read_text(encoding="utf-8")
+    assert len(record["question_sha256"]) == 64
+
+
+def test_service_health_state_tracks_loaded_objects() -> None:
+    service = ServingService(
+        generator_factory=lambda config: object(),
+        retriever_factory=lambda config: object(),
+        verifier_factory=lambda model: object(),
+    )
+    service._runner = lambda *args, **kwargs: {
+        "answer": dict(ANSWER),
+        "schema_valid": True,
+        "retrieved": [{"passage_id": "p1"}],
+    }
+    assert service.health_state()["model_loaded"] is False
+    service.ask("question", config_id="b6_redteam")
+    state = service.health_state()
+    assert state["model_loaded"] is True
+    assert state["index_loaded"] is True
+
+
+def test_get_run_reads_summary_and_rejects_traversal(tmp_path) -> None:
+    run_dir = tmp_path / "b4"
+    run_dir.mkdir()
+    (run_dir / "summary.json").write_text('{"overall": {"n": 50}}', encoding="utf-8")
+    service = ServingService(runs_dir=tmp_path)
+    payload = service.get_run("b4")
+    assert payload["run_id"] == "b4"
+    assert payload["summary"]["overall"]["n"] == 50
+    assert payload["manifest"] is None
+
+    try:
+        service.get_run("../b4")
+    except KeyError:
+        pass
+    else:  # pragma: no cover - explicit failure path
+        raise AssertionError("path traversal should be rejected")
+
+
+def test_get_run_resolves_final_test50_subdir_and_parent_manifest(tmp_path) -> None:
+    final_dir = tmp_path / "final-test50"
+    run_dir = final_dir / "b4"
+    run_dir.mkdir(parents=True)
+    (run_dir / "summary.json").write_text('{"overall": {"n": 50}}', encoding="utf-8")
+    (final_dir / "manifest.json").write_text('{"run_id": "w4-final-7x50-s1"}', encoding="utf-8")
+    service = ServingService(runs_dir=tmp_path)
+    payload = service.get_run("b4")
+    assert payload["run_id"] == "b4"
+    assert payload["manifest"]["run_id"] == "w4-final-7x50-s1"

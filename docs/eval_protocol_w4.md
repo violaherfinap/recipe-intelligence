@@ -64,11 +64,12 @@ Setiap angka wajib menyertakan `n`. Metrik utama wajib menyertakan mean, std, da
 ## 6. Deviasi yang disetujui
 
 1. **7×115 adalah komposisi/dev**, bukan held-out; tabel final tetap test-50.
-2. **A7 2k vs 6k test-50** belum dijalankan saat protokol ini ditulis; keputusan final harus memakai bukti test-50 di B3.
-3. **Fairness final** belum dijalankan pada B4 r2/B5 resmi; angka pra-r2 tidak boleh diklaim final.
+2. **A7 2k vs 6k test-50** sudah dijalankan B (`reports/a7_test50.md`): 2k overrun 50/50, 6k 0/50; keputusan tetap 6k.
+3. **Fairness final** sudah dijalankan C pada B4 r2 + B5 `b5_final` batch B2 (`reports/fairness_audit.md`); angka pra-r2 tidak dipakai lagi.
 4. **B5 adalah kandidat/negative result**; B4 tetap baseline utama.
 5. **Model 0.5B, satu model, CPU-only**; hasil tidak otomatis berlaku untuk model lain.
 6. **Laporan akhir `docs/laporan.md` dikecualikan** dari closeout ini.
+7. **Variance 3 seed** hanya pada subset 20 query (bukan test-50 penuh); std subset tidak diekstrapolasi ke test-50 (`reports/variance_final.md`).
 
 ## 7. Reproducibility
 

@@ -1,11 +1,13 @@
-# Recipe Intelligence — Ikhtisar Proyek dari Awal sampai Week 4 Blok A Closeout
+# Recipe Intelligence - Ikhtisar Proyek dari Awal sampai Week 4 Closeout C
 
 **Status terakhir:** Week 3 selesai (Gate 3 PASS, 2 Desember 2026); Week 4 blok A
 (B6 + A5), blok B (red-team, A7, fairness), blok C (serving API/UI + final run),
-dan closeout A (GitHub, artefak, protokol, reproducibility) selesai per
-12 Desember 2026. Blok B/C/D closeout (final test-50, variance, fairness, audit,
-demo) belum selesai.
-**Basis kode terbaru:** `dev` @ `5bfb364` (closeout A; perubahan belum di-commit)
+closeout A (GitHub, protokol, reproducibility), closeout B (metrik, final
+test-50, A7 test-50, audit pass 1), dan closeout C (variance, fairness final,
+serving gaps) selesai per 15 Desember 2026. Yang tersisa hanya closeout D:
+audit pass 2 + adjudikasi, blind review correctness, demo live, dan handoff D.
+**Basis kode terbaru:** `feat/w4-c2-closeout` (basis `dev` `31fbffd`; merge PR
+dan tag `w4-c2-done` menyusul)
 **Tag akhir Week 3:** `w3-test-s1` dan `w3-gate3` @ `fe9ccd6`  
 **Tag Week 4 B:** `w4-b-frozen` @ `9f4bb06`  
 **Tag Week 4 C:** `w4-c-done` @ `1a6b55f`  
@@ -835,23 +837,45 @@ memuat hash corpus/index/prompt/adapter + command + timestamp, dan `make eval`
 tersedia (dengan `LIMIT` opsional untuk smoke). Handoff:
 `docs/handoff/w4-a-closeout.md`.
 
-**Blok D (Lois) — belum selesai.** Sesuai `docs/plan_w4_closeout.md`, D
-mengerjakan hallucination audit pass 2, blind output review 30 item/config,
-contribution matrix, demo live, dan closeout. Variance 3 seed, fairness final,
-dan A7 test-50 berada di blok C/B, bukan D, agar tidak terjadi duplikasi.
-Laporan akhir dikecualikan dari rencana closeout ini.
+**Closeout B (Anin) — metrik, final test-50, A7, audit pass 1.** Library metrik
+final (evidence recall, citation P/R, temporal, CI bootstrap) ditambahkan dan
+dipakai untuk batch `w4-final-7x50-s1`: 7 config × 50 query test, seed 1, satu
+corpus/index, manifest + hash lengkap. Hasil utama: B4 r2 49/50 schema dan
+44/50 abstain, B5 `b5_final` 50/50 dan 42/50, B6 49/50 dan 41/50. A7 2k vs 6k
+di test-50 menunjukkan 2k overrun 50/50 dan 6k 0/50; keputusan tetap 6k.
+Audit halusinasi memakai 142 atom (fallback dari 116 klaim) dan pass 1 manusia
+final 30 supported / 1 contradicted / 89 unsupported. Handoff:
+`docs/handoff/w4-b2.md`.
+
+**Closeout C (Dhea) — variance, fairness final, serving gaps.** Variance 3 seed
+× 20 query dijalankan untuk 7 config (420 run); schema valid rate 0,9167–1,0000
+dengan std maksimum 0,0289, dan seed 1 subset identik 20/20 dengan potongan
+test-50 untuk semua config. Fairness final memakai B4 r2 + B5 `b5_final`: HHI
+sitasi 0,4600 vs 0,2042 (corpus 0,2283), JS 0,3122 vs 0,0523, two-sided 0/0 vs
+2/2 (n kecil). Serving ditutup sesuai spec: `GET /runs/{run_id}`, request log
+`logs/serving.jsonl` (SHA-256 pertanyaan, bukan teks mentah), flag
+`model_loaded`/`index_loaded`, alias `query`/`config`, `scope`, dan default
+timeout API 120 detik. Handoff: `docs/handoff/w4-c2.md`.
+
+**Blok D (Lois) — belum selesai.** Sisa pekerjaan: pass 2 audit halusinasi pada
+120 item blind + agreement/adjudikasi, mengisi correctness 0/1/2 untuk blind
+review 30 item/config, update contribution matrix W4 D, demo live + screenshot
+terbaru, dan handoff `w4-d.md`. Laporan akhir dikecualikan dari rencana closeout
+ini.
 
 **Prinsip yang dijaga:** sanitasi/redaksi bersifat opt-in lewat field `security`,
 sehingga perilaku default B0–B6 dan angka A5 tetap valid. Tidak ada tuning pada
 test-50; A7 memakai dev dan fairness hanya membaca artefak yang ada.
 
 **Hasil uji:** 17 test baru blok B (fixture, guard, security, config A7,
-fairness); blok C menambah test serving/API/UI hingga total 334 test lulus dan
+fairness); blok C menambah test serving/API/UI; closeout B/C menambah test
+metrik, variance, dan serving gaps hingga total **382 test lulus** dan
 `ruff check src tests tools redteam app` bersih. Closeout A memvalidasi seed
 override + manifest lewat smoke `b0` (`--limit 1 --no-generate --seed 2`) dan
 `ruff` pada `tools/`. Handoff B: `docs/handoff/w4-b.md`; tag `w4-b-frozen`.
-Handoff C: `docs/handoff/w4-c.md`; tag `w4-c-done`. Handoff A closeout:
-`docs/handoff/w4-a-closeout.md`.
+Handoff B closeout: `docs/handoff/w4-b2.md`. Handoff C: `docs/handoff/w4-c.md`;
+tag `w4-c-done`. Handoff C closeout: `docs/handoff/w4-c2.md`; tag
+`w4-c2-done`. Handoff A closeout: `docs/handoff/w4-a-closeout.md`.
 
 ---
 
@@ -960,60 +984,44 @@ lokal/gitignored. Yang masuk Git adalah kode, config, laporan, hash, dan handoff
     menggantikan audit manusia; hasil tidak otomatis berlaku untuk model lain.
 13. **Pass red-team tidak mensyaratkan schema valid.** Abstain `format_error`
     yang tidak bocor dianggap aman, sehingga schema mitigation 19/20.
-14. **Audit fairness masih memakai artefak B4 pra-r2** (abstain 39/50). Artefak
-    resmi B4 r2 dan B5 test-50 belum diverifikasi di checkout ini, jadi angka
-    fairness belum final dan wajib dihitung ulang pada closeout D.
-15. **A7 baru dev 20 query.** Keputusan 6k memakai A7 dev + B6 test-50, tetapi
-    perbandingan 2k vs 6k di test-50 belum dijalankan; ini deviasi yang harus
-    ditutup pada closeout D.
+14. **Fairness final sudah memakai B4 r2 + B5 `b5_final`**, tetapi n menjawab
+    sangat kecil (6 dan 8), two-sided eligible 13, dan B4 punya penyebut 0;
+    angka paritas bersifat deskriptif, bukan bukti bebas bias.
+15. **A7 test-50 sudah dijalankan.** 2k overrun 50/50 dan 6k 0/50; schema/end
+    task sama, sehingga keputusan 6k tetap. Deviasi A7 dev-only sudah tertutup.
 16. **Final 7×115 adalah evaluasi komposisi**, bukan held-out. `queries.jsonl`
     berisi 65 train + 50 test; B5 dilatih dari dokumen split train, sehingga
     angka 115 tidak boleh dipakai untuk klaim final B5. Tabel final utama adalah
     test-50.
-17. **Serving belum punya structured request log JSONL** dan endpoint
-    `/runs/{run_id}`; keduanya masih menjadi gap spesifikasi §17.1/§18.
-18. **Referensi waktu:** dokumen ini diperbarui 12 Desember 2026 setelah
-    closeout A; pekerjaan closeout B/C/D belum tercakup.
+17. **Serving sudah punya request log JSONL dan `/runs/{run_id}`**, tetapi
+    belum ada autentikasi/rate limit; log menyimpan SHA-256 pertanyaan, bukan
+    teks mentah.
+18. **Referensi waktu:** dokumen ini diperbarui 15 Desember 2026 setelah
+    closeout C; pekerjaan closeout D belum tercakup.
 
 ---
 
-## 10. Yang belum dikerjakan (closeout B/C/D)
+## 10. Yang belum dikerjakan (closeout D)
 
-Blok A (B6 + A5), blok B (red-team, A7, fairness), blok C (serving API/UI,
-final run), dan closeout A (GitHub, artefak, protokol, reproducibility) sudah
-selesai. Branch C sudah di-merge ke `dev` lewat PR #2 pada 12 Desember 2026.
-Yang tersisa:
+Blok A, B, C, closeout A, closeout B, dan closeout C sudah selesai. `dev`
+memuat PR #2 (C), PR #3 (A), dan PR #5 (B); closeout C di-merge lewat PR
+terpisah. Yang tersisa hanya pekerjaan D:
 
-1. **B5 test-50 resmi / rerun** — artefak resmi belum ada; adapter v3 sudah
-   tersedia dan terverifikasi, jadi B2 dapat menjalankan ulang B5.
-2. **Final test-50 sebagai tabel utama** — jalankan ulang 7 config × 50 query
-   dengan artefak lokal, metrik lengkap, dan hash; turunkan 7×115 menjadi
-   evaluasi komposisi/dev (B2).
-3. **Metrik lengkap** — answer correctness, evidence recall, citation
-   precision/recall, unsupported claim rate, temporal accuracy/stale evidence,
-   hallucination rate, mean ± std, dan 95% CI bootstrap (B1/B2).
-4. **A7 test-50 2k vs 6k** — menutup deviasi keputusan 6k yang baru memakai dev
-   (B3).
-5. **Variance 3 seed untuk semua config** — saat ini hanya B4/B5 pada subset 20
-   (C1).
-6. **Fairness final** — jalankan ulang pada B4 r2 dan B5 resmi; angka sekarang
-   masih dari B4 pra-r2 (C2).
-7. **Hallucination audit 120 klaim** — 2 anotator, κ, adjudikasi, dan
-   perbandingan precision/recall dengan verifier NLI (B4/D1).
-8. **Blind output review 30 item/config** — rubric correctness + evidence
-   support (D2).
-9. **Serving gaps** — `GET /runs/{run_id}`, structured JSONL request log,
-   `/health` dengan `model_loaded`/`index_loaded`, dan default timeout sesuai
-   spec (C3).
-10. **Contribution matrix W4 A/B/C/D** dan handoff `docs/handoff/w4-b2.md`,
-    `w4-c2.md`, `w4-d.md` (D3/D5).
-11. **Demo live + screenshot terbaru** setelah endpoint/log berubah (D4).
+1. **Hallucination audit pass 2 + adjudikasi** — anotator kedua membaca 120
+   item blind, hitung Cohen's κ terhadap pass 1, adjudikasi disagreement, lalu
+   bandingkan precision/recall dengan verifier NLI. Jangan memakai draft NLI
+   sebagai ground truth.
+2. **Blind output review 30 item/config** — isi correctness 0/1/2 + evidence
+   support memakai template B; laporkan mean + 95% CI per config.
+3. **Contribution matrix W4 D** dan handoff `docs/handoff/w4-d.md`.
+4. **Demo live UI → API + screenshot terbaru** setelah endpoint/log berubah
+   (`/runs`, request log, health flags, timeout 120).
+5. **Closeout D** — verifikasi semua baris compliance matrix yang masih
+   pending, lalu tutup gate D.
 
-Dokumen wajib closeout A sudah ada: `docs/eval_protocol_w4.md`,
-`docs/claim_definitions.md`, `docs/compliance_matrix.md`, dan
-`docs/adr/003`–`007`, `009`, `010`. Laporan akhir `docs/laporan.md` dan slide
-presentasi **dikecualikan** dari rencana closeout ini; report hasil eksperimen
-tetap diperbarui karena bagian dari validitas data.
+Laporan akhir `docs/laporan.md` dan slide presentasi **dikecualikan** dari
+rencana closeout ini; report hasil eksperimen tetap diperbarui karena bagian
+dari validitas data.
 
 Isu terbuka yang perlu keputusan:
 

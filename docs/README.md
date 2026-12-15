@@ -14,9 +14,13 @@ Dokumen sumber (tidak diubah): [`spek.md`](../spek.md),
 | Compliance matrix | [`compliance_matrix.md`](compliance_matrix.md) |
 | Handoff A closeout | [`handoff/w4-a-closeout.md`](handoff/w4-a-closeout.md) |
 | Handoff B → C | [`handoff/w4-b.md`](handoff/w4-b.md) |
+| Handoff B closeout → C | [`handoff/w4-b2.md`](handoff/w4-b2.md) |
+| Handoff C closeout → D | [`handoff/w4-c2.md`](handoff/w4-c2.md) |
 | ADR Week 4 | [`adr/003-base-model-0.5b.md`](adr/003-base-model-0.5b.md) ... [`adr/010-redteam-index-isolation.md`](adr/010-redteam-index-isolation.md) |
 | Laporan red-team | [`../reports/redteam.md`](../reports/redteam.md) |
-| Laporan A7 (2k vs 6k) | [`../reports/a7_dev.md`](../reports/a7_dev.md) |
+| Laporan A7 (2k vs 6k) | [`../reports/a7_test50.md`](../reports/a7_test50.md) |
+| Final test-50 | [`../reports/final_test50.md`](../reports/final_test50.md) |
+| Variance 3 seed | [`../reports/variance_final.md`](../reports/variance_final.md) |
 | Audit fairness | [`../reports/fairness_audit.md`](../reports/fairness_audit.md) |
 
 ## Week 3 (arsip)
