@@ -242,7 +242,7 @@ uv run ruff check src tests tools redteam app
 
 Status:
 
-- Full suite lulus (**TEST_COUNT test**), termasuk smoke `/benchmark`,
+- Full suite lulus (**382 test**), termasuk smoke `/benchmark`,
   `/runs`, request log, dan pagination history.
 - Ruff bersih (`uv run ruff check src tests tools redteam app`).
 - Smoke API dengan stub pipeline lulus.

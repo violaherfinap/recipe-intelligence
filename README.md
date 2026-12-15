@@ -113,7 +113,7 @@ build bisa diverifikasi.
   menit): semua config punya artefak lokal + hash, ringkasan di
   [`reports/final_7x115.md`](reports/final_7x115.md). Catatan: 115 query =
   65 train + 50 test, jadi angka ini adalah **evaluasi komposisi/dev**, bukan
-  held-out; tabel final utama tetap test-50. 334 test lulus; ruff bersih.
+  held-out; tabel final utama tetap test-50. (Jumlah test per 2026-12-06: 334.)
   Fairness final menjadi C2; audit pass 2, blind review, dan demo menjadi D.
   Handoff: [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
 - **Week 4 closeout A:** selesai - protokol test-50 primary, ADR 003-007/009/010,
@@ -128,8 +128,8 @@ build bisa diverifikasi.
 - **Week 4 closeout C:** selesai - `/runs/{run_id}`, request log
   `logs/serving.jsonl`, `/health` flags, alias `query`/`config`, default
   timeout API 120 detik, variance 3 seed × 20 query untuk 7 config, fairness
-  final B4 r2 + B5 `b5_final`, README/report sync. Handoff:
-  [`docs/handoff/w4-c2.md`](docs/handoff/w4-c2.md).
+  final B4 r2 + B5 `b5_final`, README/report sync. **382 test lulus; ruff
+  bersih.** Handoff: [`docs/handoff/w4-c2.md`](docs/handoff/w4-c2.md).
 
 ## Benchmark
 
