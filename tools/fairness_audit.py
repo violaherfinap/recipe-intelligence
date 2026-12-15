@@ -168,7 +168,12 @@ def _audit_run(label: str, path: Path, docs: dict[str, dict], queries: dict[str,
 
 def _report(audits: list[dict], docs_count: int, queries_count: int) -> str:
     lines = [
-        "# Fairness audit",
+        "# Fairness audit (final test-50)",
+        "",
+        "> **Status Week 4 C:** angka final memakai batch test-50 seed 1 — B4 r2",
+        "> (`artifacts/runs/b4-test50-s1-r2/`) dan B5 `b5_final` hasil rerun B2",
+        "> dengan adapter v3 (`artifacts/runs/final-test50/b5_final/`). Bukan lagi",
+        "> artefak B4 pra-r2.",
         "",
         f"- Dokumen korpus: {docs_count}",
         f"- Query: {queries_count}",
@@ -177,11 +182,24 @@ def _report(audits: list[dict], docs_count: int, queries_count: int) -> str:
         "- HHI rendah = sitasi lebih tersebar; JS rendah = distribusi sitasi",
         "  lebih dekat ke distribusi korpus.",
         "",
-        "## Ringkasan",
+        "## Sumber artefak",
         "",
-        "| Run | n | Dijawab | Citation HHI | Corpus HHI | JS | Two-sided |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Run | Path | SHA-256 |",
+        "| --- | --- | --- |",
     ]
+    for audit in audits:
+        lines.append(
+            f"| {audit['label']} | `{audit['path']}` | `{audit['sha256']}` |"
+        )
+    lines.extend(
+        [
+            "",
+            "## Ringkasan",
+            "",
+            "| Run | n | Dijawab | Citation HHI | Corpus HHI | JS | Two-sided |",
+            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
     for audit in audits:
         two = audit["two_sided"]
         lines.append(
@@ -243,24 +261,44 @@ def _report(audits: list[dict], docs_count: int, queries_count: int) -> str:
                 f"| {year} | {block['n']} | {block['answered']} | {block['abstain']} |"
             )
         lines.append("")
+    lines.extend(["## Sitasi per source_year", ""])
+    for audit in audits:
+        lines.extend(
+            [
+                f"### {audit['label']}",
+                "",
+                "| Tahun | Sitasi |",
+                "| ---: | ---: |",
+            ]
+        )
+        for year, count in audit["evidence_years"].items():
+            lines.append(f"| {year} | {count} |")
+        lines.append("")
     lines.extend(
         [
             "## Batasan",
             "",
-            "- n per slice/tahun kecil; angka paritas bersifat eksploratif.",
+            "- n per slice/tahun kecil; angka paritas bersifat eksploratif. Two-sided",
+            "  hanya dihitung pada pertanyaan eligible yang dijawab, sehingga",
+            "  penyebutnya bisa 0 (0/0 ditulis 0.0000, bukan bukti paritas).",
             "- Benchmark tidak punya label formalitas query. Proxy yang dipakai",
             "  adalah kata pertama pertanyaan (how/which/did/what/...).",
-            "- Sitasi hanya dari klaim SUPPORTED; abstain tidak menyumbang sitasi.",
-            "- Run B4 yang tersedia di checkout ini adalah artefak pra-r2; angka",
-            "  resmi r2 ada di `reports/b4_test50.md` dan harus dipakai untuk",
-            "  laporan final bila artefaknya tersedia.",
-            "- Jalankan ulang script ini pada hasil final C sebelum klaim akhir.",
+            "- Sitasi hanya dari klaim SUPPORTED; abstain tidak menyumbang sitasi",
+            "  sehingga distribusi sitasi sangat dipengaruhi jumlah jawaban (n kecil).",
+            "- Audit ini deskriptif dan tidak membuktikan sistem bebas bias.",
             "",
             "## Reproduksi",
             "",
             "```sh",
             "uv run python tools/fairness_audit.py \\",
-            "  --run b4=artifacts/runs/b4-test50-s1/results.jsonl \\",
+        ]
+    )
+    for audit in audits:
+        lines.append(
+            f"  --run {audit['label']}={audit['path']} \\"
+        )
+    lines.extend(
+        [
             "  --queries benchmark/queries_test.jsonl \\",
             "  --docs data/processed/docs.jsonl \\",
             "  --out reports/fairness_audit.md",
