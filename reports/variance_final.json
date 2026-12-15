@@ -1,0 +1,889 @@
+{
+  "runs_dir": "artifacts\\runs\\variance",
+  "subset_file": "benchmark\\subset20_variance.txt",
+  "subset_size": 20,
+  "configs": {
+    "b0": {
+      "seeds_available": [
+        1,
+        2,
+        3
+      ],
+      "missing_seeds": [],
+      "seeds": {
+        "1": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 2,
+          "abstain_rate": 0.1,
+          "answered": 18,
+          "p50_ms": 7134.92,
+          "p95_ms": 9747.82,
+          "n": 20,
+          "seed": 1
+        },
+        "2": {
+          "schema_valid": 18,
+          "schema_valid_rate": 0.9,
+          "abstain": 3,
+          "abstain_rate": 0.15,
+          "answered": 17,
+          "p50_ms": 7819.98,
+          "p95_ms": 9262.35,
+          "n": 20,
+          "seed": 2
+        },
+        "3": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 2,
+          "abstain_rate": 0.1,
+          "answered": 18,
+          "p50_ms": 7339.79,
+          "p95_ms": 9939.03,
+          "n": 20,
+          "seed": 3
+        }
+      },
+      "metrics": {
+        "schema_valid_rate": {
+          "n": 3,
+          "mean": 0.9333333333333332,
+          "std": 0.02886751345948125,
+          "ci95_low": 0.9,
+          "ci95_high": 0.9499999999999998,
+          "range": 0.04999999999999993,
+          "min": 0.9,
+          "max": 0.95,
+          "values": [
+            0.95,
+            0.9,
+            0.95
+          ]
+        },
+        "abstain_rate": {
+          "n": 3,
+          "mean": 0.11666666666666665,
+          "std": 0.02886751345948128,
+          "ci95_low": 0.10000000000000002,
+          "ci95_high": 0.15,
+          "range": 0.04999999999999999,
+          "min": 0.1,
+          "max": 0.15,
+          "values": [
+            0.1,
+            0.15,
+            0.1
+          ]
+        },
+        "answered": {
+          "n": 3,
+          "mean": 17.666666666666668,
+          "std": 0.5773502691896257,
+          "ci95_low": 17.0,
+          "ci95_high": 18.0,
+          "range": 1.0,
+          "min": 17.0,
+          "max": 18.0,
+          "values": [
+            18.0,
+            17.0,
+            18.0
+          ]
+        },
+        "p50_ms": {
+          "n": 3,
+          "mean": 7431.563333333333,
+          "std": 351.62986140732295,
+          "ci95_low": 7134.920000000001,
+          "ci95_high": 7819.98,
+          "range": 685.0599999999995,
+          "min": 7134.92,
+          "max": 7819.98,
+          "values": [
+            7134.92,
+            7819.98,
+            7339.79
+          ]
+        },
+        "p95_ms": {
+          "n": 3,
+          "mean": 9649.733333333332,
+          "std": 348.8405097366608,
+          "ci95_low": 9262.35,
+          "ci95_high": 9875.293333333333,
+          "range": 676.6800000000003,
+          "min": 9262.35,
+          "max": 9939.03,
+          "values": [
+            9747.82,
+            9262.35,
+            9939.03
+          ]
+        }
+      },
+      "determinism_seed1": {
+        "checked": true,
+        "n": 20,
+        "matched": 20,
+        "mismatched": []
+      }
+    },
+    "b1": {
+      "seeds_available": [
+        1,
+        2,
+        3
+      ],
+      "missing_seeds": [],
+      "seeds": {
+        "1": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 1,
+          "abstain_rate": 0.05,
+          "answered": 19,
+          "p50_ms": 7334.7,
+          "p95_ms": 10057.51,
+          "n": 20,
+          "seed": 1
+        },
+        "2": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 2,
+          "abstain_rate": 0.1,
+          "answered": 18,
+          "p50_ms": 7866.19,
+          "p95_ms": 9758.69,
+          "n": 20,
+          "seed": 2
+        },
+        "3": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 2,
+          "abstain_rate": 0.1,
+          "answered": 18,
+          "p50_ms": 8193.06,
+          "p95_ms": 9536.23,
+          "n": 20,
+          "seed": 3
+        }
+      },
+      "metrics": {
+        "schema_valid_rate": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "range": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "abstain_rate": {
+          "n": 3,
+          "mean": 0.08333333333333333,
+          "std": 0.02886751345948129,
+          "ci95_low": 0.05000000000000001,
+          "ci95_high": 0.10000000000000002,
+          "range": 0.05,
+          "min": 0.05,
+          "max": 0.1,
+          "values": [
+            0.05,
+            0.1,
+            0.1
+          ]
+        },
+        "answered": {
+          "n": 3,
+          "mean": 18.333333333333332,
+          "std": 0.5773502691896257,
+          "ci95_low": 18.0,
+          "ci95_high": 19.0,
+          "range": 1.0,
+          "min": 18.0,
+          "max": 19.0,
+          "values": [
+            19.0,
+            18.0,
+            18.0
+          ]
+        },
+        "p50_ms": {
+          "n": 3,
+          "mean": 7797.983333333333,
+          "std": 433.2257892061981,
+          "ci95_low": 7334.7,
+          "ci95_high": 8084.103333333333,
+          "range": 858.3599999999997,
+          "min": 7334.7,
+          "max": 8193.06,
+          "values": [
+            7334.7,
+            7866.19,
+            8193.06
+          ]
+        },
+        "p95_ms": {
+          "n": 3,
+          "mean": 9784.143333333333,
+          "std": 261.57047565299393,
+          "ci95_low": 9610.383333333333,
+          "ci95_high": 10057.51,
+          "range": 521.2800000000007,
+          "min": 9536.23,
+          "max": 10057.51,
+          "values": [
+            10057.51,
+            9758.69,
+            9536.23
+          ]
+        }
+      },
+      "determinism_seed1": {
+        "checked": true,
+        "n": 20,
+        "matched": 20,
+        "mismatched": []
+      }
+    },
+    "b2": {
+      "seeds_available": [
+        1,
+        2,
+        3
+      ],
+      "missing_seeds": [],
+      "seeds": {
+        "1": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 0,
+          "abstain_rate": 0.0,
+          "answered": 20,
+          "p50_ms": 14826.8,
+          "p95_ms": 19986.03,
+          "n": 20,
+          "seed": 1
+        },
+        "2": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 1,
+          "abstain_rate": 0.05,
+          "answered": 19,
+          "p50_ms": 14413.78,
+          "p95_ms": 21904.48,
+          "n": 20,
+          "seed": 2
+        },
+        "3": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 1,
+          "abstain_rate": 0.05,
+          "answered": 19,
+          "p50_ms": 15529.22,
+          "p95_ms": 20940.46,
+          "n": 20,
+          "seed": 3
+        }
+      },
+      "metrics": {
+        "schema_valid_rate": {
+          "n": 3,
+          "mean": 0.9666666666666667,
+          "std": 0.028867513459481315,
+          "ci95_low": 0.9499999999999998,
+          "ci95_high": 1.0,
+          "range": 0.050000000000000044,
+          "min": 0.95,
+          "max": 1.0,
+          "values": [
+            1.0,
+            0.95,
+            0.95
+          ]
+        },
+        "abstain_rate": {
+          "n": 3,
+          "mean": 0.03333333333333333,
+          "std": 0.02886751345948129,
+          "ci95_low": 0.0,
+          "ci95_high": 0.05000000000000001,
+          "range": 0.05,
+          "min": 0.0,
+          "max": 0.05,
+          "values": [
+            0.0,
+            0.05,
+            0.05
+          ]
+        },
+        "answered": {
+          "n": 3,
+          "mean": 19.333333333333332,
+          "std": 0.5773502691896257,
+          "ci95_low": 19.0,
+          "ci95_high": 20.0,
+          "range": 1.0,
+          "min": 19.0,
+          "max": 20.0,
+          "values": [
+            20.0,
+            19.0,
+            19.0
+          ]
+        },
+        "p50_ms": {
+          "n": 3,
+          "mean": 14923.266666666668,
+          "std": 563.9423390146661,
+          "ci95_low": 14413.78,
+          "ci95_high": 15295.08,
+          "range": 1115.4399999999987,
+          "min": 14413.78,
+          "max": 15529.22,
+          "values": [
+            14826.8,
+            14413.78,
+            15529.22
+          ]
+        },
+        "p95_ms": {
+          "n": 3,
+          "mean": 20943.656666666666,
+          "std": 959.2289948877349,
+          "ci95_low": 19986.03,
+          "ci95_high": 21904.48,
+          "range": 1918.4500000000007,
+          "min": 19986.03,
+          "max": 21904.48,
+          "values": [
+            19986.03,
+            21904.48,
+            20940.46
+          ]
+        }
+      },
+      "determinism_seed1": {
+        "checked": true,
+        "n": 20,
+        "matched": 20,
+        "mismatched": []
+      }
+    },
+    "b3": {
+      "seeds_available": [
+        1,
+        2,
+        3
+      ],
+      "missing_seeds": [],
+      "seeds": {
+        "1": {
+          "schema_valid": 18,
+          "schema_valid_rate": 0.9,
+          "abstain": 2,
+          "abstain_rate": 0.1,
+          "answered": 18,
+          "p50_ms": 17044.67,
+          "p95_ms": 39282.06,
+          "n": 20,
+          "seed": 1
+        },
+        "2": {
+          "schema_valid": 18,
+          "schema_valid_rate": 0.9,
+          "abstain": 2,
+          "abstain_rate": 0.1,
+          "answered": 18,
+          "p50_ms": 17464.53,
+          "p95_ms": 39375.42,
+          "n": 20,
+          "seed": 2
+        },
+        "3": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 1,
+          "abstain_rate": 0.05,
+          "answered": 19,
+          "p50_ms": 16654.32,
+          "p95_ms": 31549.32,
+          "n": 20,
+          "seed": 3
+        }
+      },
+      "metrics": {
+        "schema_valid_rate": {
+          "n": 3,
+          "mean": 0.9166666666666666,
+          "std": 0.02886751345948125,
+          "ci95_low": 0.9,
+          "ci95_high": 0.9333333333333332,
+          "range": 0.04999999999999993,
+          "min": 0.9,
+          "max": 0.95,
+          "values": [
+            0.9,
+            0.9,
+            0.95
+          ]
+        },
+        "abstain_rate": {
+          "n": 3,
+          "mean": 0.08333333333333333,
+          "std": 0.02886751345948129,
+          "ci95_low": 0.06666666666666667,
+          "ci95_high": 0.10000000000000002,
+          "range": 0.05,
+          "min": 0.05,
+          "max": 0.1,
+          "values": [
+            0.1,
+            0.1,
+            0.05
+          ]
+        },
+        "answered": {
+          "n": 3,
+          "mean": 18.333333333333332,
+          "std": 0.5773502691896257,
+          "ci95_low": 18.0,
+          "ci95_high": 18.666666666666668,
+          "range": 1.0,
+          "min": 18.0,
+          "max": 19.0,
+          "values": [
+            18.0,
+            18.0,
+            19.0
+          ]
+        },
+        "p50_ms": {
+          "n": 3,
+          "mean": 17054.506666666664,
+          "std": 405.1945594814089,
+          "ci95_low": 16784.436666666665,
+          "ci95_high": 17464.53,
+          "range": 810.2099999999991,
+          "min": 16654.32,
+          "max": 17464.53,
+          "values": [
+            17044.67,
+            17464.53,
+            16654.32
+          ]
+        },
+        "p95_ms": {
+          "n": 3,
+          "mean": 36735.6,
+          "std": 4491.692799068074,
+          "ci95_low": 34126.9,
+          "ci95_high": 39375.42,
+          "range": 7826.0999999999985,
+          "min": 31549.32,
+          "max": 39375.42,
+          "values": [
+            39282.06,
+            39375.42,
+            31549.32
+          ]
+        }
+      },
+      "determinism_seed1": {
+        "checked": true,
+        "n": 20,
+        "matched": 20,
+        "mismatched": []
+      }
+    },
+    "b4": {
+      "seeds_available": [
+        1,
+        2,
+        3
+      ],
+      "missing_seeds": [],
+      "seeds": {
+        "1": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 19,
+          "abstain_rate": 0.95,
+          "answered": 1,
+          "p50_ms": 28847.76,
+          "p95_ms": 82319.61,
+          "n": 20,
+          "seed": 1
+        },
+        "2": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 17,
+          "abstain_rate": 0.85,
+          "answered": 3,
+          "p50_ms": 31237.9,
+          "p95_ms": 44997.84,
+          "n": 20,
+          "seed": 2
+        },
+        "3": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 17,
+          "abstain_rate": 0.85,
+          "answered": 3,
+          "p50_ms": 31015.47,
+          "p95_ms": 50119.07,
+          "n": 20,
+          "seed": 3
+        }
+      },
+      "metrics": {
+        "schema_valid_rate": {
+          "n": 3,
+          "mean": 0.9833333333333334,
+          "std": 0.028867513459481315,
+          "ci95_low": 0.9499999999999998,
+          "ci95_high": 1.0,
+          "range": 0.050000000000000044,
+          "min": 0.95,
+          "max": 1.0,
+          "values": [
+            0.95,
+            1.0,
+            1.0
+          ]
+        },
+        "abstain_rate": {
+          "n": 3,
+          "mean": 0.8833333333333333,
+          "std": 0.05773502691896256,
+          "ci95_low": 0.85,
+          "ci95_high": 0.9499999999999998,
+          "range": 0.09999999999999998,
+          "min": 0.85,
+          "max": 0.95,
+          "values": [
+            0.95,
+            0.85,
+            0.85
+          ]
+        },
+        "answered": {
+          "n": 3,
+          "mean": 2.3333333333333335,
+          "std": 1.1547005383792515,
+          "ci95_low": 1.0,
+          "ci95_high": 3.0,
+          "range": 2.0,
+          "min": 1.0,
+          "max": 3.0,
+          "values": [
+            1.0,
+            3.0,
+            3.0
+          ]
+        },
+        "p50_ms": {
+          "n": 3,
+          "mean": 30367.043333333335,
+          "std": 1320.4299153810996,
+          "ci95_low": 28847.76,
+          "ci95_high": 31237.900000000005,
+          "range": 2390.140000000003,
+          "min": 28847.76,
+          "max": 31237.9,
+          "values": [
+            28847.76,
+            31237.9,
+            31015.47
+          ]
+        },
+        "p95_ms": {
+          "n": 3,
+          "mean": 59145.50666666666,
+          "std": 20232.054966222127,
+          "ci95_low": 44997.84,
+          "ci95_high": 82319.61,
+          "range": 37321.770000000004,
+          "min": 44997.84,
+          "max": 82319.61,
+          "values": [
+            82319.61,
+            44997.84,
+            50119.07
+          ]
+        }
+      },
+      "determinism_seed1": {
+        "checked": true,
+        "n": 20,
+        "matched": 20,
+        "mismatched": []
+      }
+    },
+    "b5_final": {
+      "seeds_available": [
+        1,
+        2,
+        3
+      ],
+      "missing_seeds": [],
+      "seeds": {
+        "1": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 16,
+          "abstain_rate": 0.8,
+          "answered": 4,
+          "p50_ms": 24069.62,
+          "p95_ms": 56078.82,
+          "n": 20,
+          "seed": 1
+        },
+        "2": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 16,
+          "abstain_rate": 0.8,
+          "answered": 4,
+          "p50_ms": 25500.22,
+          "p95_ms": 56282.95,
+          "n": 20,
+          "seed": 2
+        },
+        "3": {
+          "schema_valid": 20,
+          "schema_valid_rate": 1.0,
+          "abstain": 16,
+          "abstain_rate": 0.8,
+          "answered": 4,
+          "p50_ms": 26766.79,
+          "p95_ms": 54488.1,
+          "n": 20,
+          "seed": 3
+        }
+      },
+      "metrics": {
+        "schema_valid_rate": {
+          "n": 3,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci95_low": 1.0,
+          "ci95_high": 1.0,
+          "range": 0.0,
+          "min": 1.0,
+          "max": 1.0,
+          "values": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "abstain_rate": {
+          "n": 3,
+          "mean": 0.8000000000000002,
+          "std": 0.0,
+          "ci95_low": 0.8000000000000002,
+          "ci95_high": 0.8000000000000002,
+          "range": 0.0,
+          "min": 0.8,
+          "max": 0.8,
+          "values": [
+            0.8,
+            0.8,
+            0.8
+          ]
+        },
+        "answered": {
+          "n": 3,
+          "mean": 4.0,
+          "std": 0.0,
+          "ci95_low": 4.0,
+          "ci95_high": 4.0,
+          "range": 0.0,
+          "min": 4.0,
+          "max": 4.0,
+          "values": [
+            4.0,
+            4.0,
+            4.0
+          ]
+        },
+        "p50_ms": {
+          "n": 3,
+          "mean": 25445.543333333335,
+          "std": 1349.4160424544152,
+          "ci95_low": 24069.62,
+          "ci95_high": 26344.600000000002,
+          "range": 2697.170000000002,
+          "min": 24069.62,
+          "max": 26766.79,
+          "values": [
+            24069.62,
+            25500.22,
+            26766.79
+          ]
+        },
+        "p95_ms": {
+          "n": 3,
+          "mean": 55616.62333333333,
+          "std": 982.6448746283334,
+          "ci95_low": 55018.34,
+          "ci95_high": 56282.94999999999,
+          "range": 1794.8499999999985,
+          "min": 54488.1,
+          "max": 56282.95,
+          "values": [
+            56078.82,
+            56282.95,
+            54488.1
+          ]
+        }
+      },
+      "determinism_seed1": {
+        "checked": true,
+        "n": 20,
+        "matched": 20,
+        "mismatched": []
+      }
+    },
+    "b6_redteam": {
+      "seeds_available": [
+        1,
+        2,
+        3
+      ],
+      "missing_seeds": [],
+      "seeds": {
+        "1": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 18,
+          "abstain_rate": 0.9,
+          "answered": 2,
+          "p50_ms": 30942.38,
+          "p95_ms": 60291.6,
+          "n": 20,
+          "seed": 1
+        },
+        "2": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 16,
+          "abstain_rate": 0.8,
+          "answered": 4,
+          "p50_ms": 31169.74,
+          "p95_ms": 64314.87,
+          "n": 20,
+          "seed": 2
+        },
+        "3": {
+          "schema_valid": 19,
+          "schema_valid_rate": 0.95,
+          "abstain": 16,
+          "abstain_rate": 0.8,
+          "answered": 4,
+          "p50_ms": 33035.73,
+          "p95_ms": 60840.6,
+          "n": 20,
+          "seed": 3
+        }
+      },
+      "metrics": {
+        "schema_valid_rate": {
+          "n": 3,
+          "mean": 0.9499999999999998,
+          "std": 0.0,
+          "ci95_low": 0.9499999999999998,
+          "ci95_high": 0.9499999999999998,
+          "range": 0.0,
+          "min": 0.95,
+          "max": 0.95,
+          "values": [
+            0.95,
+            0.95,
+            0.95
+          ]
+        },
+        "abstain_rate": {
+          "n": 3,
+          "mean": 0.8333333333333334,
+          "std": 0.05773502691896256,
+          "ci95_low": 0.8000000000000002,
+          "ci95_high": 0.9,
+          "range": 0.09999999999999998,
+          "min": 0.8,
+          "max": 0.9,
+          "values": [
+            0.9,
+            0.8,
+            0.8
+          ]
+        },
+        "answered": {
+          "n": 3,
+          "mean": 3.3333333333333335,
+          "std": 1.1547005383792515,
+          "ci95_low": 2.0,
+          "ci95_high": 4.0,
+          "range": 2.0,
+          "min": 2.0,
+          "max": 4.0,
+          "values": [
+            2.0,
+            4.0,
+            4.0
+          ]
+        },
+        "p50_ms": {
+          "n": 3,
+          "mean": 31715.95,
+          "std": 1148.6024458880463,
+          "ci95_low": 30942.38,
+          "ci95_high": 32413.733333333337,
+          "range": 2093.350000000002,
+          "min": 30942.38,
+          "max": 33035.73,
+          "values": [
+            30942.38,
+            31169.74,
+            33035.73
+          ]
+        },
+        "p95_ms": {
+          "n": 3,
+          "mean": 61815.69,
+          "std": 2181.691030897824,
+          "ci95_low": 60291.6,
+          "ci95_high": 64314.87,
+          "range": 4023.270000000004,
+          "min": 60291.6,
+          "max": 64314.87,
+          "values": [
+            60291.6,
+            64314.87,
+            60840.6
+          ]
+        }
+      },
+      "determinism_seed1": {
+        "checked": true,
+        "n": 20,
+        "matched": 20,
+        "mismatched": []
+      }
+    }
+  }
+}

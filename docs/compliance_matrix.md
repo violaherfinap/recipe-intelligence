@@ -19,7 +19,7 @@
 | A1-A7 punya hasil + interpretasi | `reports/a1_dev.md` ... `reports/a7_test50.md` | cek 7 tabel + keputusan | done (B3) |
 | Final test-50 7 config | `reports/final_test50.md`, `artifacts/runs/final-test50/` | hitung 7 x 50; hash manifest `0817e0e7…` | done (B2) |
 | Metrik lengkap + CI | `reports/final_test50.md`, `src/recipe_qa/eval/metrics/` | cek n, mean, std, 95% CI; correctness masih pending D | done otomatis; correctness pending D |
-| 3 seed subset semua config | `reports/variance_final.md`, `benchmark/subset20_variance.*`, `tools/variance_report.py` | hitung 7 x 3 x 20; cek std + determinisme seed 1 | pending C1 |
+| 3 seed subset semua config | `reports/variance_final.md`, `benchmark/subset20_variance.*`, `tools/variance_report.py` | 7 x 3 x 20 = 420 run; std dilaporkan; determinisme seed 1 20/20 identik | done (C1) |
 | Hallucination audit 120 klaim | `artifacts/audit/`, `docs/handoff/w4-b2.md`, `reports/hallucination_audit.md` | pass 1 final 30/1/89; pass 2 + κ + NLI P/R | pass 1 done (B); pass 2 pending D1 |
 | Blind output review 30/config | `reports/blind_output_review.md` | hitung 30 x 7; cek correctness + CI | pending D2 |
 | Audit fairness | `reports/fairness_audit.md`, `.json` | HHI, JS, two-sided, paritas B4 r2 vs B5 final | done (C2) |
