@@ -7,6 +7,7 @@ from pathlib import Path
 
 from recipe_qa.config import load_system_config
 from recipe_qa.corpus.build import read_jsonl
+from recipe_qa.eval.metrics import filter_qrels, load_qrels, metric_block
 from recipe_qa.generation.generate import AnswerGenerator
 from recipe_qa.pipeline.common import run_query
 from recipe_qa.retrieval.search import Retriever
@@ -23,7 +24,13 @@ def read_query_ids(path: Path) -> list[str]:
     return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def summarize(rows: list[dict]) -> dict:
+def summarize(
+    rows: list[dict],
+    *,
+    queries: dict[str, dict],
+    qrels: dict[str, dict[str, int]],
+    k: int,
+) -> dict:
     def block(items: list[dict]) -> dict:
         valid = sum(1 for row in items if row.get("schema_valid"))
         abstain = sum(1 for row in items if (row.get("answer") or {}).get("abstain"))
@@ -49,6 +56,7 @@ def summarize(rows: list[dict]) -> dict:
                 "p95": percentile(latencies, 0.95),
                 "mean": sum(latencies) / len(latencies) if latencies else 0.0,
             },
+            "metrics": metric_block(items, queries, qrels, k=k),
         }
 
     by_slice: dict[str, list[dict]] = defaultdict(list)
@@ -60,6 +68,7 @@ def summarize(rows: list[dict]) -> dict:
         "per_slice": {name: block(items) for name, items in sorted(by_slice.items())},
     }
     if agents:
+        tokens = [int(item.get("tokens") or 0) for item in agents]
         summary["agent"] = {
             "n": len(agents),
             "tool_calls": sum(int(item.get("tool_calls") or 0) for item in agents),
@@ -70,6 +79,12 @@ def summarize(rows: list[dict]) -> dict:
                 / len(agents)
             ),
             "verified": sum(1 for item in agents if item.get("verified")),
+            "tokens": {
+                "n": len(tokens),
+                "mean": sum(tokens) / len(tokens) if tokens else 0.0,
+                "max": max(tokens) if tokens else 0,
+                "p95": percentile([float(token) for token in tokens], 0.95),
+            },
         }
     return summary
 
@@ -84,6 +99,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=None)
     parser.add_argument("--no-generate", action="store_true")
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--qrels", type=Path, default=Path("benchmark/qrels.jsonl"))
     args = parser.parse_args(argv)
 
     config = load_system_config(args.config)
@@ -152,13 +168,23 @@ def main(argv: list[str] | None = None) -> int:
         for row in rows:
             handle.write(json.dumps(row, ensure_ascii=False) + "\n")
 
+    selected_ids = [row["query_id"] for row in selected]
+    qrels = filter_qrels(load_qrels(args.qrels), selected_ids)
+    metric_queries = {query_id: query_rows[query_id] for query_id in selected_ids}
     summary = {
         "config": config.id,
         "config_path": str(args.config),
         "queries": len(rows),
         "seed": config.model.seed,
         "seed_source": seed_source,
-        **summarize(rows),
+        "qrels": str(args.qrels),
+        "qrels_queries": len(qrels),
+        **summarize(
+            rows,
+            queries=metric_queries,
+            qrels=qrels,
+            k=config.retrieval.final_k,
+        ),
     }
     (args.out_dir / "summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
