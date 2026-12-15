@@ -6,8 +6,8 @@ closeout A (GitHub, protokol, reproducibility), closeout B (metrik, final
 test-50, A7 test-50, audit pass 1), dan closeout C (variance, fairness final,
 serving gaps) selesai per 15 Desember 2026. Yang tersisa hanya closeout D:
 audit pass 2 + adjudikasi, blind review correctness, demo live, dan handoff D.
-**Basis kode terbaru:** `feat/w4-c2-closeout` (basis `dev` `31fbffd`; merge PR
-dan tag `w4-c2-done` menyusul)
+**Basis kode terbaru:** `dev` @ `9bd8c06` (merge PR #6 closeout C); tag
+`w4-c2-done` menunjuk commit dokumentasi setelah merge
 **Tag akhir Week 3:** `w3-test-s1` dan `w3-gate3` @ `fe9ccd6`  
 **Tag Week 4 B:** `w4-b-frozen` @ `9f4bb06`  
 **Tag Week 4 C:** `w4-c-done` @ `1a6b55f`  
