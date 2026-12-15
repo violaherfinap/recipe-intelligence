@@ -33,6 +33,11 @@ artifacts/cache/
 /artifacts/audit/hallucination_sample.jsonl
 /artifacts/audit/hallucination_pass1_b*.jsonl
 /artifacts/audit/hallucination_review_b*.csv
+# Blind correctness sheets are local; the key reveals config identity
+/artifacts/audit/answer_scores_template*.jsonl
+/artifacts/audit/answer_scores_key*.jsonl
+/artifacts/audit/answer_scores_filled*.jsonl
+/artifacts/audit/answer_scores*.json
 
 # Local presentation artifacts (not committed)
 /docs/presentasi/
