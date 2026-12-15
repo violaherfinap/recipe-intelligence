@@ -17,6 +17,7 @@ data/processed/*.parquet
 indexes/
 artifacts/runs/
 artifacts/cache/
+/logs/
 
 # Keep small, reviewable manifests
 !data/processed/manifest.json
@@ -83,3 +84,4 @@ benchmark/pool_v2_meta.jsonl
 /train/logs_v3/
 /train/smoke_adapter/
 /train/smoke_logs/
+/train/w3-c-adapter-v3/
