@@ -131,6 +131,9 @@ build bisa diverifikasi.
   final B4 r2 + B5 `b5_final`, README/report sync. **382 test lulus; ruff
   bersih.** Handoff: [`docs/handoff/w4-c2.md`](docs/handoff/w4-c2.md).
 
+
+- **Week 4 closeout D:** selesai - pass 2 + adjudikasi (κ B–D 0,9157; distribusi final 33 supported / 1 contradicted / 86 unsupported; hallucination rate 72,5%), blind review 30 item/config (210 item, AI-assisted) + CI, contribution matrix W4 D, demo live UI→API q008/q028/q035 + screenshot baru (`docs/screenshots/ui_answer.png`, `ui_evidence_trace.png`), `/runs/b4` manifest, `logs/serving.jsonl`. 382 test lulus; ruff bersih. Catatan: pass 2 dan blind review AI-assisted; commit/push branch dan tag `w4-done` menunggu approval. Handoff: [`docs/handoff/w4-d.md`](docs/handoff/w4-d.md).
+
 ## Benchmark
 
 ```powershell

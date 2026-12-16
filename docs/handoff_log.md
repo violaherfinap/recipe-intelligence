@@ -376,3 +376,10 @@ bagian **Rebuild di laptop lain**.
 - **Berikutnya untuk B:** baca `docs/eval_protocol_w4.md`; gunakan manifest baru; jalankan B2/B3/B4; jangan ubah config beku B4/B5/B6; jangan pakai angka 115 sebagai held-out.
 - **Handoff:** `docs/handoff/w4-a-closeout.md`.
 - **Artefak lokal:** `artifacts/runs/README_artifacts.md`, `train/adapter_v3/`, `artifacts/runs/a4-final-smoke/` (gitignored).
+
+## Week 4 - Closeout D (audit pass 2, blind review, demo, closeout) - 2026-12-16
+
+- **Selesai:** D1 pass 2 120 klaim (32 supported / 1 contradicted / 87 unsupported; AI-assisted) + Cohen's κ B–D 0,9157 (agreement 116/120), adjudikasi 4 konflik (semua final supported), distribusi final 33/1/86, hallucination rate 72,5%, NLI vs final: agreement 91/120 (P/R/F1 supported 0,7308/0,5758/0,6441; hallucinated 0,8511/0,9195/0,8840); D2 blind review 30/config (210 item, AI-assisted): correctness mean b0 0,1000 / b1 0,1333 / b2 0,2000 / b3 0,4000 / b4 0,1333 / b5_final 0,2000 / b6_redteam 0,2333; D3 contribution matrix W4 D done; D4 demo live UI→API q008 (Six ounces of rice), q028 Tahun 1887 (half an hour), q035 Tahun 1896 (20 minutes) semuanya via API, `/runs/b4` mengembalikan manifest `w4-final-7x50-s1`, `logs/serving.jsonl` memuat request, screenshot `ui_answer.png`/`ui_evidence_trace.png` diperbarui; D5 382 test lulus, ruff bersih, config B4/B5/B6 tidak berubah.
+- **Belum/berikutnya:** commit/push branch `feat/w4-d-closeout`, PR ke `dev`, tag `w4-done` setelah approval; laporan akhir `docs/laporan.md` dan slide dikecualikan.
+- **Deviasi:** pass 2 D dan blind review AI-assisted tanpa review manual/double scoring; adjudikasi D sendiri (4 konflik, 3 terkait span blind terpotong diverifikasi dengan passage lengkap); blind review sampel 30/config seed 1; `httpx` dipasang ke `.venv` dan UI di-restart agar jalur API aktif; q028 live 354 dtk dekat timeout UI 360 dtk.
+- **Handoff:** `docs/handoff/w4-d.md`; laporan `reports/hallucination_audit.md`, `reports/blind_output_review.md`, `reports/final_test50.md`.

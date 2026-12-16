@@ -31,6 +31,8 @@
 | 4 (variance) | [`variance_final.md`](variance_final.md) | C | Variance 3 seed × subset 20 query untuk 7 config + cek determinisme seed 1 |
 | 4 (fairness) | [`fairness_audit.md`](fairness_audit.md) | C | Fairness final B4 r2 + B5 `b5_final` (HHI, JS, two-sided, paritas) |
 | 4 (audit) | [`../docs/handoff/w4-b2.md`](../docs/handoff/w4-b2.md) | B | Handoff audit halusinasi pass 1 (file blind + label) |
+| 4 (audit pass 2) | [`hallucination_audit.md`](hallucination_audit.md) | D | Pass 2 AI-assisted, κ B–D 0,9157, adjudikasi 4 konflik, NLI P/R/F1 |
+| 4 (blind review) | [`blind_output_review.md`](blind_output_review.md) | D | Correctness 0/1/2 + evidence support 30 item/config (210 item, AI-assisted) |
 
 ## Konteks Week 2
 

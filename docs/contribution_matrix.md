@@ -17,7 +17,7 @@
 | 4 | B | Anin | 13 | — | Red-team 20 fixture, A7 2k vs 6k dev, audit fairness awal, handoff C | done |
 | 4 | B closeout | Anin | — | — | Metrik final + CI, batch final test-50 7x50, A7 test-50, pass 1 audit 120 klaim, handoff w4-b2 | done |
 | 4 | C closeout | Dhea | — | — | Serving gaps (`/runs`, log JSONL, health flags, timeout 120), variance 3 seed subset 20, fairness final, README/report, handoff w4-c2 | done |
-| 4 | D | Lois | 13 | — | Pass 2 audit, blind review 30/config, contribution matrix, demo, closeout (laporan dikecualikan) | pending |
+| 4 | D | Lois | 13 | — (tidak dilacak) | Pass 2 audit + adjudikasi, blind review 30/config, contribution matrix, demo live UI→API, closeout (laporan dikecualikan) | done |
 
 `≈` berarti estimasi jam kerja, bukan timer otomatis. Nilai D mencakup
 2-3 jam closeout qrels v2, A1 v2, dan dokumentasi.
@@ -246,3 +246,13 @@
 | Fairness final | `tools/fairness_audit.py`, `reports/fairness_audit.md`, `.json` | Dhea |
 | Sync README/report/benchmark | `README.md`, `reports/serving.md`, `app/benchmark.py` | Dhea |
 | Handoff | `docs/handoff/w4-c2.md` | Dhea |
+
+## Week 4 - Closeout D detail
+
+| Item | Artefak | Owner |
+| --- | --- | --- |
+| Audit pass 2 + κ + adjudikasi + NLI | `reports/hallucination_audit.md`, `artifacts/audit/hallucination_kappa_d.json` (lokal), `artifacts/audit/hallucination_adjudication_d.jsonl` (lokal) | Lois |
+| Blind output review 30/config | `reports/blind_output_review.md`, `artifacts/audit/answer_scores_filled.jsonl` (lokal), `artifacts/audit/answer_scores.json` (lokal) | Lois |
+| Demo live UI→API + screenshot | `docs/screenshots/ui_answer.png`, `docs/screenshots/ui_evidence_trace.png`, `logs/serving.jsonl` (lokal) | Lois |
+| Update laporan/metrik | `reports/final_test50.md`, `reports/README.md`, `docs/compliance_matrix.md` | Lois |
+| Handoff closeout D | `docs/handoff/w4-d.md` | Lois |
