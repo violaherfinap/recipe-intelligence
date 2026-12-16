@@ -1,11 +1,13 @@
-# Recipe Intelligence - Ikhtisar Proyek dari Awal sampai Week 4 Closeout C
+# Recipe Intelligence - Ikhtisar Proyek dari Awal sampai Week 4 Closeout D
 
 **Status terakhir:** Week 3 selesai (Gate 3 PASS, 2 Desember 2026); Week 4 blok A
 (B6 + A5), blok B (red-team, A7, fairness), blok C (serving API/UI + final run),
 closeout A (GitHub, protokol, reproducibility), closeout B (metrik, final
-test-50, A7 test-50, audit pass 1), dan closeout C (variance, fairness final,
-serving gaps) selesai per 15 Desember 2026. Yang tersisa hanya closeout D:
-audit pass 2 + adjudikasi, blind review correctness, demo live, dan handoff D.
+test-50, A7 test-50, audit pass 1), closeout C (variance, fairness final,
+serving gaps), dan closeout D (audit pass 2 + adjudikasi, blind review
+correctness, demo live UI→API, handoff D) selesai per 16 Desember 2026. Laporan
+akhir `docs/laporan.md` dan slide dikecualikan. Commit/push branch D dan tag
+`w4-done` menunggu approval.
 **Basis kode terbaru:** `dev` @ `9bd8c06` (merge PR #6 closeout C); tag
 `w4-c2-done` menunjuk commit dokumentasi setelah merge
 **Tag akhir Week 3:** `w3-test-s1` dan `w3-gate3` @ `fe9ccd6`  
@@ -857,11 +859,17 @@ sitasi 0,4600 vs 0,2042 (corpus 0,2283), JS 0,3122 vs 0,0523, two-sided 0/0 vs
 `model_loaded`/`index_loaded`, alias `query`/`config`, `scope`, dan default
 timeout API 120 detik. Handoff: `docs/handoff/w4-c2.md`.
 
-**Blok D (Lois) — belum selesai.** Sisa pekerjaan: pass 2 audit halusinasi pada
-120 item blind + agreement/adjudikasi, mengisi correctness 0/1/2 untuk blind
-review 30 item/config, update contribution matrix W4 D, demo live + screenshot
-terbaru, dan handoff `w4-d.md`. Laporan akhir dikecualikan dari rencana closeout
-ini.
+**Closeout D (Lois) — audit pass 2, blind review, demo, closeout.** Pass 2 D
+(AI-assisted) 120 klaim: 32 supported / 1 contradicted / 87 unsupported;
+agreement B–D 116/120, Cohen's κ 0,9157; 4 konflik diadjudikasi (semua final
+supported) → distribusi final 33/1/86, hallucination rate 72,5%; NLI vs label
+final agreement 91/120 (P/R/F1 supported 0,7308/0,5758/0,6441; hallucinated
+0,8511/0,9195/0,8840). Blind review 30 item/config (210 item, AI-assisted):
+correctness mean 0,1000 (b0) hingga 0,4000 (b3); evidence support 0–0,1333.
+Demo live UI→API q008/q028 (Tahun 1887)/q035 (Tahun 1896) semuanya via API,
+`/runs/b4` mengembalikan manifest `w4-final-7x50-s1`, log dan screenshot
+diperbarui. Handoff: `docs/handoff/w4-d.md`; laporan:
+`reports/hallucination_audit.md`, `reports/blind_output_review.md`.
 
 **Prinsip yang dijaga:** sanitasi/redaksi bersifat opt-in lewat field `security`,
 sehingga perilaku default B0–B6 dan angka A5 tetap valid. Tidak ada tuning pada
@@ -869,13 +877,13 @@ test-50; A7 memakai dev dan fairness hanya membaca artefak yang ada.
 
 **Hasil uji:** 17 test baru blok B (fixture, guard, security, config A7,
 fairness); blok C menambah test serving/API/UI; closeout B/C menambah test
-metrik, variance, dan serving gaps hingga total **382 test lulus** dan
+metrik, variance, serving gaps, dan closeout D hingga total **382 test lulus** dan
 `ruff check src tests tools redteam app` bersih. Closeout A memvalidasi seed
 override + manifest lewat smoke `b0` (`--limit 1 --no-generate --seed 2`) dan
 `ruff` pada `tools/`. Handoff B: `docs/handoff/w4-b.md`; tag `w4-b-frozen`.
 Handoff B closeout: `docs/handoff/w4-b2.md`. Handoff C: `docs/handoff/w4-c.md`;
 tag `w4-c-done`. Handoff C closeout: `docs/handoff/w4-c2.md`; tag
-`w4-c2-done`. Handoff A closeout: `docs/handoff/w4-a-closeout.md`.
+`w4-c2-done`. Handoff A closeout: `docs/handoff/w4-a-closeout.md`. Handoff D closeout: `docs/handoff/w4-d.md`.
 
 ---
 
@@ -996,32 +1004,33 @@ lokal/gitignored. Yang masuk Git adalah kode, config, laporan, hash, dan handoff
 17. **Serving sudah punya request log JSONL dan `/runs/{run_id}`**, tetapi
     belum ada autentikasi/rate limit; log menyimpan SHA-256 pertanyaan, bukan
     teks mentah.
-18. **Referensi waktu:** dokumen ini diperbarui 15 Desember 2026 setelah
-    closeout C; pekerjaan closeout D belum tercakup.
+18. **Referensi waktu:** dokumen ini diperbarui 16 Desember 2026 setelah
+    closeout D; commit/push dan tag `w4-done` menunggu approval.
 
 ---
 
-## 10. Yang belum dikerjakan (closeout D)
+## 10. Closeout D selesai dan tindak lanjut
 
-Blok A, B, C, closeout A, closeout B, dan closeout C sudah selesai. `dev`
-memuat PR #2 (C), PR #3 (A), dan PR #5 (B); closeout C di-merge lewat PR
-terpisah. Yang tersisa hanya pekerjaan D:
+Blok A, B, C, closeout A, closeout B, closeout C, dan closeout D sudah selesai
+di working tree. `dev` memuat PR #2 (C), PR #3 (A), PR #5 (B), dan PR #6
+(closeout C). Closeout D mencakup:
 
-1. **Hallucination audit pass 2 + adjudikasi** — anotator kedua membaca 120
-   item blind, hitung Cohen's κ terhadap pass 1, adjudikasi disagreement, lalu
-   bandingkan precision/recall dengan verifier NLI. Jangan memakai draft NLI
-   sebagai ground truth.
-2. **Blind output review 30 item/config** — isi correctness 0/1/2 + evidence
-   support memakai template B; laporkan mean + 95% CI per config.
+1. **Hallucination audit pass 2 + adjudikasi** — 120 klaim, κ B–D 0,9157,
+   4 konflik diadjudikasi, NLI P/R/F1 dilaporkan (`reports/hallucination_audit.md`).
+2. **Blind output review 30 item/config** — correctness 0/1/2 + evidence support,
+   mean + 95% CI per config (`reports/blind_output_review.md`); kolom correctness
+   `reports/final_test50.md` sudah terisi.
 3. **Contribution matrix W4 D** dan handoff `docs/handoff/w4-d.md`.
-4. **Demo live UI → API + screenshot terbaru** setelah endpoint/log berubah
-   (`/runs`, request log, health flags, timeout 120).
-5. **Closeout D** — verifikasi semua baris compliance matrix yang masih
-   pending, lalu tutup gate D.
+4. **Demo live UI→API + screenshot baru** — q008, q028 (Tahun 1887), q035
+   (Tahun 1896) via API; `/runs/b4` manifest; `logs/serving.jsonl`; screenshot
+   `docs/screenshots/ui_answer.png` dan `ui_evidence_trace.png`.
+5. **Verifikasi closeout D** — 382 test lulus, ruff bersih, config B4/B5/B6
+   tidak berubah.
 
-Laporan akhir `docs/laporan.md` dan slide presentasi **dikecualikan** dari
-rencana closeout ini; report hasil eksperimen tetap diperbarui karena bagian
-dari validitas data.
+Yang belum/tindak lanjut: commit & push `feat/w4-d-closeout`, PR ke `dev`, dan
+tag `w4-done` menunggu approval. Laporan akhir `docs/laporan.md` dan slide
+**dikecualikan** dari closeout ini. Deviasi metode: pass 2 D dan blind review
+bersifat AI-assisted, tanpa double scoring/penilai manusia independen.
 
 Isu terbuka yang perlu keputusan:
 

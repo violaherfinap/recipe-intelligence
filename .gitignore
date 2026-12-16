@@ -40,6 +40,17 @@ artifacts/cache/
 /artifacts/audit/answer_scores_filled*.jsonl
 /artifacts/audit/answer_scores*.json
 
+# W4-D local audit outputs and demo evidence (not committed)
+/artifacts/audit/hallucination_pass2_d*
+/artifacts/audit/hallucination_review_d*
+/artifacts/audit/hallucination_nli_d*
+/artifacts/audit/hallucination_comparison_d*
+/artifacts/audit/hallucination_nli_comparison_*_d*
+/artifacts/audit/hallucination_kappa_d*
+/artifacts/audit/hallucination_adjudication_d*
+/artifacts/audit/hallucination_final_d*
+/artifacts/demo/
+
 # Local presentation artifacts (not committed)
 /docs/presentasi/
 

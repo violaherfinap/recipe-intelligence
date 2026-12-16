@@ -1,7 +1,7 @@
 # Rencana Closeout Week 4 — Sequential A → B → C → D
 
 - **Tanggal:** 2026-12-12 (diperbarui 2026-12-15)
-- **Status:** A dan B selesai; C selesai di `feat/w4-c2-closeout`; D belum mulai.
+- **Status:** A, B, C, dan D selesai; closeout D dikerjakan di branch `feat/w4-d-closeout` (commit/push/tag menunggu approval).
 - **Branch acuan:** `dev` (`31fbffd`, setelah PR #2/#3/#5); closeout C di
   `feat/w4-c2-closeout`; tag `w4-c-done` @ `1a6b55f`.
 - **Scope:** seluruh pekerjaan yang belum selesai di Week 4
@@ -15,7 +15,7 @@
 | A | **selesai** | PR #3 (`464787d`); protokol, ADR, compliance, reproducibility |
 | B | **selesai** | PR #5 (`31fbffd`); metrik, 7×50, A7 test-50, audit pass 1 (`docs/handoff/w4-b2.md`) |
 | C | **selesai** | `feat/w4-c2-closeout`; variance, fairness final, serving gaps (`docs/handoff/w4-c2.md`) |
-| D | belum | pass 2 audit, blind review, demo, handoff D |
+| D | **selesai** | `reports/hallucination_audit.md`, `reports/blind_output_review.md`, `docs/handoff/w4-d.md`; pass 2, blind review, demo, closeout |
 
 ---
 
@@ -73,7 +73,7 @@ Beban tidak harus rata. **B dan C adalah critical path**; A dan D lebih ringan.
 | A | 10–12 jam | Banyak dokumentasi dan verifikasi; sebagian bisa dikerjakan cepat |
 | B | 20–26 jam | Termasuk run malam 7×50 dan A7 100 run |
 | C | 18–22 jam | Termasuk run malam 3 seed × 7 config |
-| D | 14–18 jam | Anotasi manual 120 klaim + 210 item blind review |
+| D | **selesai** | `reports/hallucination_audit.md`, `reports/blind_output_review.md`, `docs/handoff/w4-d.md`; pass 2, blind review, demo, closeout |
 
 ---
 

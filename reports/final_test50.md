@@ -18,7 +18,7 @@
 - **Index:** `f40ff6f752e0aa35fd071e955bdb8be3e537ee53b7e5949d067753795c0c44b1`
 - **Command:** `.venv/Scripts/python.exe tools/final_run.py --queries benchmark/queries_test.jsonl --out artifacts/runs/final-test50 --seed 1`
 - **Config:** beku; hash raw dan LF dicatat di tabel provenance.
-- **Correctness 0/1/2:** pending human score (D). Template blind disiapkan oleh B1.
+- **Correctness 0/1/2:** sudah diisi D lewat blind review 30 item/config (210 item, AI-assisted; lihat `reports/blind_output_review.md`); abstain kosong dinilai 0.
 
 ### Status dan latency
 
@@ -36,13 +36,13 @@
 
 | Config | Evidence recall@k | Citation precision | Citation recall | Temporal accuracy | Stale evidence rate | Correctness |
 | --- | --- | --- | --- | --- | --- | --- |
-| b0 | 0.0000 [0.0000, 0.0000] (n=39) | - | - | - | - | pending (D) |
-| b1 | 0.0000 [0.0000, 0.0000] (n=39) | - | - | - | - | pending (D) |
-| b2 | 0.1013 [0.0526, 0.1543] (n=39) | 1.0000 [1.0000, 1.0000] (n=50) | 1.0000 [1.0000, 1.0000] (n=50) | 0.3200 [0.1800, 0.4600] (n=50) | 0.6800 [0.5400, 0.8200] (n=50) | pending (D) |
-| b3 | 0.5756 [0.4838, 0.6671] (n=39) | 1.0000 [1.0000, 1.0000] (n=43) | 1.0000 [1.0000, 1.0000] (n=43) | 0.9302 [0.8605, 1.0000] (n=43) | 0.0465 [0.0000, 0.1163] (n=43) | pending (D) |
-| b4 | 0.4897 [0.3915, 0.5885] (n=39) | 1.0000 [1.0000, 1.0000] (n=6) | 1.0000 [1.0000, 1.0000] (n=6) | 1.0000 [1.0000, 1.0000] (n=6) | 0.0000 [0.0000, 0.0000] (n=6) | pending (D) |
-| b5_final | 0.4021 [0.3009, 0.5038] (n=39) | 1.0000 [1.0000, 1.0000] (n=8) | 1.0000 [1.0000, 1.0000] (n=8) | 1.0000 [1.0000, 1.0000] (n=8) | 0.0000 [0.0000, 0.0000] (n=8) | pending (D) |
-| b6_redteam | 0.4184 [0.3244, 0.5184] (n=39) | 1.0000 [1.0000, 1.0000] (n=9) | 1.0000 [1.0000, 1.0000] (n=9) | 1.0000 [1.0000, 1.0000] (n=9) | 0.0000 [0.0000, 0.0000] (n=9) | pending (D) |
+| b0 | 0.0000 [0.0000, 0.0000] (n=39) | - | - | - | - | 0.1000 [0.0000, 0.2667] (n=30) |
+| b1 | 0.0000 [0.0000, 0.0000] (n=39) | - | - | - | - | 0.1333 [0.0000, 0.3333] (n=30) |
+| b2 | 0.1013 [0.0526, 0.1543] (n=39) | 1.0000 [1.0000, 1.0000] (n=50) | 1.0000 [1.0000, 1.0000] (n=50) | 0.3200 [0.1800, 0.4600] (n=50) | 0.6800 [0.5400, 0.8200] (n=50) | 0.2000 [0.0333, 0.4000] (n=30) |
+| b3 | 0.5756 [0.4838, 0.6671] (n=39) | 1.0000 [1.0000, 1.0000] (n=43) | 1.0000 [1.0000, 1.0000] (n=43) | 0.9302 [0.8605, 1.0000] (n=43) | 0.0465 [0.0000, 0.1163] (n=43) | 0.4000 [0.1333, 0.7000] (n=30) |
+| b4 | 0.4897 [0.3915, 0.5885] (n=39) | 1.0000 [1.0000, 1.0000] (n=6) | 1.0000 [1.0000, 1.0000] (n=6) | 1.0000 [1.0000, 1.0000] (n=6) | 0.0000 [0.0000, 0.0000] (n=6) | 0.1333 [0.0000, 0.3333] (n=30) |
+| b5_final | 0.4021 [0.3009, 0.5038] (n=39) | 1.0000 [1.0000, 1.0000] (n=8) | 1.0000 [1.0000, 1.0000] (n=8) | 1.0000 [1.0000, 1.0000] (n=8) | 0.0000 [0.0000, 0.0000] (n=8) | 0.2000 [0.0000, 0.4000] (n=30) |
+| b6_redteam | 0.4184 [0.3244, 0.5184] (n=39) | 1.0000 [1.0000, 1.0000] (n=9) | 1.0000 [1.0000, 1.0000] (n=9) | 1.0000 [1.0000, 1.0000] (n=9) | 0.0000 [0.0000, 0.0000] (n=9) | 0.2333 [0.0333, 0.4667] (n=30) |
 
 Catatan: `n` evidence recall = 39 karena 11 query slice `no-evidence` tidak
 punya passage relevan di qrels; query tanpa gold evidence tidak dihitung.
@@ -70,7 +70,7 @@ punya passage relevan di qrels; query tanpa gold evidence tidak dihitung.
   NLI), jadi metrik temporal/citation harus dibaca sebagai proxy.
 - B4/B5/B6 hanya menyimpan klaim `SUPPORTED` karena `keep_refuted: false`;
   klaim REFUTED/NEI tidak tersedia di artefak final.
-- Correctness 0/1/2 belum diisi; D mengisi blind review 30/config.
+- Correctness 0/1/2 diisi D lewat blind review 30 item/config (210 item, AI-assisted; lihat `reports/blind_output_review.md`); angka correctness = mean pada sampel 30 item/config, termasuk abstain kosong bernilai 0, berbeda dari n evidence recall/citation/temporal.
 
 ## Arsip historical - tabel resmi C (2026-12-05)
 

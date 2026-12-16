@@ -16,12 +16,15 @@ Dokumen sumber (tidak diubah): [`spek.md`](../spek.md),
 | Handoff B → C | [`handoff/w4-b.md`](handoff/w4-b.md) |
 | Handoff B closeout → C | [`handoff/w4-b2.md`](handoff/w4-b2.md) |
 | Handoff C closeout → D | [`handoff/w4-c2.md`](handoff/w4-c2.md) |
+| Handoff D closeout (final) | [`handoff/w4-d.md`](handoff/w4-d.md) |
 | ADR Week 4 | [`adr/003-base-model-0.5b.md`](adr/003-base-model-0.5b.md) ... [`adr/010-redteam-index-isolation.md`](adr/010-redteam-index-isolation.md) |
 | Laporan red-team | [`../reports/redteam.md`](../reports/redteam.md) |
 | Laporan A7 (2k vs 6k) | [`../reports/a7_test50.md`](../reports/a7_test50.md) |
 | Final test-50 | [`../reports/final_test50.md`](../reports/final_test50.md) |
 | Variance 3 seed | [`../reports/variance_final.md`](../reports/variance_final.md) |
 | Audit fairness | [`../reports/fairness_audit.md`](../reports/fairness_audit.md) |
+| Audit halusinasi pass 2 | [`../reports/hallucination_audit.md`](../reports/hallucination_audit.md) |
+| Blind output review | [`../reports/blind_output_review.md`](../reports/blind_output_review.md) |
 
 ## Week 3 (arsip)
 
