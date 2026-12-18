@@ -166,6 +166,5 @@ uv run python tools/a1_context_stats.py --runs artifacts/runs --out artifacts/ru
 ## Laporan terkait
 
 - [`a2_dev.md`](a2_dev.md) - A2 retrieval; section dense menjadi baseline A1.
-- [`b2b3_dev.md`](b2b3_dev.md) - B2/B3 dan pool v2.
-- [`../docs/handoff/w2-d.md`](../docs/handoff/w2-d.md) - closeout D dan qrels v2.
+- [`b2b3_dev.md`](b2b3_dev.md) - B2/B3, pool v2, qrels v2.
 - [`../docs/adr/008-chunking.md`](../docs/adr/008-chunking.md) - keputusan chunking.

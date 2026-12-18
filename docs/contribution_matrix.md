@@ -36,7 +36,6 @@
 | Docs + passages + split | `data/processed/` | Vio |
 | BM25 + dense index | `indexes/` | Vio |
 | Tests | `tests/unit/` | Vio |
-| Handoff | `docs/handoff_log.md` | Vio |
 
 ## Block B detail
 
@@ -51,8 +50,6 @@
 | Query validator | `tools/validate_benchmark.py` | B |
 | Benchmark schema/validators | `src/recipe_qa/benchmark/` | B |
 | Tests | `tests/unit/test_annotate.py`, `test_benchmark_schema.py` | B |
-| Bootstrap verification | `docs/handoff/w1-b.md` | B |
-| Handoff | `docs/handoff/w1-b.md` | B |
 
 ## Block C detail
 
@@ -72,7 +69,6 @@
 | Retrieval metrics | `src/recipe_qa/eval/metrics/retrieval.py` | C |
 | Claim metrics | `src/recipe_qa/eval/metrics/claims.py` | C |
 | Tests | `tests/unit/test_review.py`, `test_finalize.py`, `test_verdict_review.py`, `test_metrics_*.py` | C |
-| Handoff | `docs/handoff/w1-c.md` | C |
 
 ## Block D detail
 
@@ -119,7 +115,6 @@
 | Generation + parser | `src/recipe_qa/generation/` | Vio |
 | Config schema | `src/recipe_qa/config.py`, `configs/schema.py` | Vio |
 | Tests | `tests/unit/test_chunking_modes.py`, `test_fusion.py`, `test_filters.py`, `test_config_equality.py`, `test_prompt.py`, `test_generation_parse.py` | Vio |
-| Handoff | `docs/handoff/w2-a.md` | Vio |
 
 ## Block B - Week 2 detail
 
@@ -137,7 +132,6 @@
 | Multi-passage annotation | `tools/annotate.py`, `src/recipe_qa/benchmark/validate.py` | B |
 | Guidelines v1.2 | `benchmark/guidelines.md` | B |
 | Tests | `tests/unit/test_coverage_metrics.py`, `test_pool_v2.py` | B |
-| Handoff | `docs/handoff/w2-b.md` | B |
 
 ## Block C - Week 2 detail
 
@@ -147,7 +141,6 @@
 | Draft/review lokal | `benchmark/work/w2-c/` (gitignored) | C |
 | A1 evaluation v1.1 | `reports/a1_dev.md`, `configs/a1_*.yaml`, `tools/a1_context_stats.py` | C |
 | Run A1 v1.1 | `artifacts/runs/a1_*_full.json` (lokal) | C |
-| Handoff | `docs/handoff/w2-c.md` | C |
 
 ## Block D - Week 2 detail
 
@@ -163,7 +156,6 @@
 | Error taxonomy | `docs/error_taxonomy.md`, `error_analysis.csv`, `tools/analyze_retrieval_errors.py` | D |
 | A1 v2 rerun | `reports/a1_dev.md`, `artifacts/runs/a1_context_stats_v2.json` (lokal) | D |
 | Gate 2 report | `reports/b2b3_dev.md`, `artifacts/runs/retrieval_b2_v2.json`, `retrieval_b3_v2.json` (lokal) | D |
-| Handoff | `docs/handoff/w2-d.md` | D |
 
 ## Block C - Week 3 detail
 
@@ -177,7 +169,6 @@
 | Training LoRA | `train/lora_config.yaml`, `train/train_lora.py` | Dhea |
 | Adapter + log | `train/adapter/`, `train/logs/` (lokal, gitignored) | Dhea |
 | Evaluasi B5 | `reports/b5_train65.md`, `reports/b5_test50.md` | Dhea |
-| Handoff | `docs/handoff/w3-c.md` | Dhea |
 | Dataset v3 + audit | `train/dataset_v3.jsonl`, `train/dataset_v3.sha256`, `reports/b5_dataset_v3.md` | Dhea |
 | Adapter v3 + package | `train/adapter_v3/` (lokal), `w3-c-adapter-v3/` (lokal) | Dhea |
 | B5 v3 eval | `reports/b5_train65.md`, `reports/b5_test50.md` | Dhea |
@@ -195,7 +186,6 @@
 | A6 fixed/adaptive | `configs/a6_fixed.yaml`, `configs/a6_adaptive.yaml`, `reports/a6_test50.md` | Vio |
 | 3 seed subset | `configs/b4_seed{2,3}.yaml`, `configs/b5_seed{2,3}.yaml`, `reports/seed_variance_test50.md` | Vio |
 | Analisis metrik | `artifacts/runs/analysis-test50-vio.json` (lokal) | Vio |
-| Handoff Stage 4 | `docs/handoff/w3-stage4-vio.md` | Vio |
 
 ## Block B - Week 4 detail
 
@@ -212,7 +202,6 @@
 | Audit fairness | `tools/fairness_audit.py`, `reports/fairness_audit.md`, `.json` | Anin |
 | Laporan red-team/A7 | `reports/redteam.md`, `reports/a7_dev.md` | Anin |
 | Tests | `tests/unit/test_redteam_fixtures.py`, `test_redteam_guards.py`, `test_security.py`, `test_a7_config_equality.py`, `test_fairness_metrics.py` | Anin |
-| Handoff C | `docs/handoff/w4-b.md` | Anin |
 
 ## Week 4 - Closeout A detail
 
@@ -223,7 +212,6 @@
 | Compliance matrix | `docs/compliance_matrix.md` | Vio |
 | ADR 003-007/009/010 | `docs/adr/` | Vio |
 | Reproducibility (`--seed`, manifest hash, `make eval`) | `tools/run_config.py`, `tools/final_run.py`, `Makefile` | Vio |
-| Handoff | `docs/handoff/w4-a-closeout.md` | Vio |
 
 ## Week 4 - Closeout B detail
 
@@ -233,7 +221,6 @@
 | Batch final test-50 | `artifacts/runs/final-test50/` (lokal), `reports/final_test50.md` | Anin |
 | A7 test-50 | `reports/a7_test50.md`, `tools/eval_a7.py` | Anin |
 | Sampler + pass 1 audit | `tools/audit_claims.py`, `tools/audit_review.py`, `artifacts/audit/hallucination_blind.jsonl` | Anin |
-| Handoff | `docs/handoff/w4-b2.md` | Anin |
 
 ## Week 4 - Closeout C detail
 
@@ -245,7 +232,6 @@
 | Variance 3 seed subset 20 | `benchmark/subset20_variance.*`, `tools/variance_report.py`, `reports/variance_final.md` | Dhea |
 | Fairness final | `tools/fairness_audit.py`, `reports/fairness_audit.md`, `.json` | Dhea |
 | Sync README/report/benchmark | `README.md`, `reports/serving.md`, `app/benchmark.py` | Dhea |
-| Handoff | `docs/handoff/w4-c2.md` | Dhea |
 
 ## Week 4 - Closeout D detail
 
@@ -255,4 +241,3 @@
 | Blind output review 30/config | `reports/blind_output_review.md`, `artifacts/audit/answer_scores_filled.jsonl` (lokal), `artifacts/audit/answer_scores.json` (lokal) | Lois |
 | Demo live UI→API + screenshot | `docs/screenshots/ui_answer.png`, `docs/screenshots/ui_evidence_trace.png`, `logs/serving.jsonl` (lokal) | Lois |
 | Update laporan/metrik | `reports/final_test50.md`, `reports/README.md`, `docs/compliance_matrix.md` | Lois |
-| Handoff closeout D | `docs/handoff/w4-d.md` | Lois |

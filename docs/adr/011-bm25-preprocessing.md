@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-11-14
 - **Owner:** Orang A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §7.2, §8.1; A2 ablation
+- **Related:** A2 ablation; `reports/a2_dev.md`
 
 ## Context
 

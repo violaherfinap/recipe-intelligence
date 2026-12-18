@@ -2,7 +2,7 @@
 
 - **Tanggal:** 2026-12-12
 - **Status:** dokumen pengunci untuk blok B/C/D
-- **Acuan:** `docs/plan_w4_closeout.md`, `RENCANA_LENGKAP.md` §15, §17, §23
+- **Acuan:** ketentuan proyek Week 4 (dokumen rencana/spek dihapus saat cleanup)
 - **Prinsip:** test-50 adalah angka final; 115 adalah evaluasi komposisi/dev.
 
 ## 1. Split dan status evaluasi

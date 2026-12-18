@@ -6,7 +6,6 @@ Tanya-jawab berbasis bukti atas **5.605 resep historis Amerika** dari
 retrieval, verifikasi, fine-tuning parameter-efficient, dan penggunaan tool
 yang dijaga dapat meningkatkan jawaban faktual dengan sitasi dibanding LLM biasa.
 
-Repo ini mengikuti `RENCANA_LENGKAP.md` dan `RENCANA_MINGGUAN.md`.
 Week 1 blok A membangun fondasi data: korpus, passage, split, dan index retrieval.
 Indeks dokumentasi: [`docs/README.md`](docs/README.md).
 
@@ -85,9 +84,6 @@ build bisa diverifikasi.
 - **Week 1, blok C:** selesai — qrels relevance pass 1 (1.789 baris), verdict
   pass 1 (145/145 klaim), metrics library, 75 unit test lulus, ruff bersih,
   actual 11,47 jam.
-- **Handoff A → B:** lihat [`docs/handoff/w1-a.md`](docs/handoff/w1-a.md).
-- **Handoff B → C:** lihat [`docs/handoff/w1-b.md`](docs/handoff/w1-b.md).
-- **Handoff C → D:** lihat [`docs/handoff/w1-c.md`](docs/handoff/w1-c.md).
 - **Laporan Week 1:** lihat [`reports/week1.md`](reports/week1.md).
 - **Week 1, blok D:** selesai — relevance pass 2 (1.789 baris), verdict pass 2
   (145 klaim), κ relevance 0.9607 / verdict 0.4983, 14 konflik diadjudikasi,
@@ -99,13 +95,12 @@ build bisa diverifikasi.
   0.6333, bukan 0.9607 (pool penuh).
 - **Week 2, blok A:** selesai — B2/B3 pipeline, tiga index A1 (section 11.266 /
   fixed 5.738 / hierarchical 37.754 passage), empat config retrieval A2,
-  prompt registry B0/B1, 120 test lulus, ruff bersih. Branch
-  `feat/w2-a-retrieval` **belum di-merge** ke `dev`/`main`.
-  Handoff: [`docs/handoff/w2-a.md`](docs/handoff/w2-a.md).
+  prompt registry B0/B1, 120 test lulus, ruff bersih.
+  Laporan: [`reports/a2_dev.md`](reports/a2_dev.md).
 - **Week 4, blok B:** selesai — red-team 20 fixture (baseline 14/20 vs mitigasi
   20/20, kebocoran 6 → 0), A7 konteks 2k vs 6k pada dev, audit fairness
-  HHI/JS/two-sided/paritas, 17 test baru, pytest dan ruff bersih. Handoff:
-  [`docs/handoff/w4-b.md`](docs/handoff/w4-b.md).
+  HHI/JS/two-sided/paritas, 17 test baru, pytest dan ruff bersih.
+  Laporan: [`reports/redteam.md`](reports/redteam.md).
 - **Week 4, blok C:** selesai — FastAPI `/health`/`/configs`/`/benchmark`/`/ask`,
   Streamlit UI clean full-screen (top bar tipis, thread scroll, composer fixed,
   bukti 3 kartu per halaman, history 20 pesan), fallback 5 skenario, B6 final
@@ -115,24 +110,24 @@ build bisa diverifikasi.
   65 train + 50 test, jadi angka ini adalah **evaluasi komposisi/dev**, bukan
   held-out; tabel final utama tetap test-50. (Jumlah test per 2026-12-06: 334.)
   Fairness final menjadi C2; audit pass 2, blind review, dan demo menjadi D.
-  Handoff: [`docs/handoff/w4-c.md`](docs/handoff/w4-c.md).
+  Laporan: [`reports/serving.md`](reports/serving.md).
 - **Week 4 closeout A:** selesai - protokol test-50 primary, ADR 003-007/009/010,
   claim definitions, compliance matrix, seed/manifest reproducibility, dan
   handoff A. Commit `fe952b2`; merged ke `dev` via PR #3 (`464787d`).
 - **Week 4 closeout B:** selesai - library metrik + CI, batch final test-50
   `w4-final-7x50-s1` (7 config × 50, 1 seed, 1 corpus/index), A7 2k vs 6k
   test-50 (keputusan tetap 6k), audit halusinasi 120 klaim (pass 1 manusia
-  final: 30 supported / 1 contradicted / 89 unsupported). Handoff:
-  [`docs/handoff/w4-b2.md`](docs/handoff/w4-b2.md). Merged via PR #5
+  final: 30 supported / 1 contradicted / 89 unsupported). Merged via PR #5
   (`31fbffd`).
 - **Week 4 closeout C:** selesai - `/runs/{run_id}`, request log
   `logs/serving.jsonl`, `/health` flags, alias `query`/`config`, default
   timeout API 120 detik, variance 3 seed × 20 query untuk 7 config, fairness
   final B4 r2 + B5 `b5_final`, README/report sync. **382 test lulus; ruff
-  bersih.** Handoff: [`docs/handoff/w4-c2.md`](docs/handoff/w4-c2.md).
+  bersih.** Laporan: [`reports/variance_final.md`](reports/variance_final.md),
+  [`reports/fairness_audit.md`](reports/fairness_audit.md).
 
 
-- **Week 4 closeout D:** selesai - pass 2 + adjudikasi (κ B–D 0,9157; distribusi final 33 supported / 1 contradicted / 86 unsupported; hallucination rate 72,5%), blind review 30 item/config (210 item, AI-assisted) + CI, contribution matrix W4 D, demo live UI→API q008/q028/q035 + screenshot baru (`docs/screenshots/ui_answer.png`, `ui_evidence_trace.png`), `/runs/b4` manifest, `logs/serving.jsonl`. 382 test lulus; ruff bersih. Catatan: pass 2 dan blind review AI-assisted; merged via PR #7 (`545dd2f`) dan tag `w4-done`. Handoff: [`docs/handoff/w4-d.md`](docs/handoff/w4-d.md).
+- **Week 4 closeout D:** selesai - pass 2 + adjudikasi (κ B–D 0,9157; distribusi final 33 supported / 1 contradicted / 86 unsupported; hallucination rate 72,5%), blind review 30 item/config (210 item, AI-assisted) + CI, contribution matrix W4 D, demo live UI→API q008/q028/q035 + screenshot baru (`docs/screenshots/ui_answer.png`, `ui_evidence_trace.png`), `/runs/b4` manifest, `logs/serving.jsonl`. 382 test lulus; ruff bersih. Catatan: pass 2 dan blind review AI-assisted; merged via PR #7 (`545dd2f`) dan tag `w4-done`. Laporan: [`reports/hallucination_audit.md`](reports/hallucination_audit.md), [`reports/blind_output_review.md`](reports/blind_output_review.md).
 
 ## Benchmark
 
@@ -175,7 +170,8 @@ uv run python -m recipe_qa.retrieval.cli --config configs/retrieval_hybrid_reran
 ```
 
 Detail pipeline, config, dan temuan ada di
-[`docs/handoff/w2-a.md`](docs/handoff/w2-a.md).
+[`reports/a2_dev.md`](reports/a2_dev.md) dan
+[`reports/b2b3_dev.md`](reports/b2b3_dev.md).
 
 ## Week 4 — Red-team, A7, fairness
 
@@ -215,7 +211,8 @@ uv run python tools/variance_report.py
 Mitigasi red-team bersifat opt-in lewat `configs/b6_redteam.yaml`
 (`security.sanitize_evidence` + `security.redact_pii`); config B4/B5/B6 beku
 tidak berubah. Detail dan batasan ada di
-[`docs/handoff/w4-b.md`](docs/handoff/w4-b.md).
+[`reports/redteam.md`](reports/redteam.md) serta
+[`reports/a7_test50.md`](reports/a7_test50.md).
 
 ## Week 4 — Serving API dan UI
 
@@ -272,7 +269,6 @@ Tabel final utama dan metrik lengkap + CI:
 [`reports/fairness_audit.md`](reports/fairness_audit.md).
 
 Detail, fallback, dan batasan ada di
-[`docs/handoff/w4-c.md`](docs/handoff/w4-c.md) serta
 [`reports/serving.md`](reports/serving.md).
 
 ## Lisensi

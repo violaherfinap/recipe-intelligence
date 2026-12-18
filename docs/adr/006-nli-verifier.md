@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-12
 - **Owner:** A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §9, §24; `configs/b4.yaml`; `reports/verifier_calibration.md`
+- **Related:** `configs/b4.yaml`; `reports/verifier_calibration.md`
 
 ## Context
 

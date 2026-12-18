@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-11-14
 - **Owner:** Orang A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §7.1, `RENCANA_MINGGUAN.md` Week 1 block A, `docs/open_questions.md` Q2
+- **Related:** `docs/adr/002-use-case-mapping.md`; `reports/a1_dev.md`
 
 ## Context
 

@@ -151,5 +151,4 @@ Artifact:
 
 - [`a2_dev.md`](a2_dev.md): evaluasi A2 dense/BM25/hybrid/rerank.
 - [`../docs/error_taxonomy.md`](../docs/error_taxonomy.md): taxonomy final.
-- [`../docs/handoff/w2-b.md`](../docs/handoff/w2-b.md): handoff B ke C/D.
 - [`README.md`](README.md): indeks laporan.

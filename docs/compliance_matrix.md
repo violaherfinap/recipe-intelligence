@@ -1,10 +1,10 @@
 # Compliance matrix
 
 - **Tanggal:** 2026-12-16
-- **Acuan:** `RENCANA_LENGKAP.md` §25 dan `docs/plan_w4_closeout.md` §1
+- **Acuan:** ketentuan proyek Week 4 (dokumen rencana/spek dihapus saat cleanup)
 - **Status:** `done` = bukti ada; `pending` = menunggu approval/pekerjaan lanjutan.
 
-| Ketentuan spek | Artefak | Cara verifikasi | Status |
+| Ketentuan proyek | Artefak | Cara verifikasi | Status |
 | --- | --- | --- | --- |
 | Korpus >= 300 dokumen, register, hash | `data/processed/docs.jsonl`, `source_register.csv`, `manifest.sha256` | hitung baris; cek SHA-256 | done |
 | Passage + chunking | `data/processed/passages.jsonl`, `docs/adr/008-chunking.md` | hitung baris; cek offset | done |
@@ -20,7 +20,7 @@
 | Final test-50 7 config | `reports/final_test50.md`, `artifacts/runs/final-test50/` | hitung 7 x 50; hash manifest `0817e0e7…` | done (B2) |
 | Metrik lengkap + CI | `reports/final_test50.md`, `src/recipe_qa/eval/metrics/` | cek n, mean, std, 95% CI; correctness 30 item/config blind review | done (B2 + D2) |
 | 3 seed subset semua config | `reports/variance_final.md`, `benchmark/subset20_variance.*`, `tools/variance_report.py` | 7 x 3 x 20 = 420 run; std dilaporkan; determinisme seed 1 20/20 identik | done (C1) |
-| Hallucination audit 120 klaim | `artifacts/audit/`, `docs/handoff/w4-b2.md`, `reports/hallucination_audit.md` | pass 1 final 30/1/89; pass 2 32/1/87 (AI-assisted); κ B–D 0,9157; 4 adjudikasi; NLI P/R/F1 | done (B + D1) |
+| Hallucination audit 120 klaim | `artifacts/audit/`, `reports/hallucination_audit.md` | pass 1 final 30/1/89; pass 2 32/1/87 (AI-assisted); κ B–D 0,9157; 4 adjudikasi; NLI P/R/F1 | done (B + D1) |
 | Blind output review 30/config | `reports/blind_output_review.md` | hitung 30 x 7; cek correctness + CI | done (D2) |
 | Audit fairness | `reports/fairness_audit.md`, `.json` | HHI, JS, two-sided, paritas B4 r2 vs B5 final | done (C2) |
 | Serving API + UI + fallback | `app/api.py`, `app/ui.py`, `docs/screenshots/` | demo live + `/health` + `/ask` | done (C3 + D4) |
@@ -29,7 +29,7 @@
 | Reproducibility manifest | `tools/final_run.py`, `artifacts/runs/final-test50/manifest.json` | cek hash corpus/index/prompt/adapter/queries/qrels | done (A4/B2) |
 | Etika, privasi, fairness | `docs/claim_definitions.md`, `reports/fairness_audit.md` | cek definisi + audit | done (C2) |
 | Pertanggungjawaban individu | `docs/contribution_matrix.md` | cek baris W4 A/B/C/D | done (D3) |
-| Handoff per blok | `docs/handoff/w4-a-closeout.md`, `w4-b2.md`, `w4-c2.md`, `w4-d.md` | cek file + gate | A/B/C/D done |
+| Dokumentasi closeout | `reports/`, `docs/contribution_matrix.md`, `docs/README.md` | cek laporan + matriks kontribusi | A/B/C/D done |
 
 ## Catatan
 

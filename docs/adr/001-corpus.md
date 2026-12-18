@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-11-14
 - **Owner:** Orang A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §3, `spek.md` §3
+- **Related:** `docs/adr/002-use-case-mapping.md`, `data/processed/manifest.json`
 
 ## Context
 

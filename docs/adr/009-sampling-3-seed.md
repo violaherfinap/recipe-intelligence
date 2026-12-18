@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-12
 - **Owner:** A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §9, §15, §24; `reports/seed_variance_test50.md`; `reports/variance_final.md`
+- **Related:** `reports/seed_variance_test50.md`; `reports/variance_final.md`
 
 ## Context
 
