@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-12
 - **Owner:** A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §5, §24; `configs/b4.yaml`, `configs/b5_final.yaml`
+- **Related:** `configs/b4.yaml`, `configs/b5_final.yaml`
 
 ## Context
 

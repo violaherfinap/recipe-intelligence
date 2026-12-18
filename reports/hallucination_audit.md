@@ -3,7 +3,7 @@
 - **Tanggal:** 2026-12-16
 - **Owner:** D (Lois)
 - **Status:** D1 selesai; pass 2 memakai label AI-assisted dari sesi sebelumnya (bukan anotasi manusia independen) dan dicatat sebagai deviasi metode.
-- **Plan acuan:** `docs/plan_w4_closeout.md` §6 D1; input pass 1 dari `docs/handoff/w4-b2.md`.
+- **Definisi klaim:** `docs/claim_definitions.md`; input pass 1 dari B (file blind dan label lokal).
 
 ## 1. Sampel dan input
 

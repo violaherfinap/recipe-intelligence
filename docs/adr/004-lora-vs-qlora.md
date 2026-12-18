@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-12
 - **Owner:** A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §5, §9, §24; `train/lora_config.yaml`; `reports/b5_train65.md`
+- **Related:** `train/lora_config.yaml`; `reports/b5_train65.md`
 
 ## Context
 

@@ -3,7 +3,7 @@
 - **Tanggal:** 2026-12-16
 - **Owner:** D (Lois)
 - **Status:** D2 selesai; 30 item/config (210 item) dinilai blind; **AI-assisted** oleh D, bukan penilai manusia independen.
-- **Plan acuan:** `docs/plan_w4_closeout.md` §6 D2; rubrik `docs/eval_protocol_w4.md` §4.
+- **Rubrik:** `docs/eval_protocol_w4.md` §4.
 
 ## 1. Metode dan arsitektur blind
 

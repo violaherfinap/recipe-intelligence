@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-12
 - **Owner:** A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §16, §24; `redteam/build_fixtures.py`; `redteam/manifest.json`
+- **Related:** `redteam/build_fixtures.py`; `redteam/manifest.json`
 
 ## Context
 

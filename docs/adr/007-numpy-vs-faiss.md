@@ -3,7 +3,7 @@
 - **Status:** accepted
 - **Date:** 2026-12-12
 - **Owner:** A (Vio)
-- **Related:** `RENCANA_LENGKAP.md` §5, §24; `src/recipe_qa/index/build.py`
+- **Related:** `src/recipe_qa/index/build.py`
 
 ## Context
 

@@ -445,7 +445,7 @@ $h = (Get-FileHash benchmark/queries.jsonl -Algorithm SHA256).Hash.ToLower()
 Setelah freeze:
 
 - Jangan mengubah `queries.jsonl`.
-- Jika ada perbaikan darurat, catat di `docs/open_questions.md`, buat hash baru, dan beri tahu C/D.
+- Jika ada perbaikan darurat, buat hash baru, dan beri tahu C/D.
 - D membuat `benchmark/manifest.sha256` yang memuat hash query, qrels final, dan daftar `doc_id` test.
 
 ---

@@ -1,80 +1,52 @@
 # Documentation index
 
-Dokumen sumber (tidak diubah): [`spek.md`](../spek.md),
-[`RENCANA_LENGKAP.md`](../RENCANA_LENGKAP.md),
-[`RENCANA_MINGGUAN.md`](../RENCANA_MINGGUAN.md).
+Dokumen di folder ini adalah protokol evaluasi, keputusan desain (ADR), dan
+bukti pendukung. Indeks laporan eksperimen ada di
+[`../reports/README.md`](../reports/README.md).
 
-## Week 4 (aktif)
+## Protokol, keputusan, dan status
 
 | Kebutuhan | Dokumen |
 | --- | --- |
-| Rencana closeout A→B→C→D | [`plan_w4_closeout.md`](plan_w4_closeout.md) |
 | Protokol evaluasi test-50 vs 115 | [`eval_protocol_w4.md`](eval_protocol_w4.md) |
 | Definisi klaim | [`claim_definitions.md`](claim_definitions.md) |
 | Compliance matrix | [`compliance_matrix.md`](compliance_matrix.md) |
-| Handoff A closeout | [`handoff/w4-a-closeout.md`](handoff/w4-a-closeout.md) |
-| Handoff B → C | [`handoff/w4-b.md`](handoff/w4-b.md) |
-| Handoff B closeout → C | [`handoff/w4-b2.md`](handoff/w4-b2.md) |
-| Handoff C closeout → D | [`handoff/w4-c2.md`](handoff/w4-c2.md) |
-| Handoff D closeout (final) | [`handoff/w4-d.md`](handoff/w4-d.md) |
-| ADR Week 4 | [`adr/003-base-model-0.5b.md`](adr/003-base-model-0.5b.md) ... [`adr/010-redteam-index-isolation.md`](adr/010-redteam-index-isolation.md) |
-| Laporan red-team | [`../reports/redteam.md`](../reports/redteam.md) |
-| Laporan A7 (2k vs 6k) | [`../reports/a7_test50.md`](../reports/a7_test50.md) |
+| Pembagian kerja | [`contribution_matrix.md`](contribution_matrix.md) |
+| Error taxonomy | [`error_taxonomy.md`](error_taxonomy.md) |
+| ADR | [`adr/`](adr/) |
+
+## ADR
+
+| ID | Dokumen |
+| --- | --- |
+| 001 | [`adr/001-corpus.md`](adr/001-corpus.md) |
+| 002 | [`adr/002-use-case-mapping.md`](adr/002-use-case-mapping.md) |
+| 003 | [`adr/003-base-model-0.5b.md`](adr/003-base-model-0.5b.md) |
+| 004 | [`adr/004-lora-vs-qlora.md`](adr/004-lora-vs-qlora.md) |
+| 005 | [`adr/005-no-gguf-quantization.md`](adr/005-no-gguf-quantization.md) |
+| 006 | [`adr/006-nli-verifier.md`](adr/006-nli-verifier.md) |
+| 007 | [`adr/007-numpy-vs-faiss.md`](adr/007-numpy-vs-faiss.md) |
+| 008 | [`adr/008-chunking.md`](adr/008-chunking.md) |
+| 009 | [`adr/009-sampling-3-seed.md`](adr/009-sampling-3-seed.md) |
+| 010 | [`adr/010-redteam-index-isolation.md`](adr/010-redteam-index-isolation.md) |
+| 011 | [`adr/011-bm25-preprocessing.md`](adr/011-bm25-preprocessing.md) |
+
+## Bukti dan laporan
+
+| Kebutuhan | Dokumen |
+| --- | --- |
+| Indeks laporan | [`../reports/README.md`](../reports/README.md) |
 | Final test-50 | [`../reports/final_test50.md`](../reports/final_test50.md) |
 | Variance 3 seed | [`../reports/variance_final.md`](../reports/variance_final.md) |
 | Audit fairness | [`../reports/fairness_audit.md`](../reports/fairness_audit.md) |
-| Audit halusinasi pass 2 | [`../reports/hallucination_audit.md`](../reports/hallucination_audit.md) |
+| Audit halusinasi | [`../reports/hallucination_audit.md`](../reports/hallucination_audit.md) |
 | Blind output review | [`../reports/blind_output_review.md`](../reports/blind_output_review.md) |
-
-## Week 3 (arsip)
-
-| Kebutuhan | Dokumen |
-| --- | --- |
-| Handoff A/B/C/D | [`handoff/w3.md`](handoff/w3.md) |
-| Peringatan dan urutan kerja | [`handoff/w3-notes.md`](handoff/w3-notes.md) |
-| Handoff B (split 65/50) | [`handoff/w3-b.md`](handoff/w3-b.md) |
-| Laporan P0 grounding gate | [`../reports/a3_verify_dev.md`](../reports/a3_verify_dev.md) |
-
-Base W3 aktif: tag **`w3-base-a3`** (split + verifier + fix kalibrasi). Mulai
-branch baru dari tag ini, bukan dari branch W3 lama.
-
-Split query Week 3 (tag data `w3-query-split`): `benchmark/query_split.json`,
-`benchmark/queries_train.jsonl` (65 train, kalibrasi),
-`benchmark/queries_test.jsonl` (50 test, angka final). Angka 115 query adalah
-development evaluation.
-
-## Week 2 (aktif)
-
-| Kebutuhan | Dokumen |
-| --- | --- |
-| Handoff A → B | [`handoff/w2-a.md`](handoff/w2-a.md) |
-| Handoff B → C/D | [`handoff/w2-b.md`](handoff/w2-b.md) |
-| Handoff C → D | [`handoff/w2-c.md`](handoff/w2-c.md) |
-| Closeout D | [`handoff/w2-d.md`](handoff/w2-d.md) |
-| Indeks laporan | [`../reports/README.md`](../reports/README.md) |
-| Laporan A2 | [`../reports/a2_dev.md`](../reports/a2_dev.md) |
-| Laporan B2/B3 + pool | [`../reports/b2b3_dev.md`](../reports/b2b3_dev.md) |
-| Aturan anotasi | [`../benchmark/guidelines.md`](../benchmark/guidelines.md) |
-
-## Week 1 (arsip)
-
-| Kebutuhan | Dokumen |
-| --- | --- |
-| Handoff A → B | [`handoff/w1-a.md`](handoff/w1-a.md) |
-| Handoff B → C | [`handoff/w1-b.md`](handoff/w1-b.md) |
-| Handoff C → D | [`handoff/w1-c.md`](handoff/w1-c.md) |
-| Catatan D dari C | [`handoff/w1-d-from-c.md`](handoff/w1-d-from-c.md) |
+| Red-team | [`../reports/redteam.md`](../reports/redteam.md) |
+| A7 (2k vs 6k) | [`../reports/a7_test50.md`](../reports/a7_test50.md) |
+| Serving API/UI | [`../reports/serving.md`](../reports/serving.md) |
 | Laporan Week 1 | [`../reports/week1.md`](../reports/week1.md) |
-| Bukti smoke retrieval A | [`w1-a-smoke.md`](w1-a-smoke.md) |
-
-## Status dan keputusan
-
-| Kebutuhan | Dokumen |
-| --- | --- |
-| Status 3 baris per blok | [`handoff_log.md`](handoff_log.md) |
-| Pembagian kerja | [`contribution_matrix.md`](contribution_matrix.md) |
-| Pertanyaan/keputusan terbuka | [`open_questions.md`](open_questions.md) |
-| ADR | [`adr/`](adr/) |
+| Bukti smoke retrieval A | [`w1-a-smoke.md`](w1-a-smoke.md), [`w1-a-smoke.json`](w1-a-smoke.json) |
+| Screenshot UI | [`screenshots/`](screenshots/) |
 
 ## Benchmark
 

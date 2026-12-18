@@ -30,27 +30,20 @@
 | 4 (A7 final) | [`a7_final.md`](a7_final.md) | B | Keputusan konteks final 6k (dev + test-50) |
 | 4 (variance) | [`variance_final.md`](variance_final.md) | C | Variance 3 seed × subset 20 query untuk 7 config + cek determinisme seed 1 |
 | 4 (fairness) | [`fairness_audit.md`](fairness_audit.md) | C | Fairness final B4 r2 + B5 `b5_final` (HHI, JS, two-sided, paritas) |
-| 4 (audit) | [`../docs/handoff/w4-b2.md`](../docs/handoff/w4-b2.md) | B | Handoff audit halusinasi pass 1 (file blind + label) |
+| 4 (audit pass 1) | [`../artifacts/audit/hallucination_blind.jsonl`](../artifacts/audit/hallucination_blind.jsonl) | B | Input audit halusinasi pass 1 (120 item blind + label) |
 | 4 (audit pass 2) | [`hallucination_audit.md`](hallucination_audit.md) | D | Pass 2 AI-assisted, κ B–D 0,9157, adjudikasi 4 konflik, NLI P/R/F1 |
 | 4 (blind review) | [`blind_output_review.md`](blind_output_review.md) | D | Correctness 0/1/2 + evidence support 30 item/config (210 item, AI-assisted) |
 
 ## Konteks Week 2
 
-- Handoff A → B: [`../docs/handoff/w2-a.md`](../docs/handoff/w2-a.md)
-- Handoff B → C/D: [`../docs/handoff/w2-b.md`](../docs/handoff/w2-b.md)
-- Handoff C → D: [`../docs/handoff/w2-c.md`](../docs/handoff/w2-c.md)
-- Closeout D: [`../docs/handoff/w2-d.md`](../docs/handoff/w2-d.md)
 - Aturan anotasi: [`../benchmark/guidelines.md`](../benchmark/guidelines.md)
 - Pool v2: `../benchmark/pool_v2.jsonl` + `pool_v2.sha256`
 
 ## Konteks Week 3
 
-- Catatan peringatan: [`../docs/handoff/w3-notes.md`](../docs/handoff/w3-notes.md)
 - Laporan P0: [`a3_verify_dev.md`](a3_verify_dev.md)
 - Error taxonomy Week 2: [`../docs/error_taxonomy.md`](../docs/error_taxonomy.md)
 
 ## Konteks Week 1
 
-- Handoff D: [`../docs/handoff/w1-c.md`](../docs/handoff/w1-c.md)
-- Handoff B: [`../docs/handoff/w1-b.md`](../docs/handoff/w1-b.md)
-- Handoff A: [`../docs/handoff/w1-a.md`](../docs/handoff/w1-a.md)
+- Laporan Week 1: [`week1.md`](week1.md)

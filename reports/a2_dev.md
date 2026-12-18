@@ -89,7 +89,7 @@ Hasil tool B mereproduksi angka A persis:
 | dense, q001–q010 | 10 | 0,4500 | 0,4500 | 0,3355 | 0,3000 |
 | hybrid+rerank, q001–q010 | 10 | 0,8000 | 0,8000 | 0,6549 | 0,6083 |
 
-Angka A di `docs/handoff/w2-a.md`: dense 0,45 / 0,45 / 0,3355 / 0,3000 dan
+Angka A: dense 0,45 / 0,45 / 0,3355 / 0,3000 dan
 hybrid+rerank 0,80 / 0,80 / 0,6549 / 0,6083. **Cocok.**
 
 ## Temuan
@@ -141,5 +141,4 @@ uv run python tools/eval_retrieval.py --config configs/retrieval_hybrid_rerank_n
 ## Laporan terkait
 
 - [`b2b3_dev.md`](b2b3_dev.md) — B2/B3, smoke B0/B1, pool v2.
-- [`../docs/handoff/w2-b.md`](../docs/handoff/w2-b.md) — handoff B ke C/D.
 - [`README.md`](README.md) — indeks laporan.

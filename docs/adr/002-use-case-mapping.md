@@ -3,7 +3,7 @@
 - **Status:** proposed — **pending lecturer confirmation**
 - **Date:** 2026-11-14
 - **Owner:** Orang A (Vio)
-- **Related:** `spek.md` §2, `RENCANA_LENGKAP.md` §4
+- **Related:** `docs/adr/001-corpus.md`, `docs/claim_definitions.md`
 
 ## Context
 
@@ -49,12 +49,12 @@ Until then:
 
 ## Out of scope unless separately approved
 
-`Note 1` describes a broader recipe assistant (search by available ingredients,
-nutrition estimation). Those features require data that is not in the recipe
+Dokumen brief awal menjelaskan visi recipe assistant yang lebih luas (search
+by available ingredients, nutrition estimation). Those features require data that is not in the recipe
 corpus and would add new metrics. They are **not** part of this ADR or the
 B0–B6 comparison.
 
 ## Verification
 
-- `docs/open_questions.md` records the pending confirmation.
+- Konfirmasi dosen dicatat pada status ADR ini.
 - Once confirmed, change the status to `accepted` and add the confirmation date.
