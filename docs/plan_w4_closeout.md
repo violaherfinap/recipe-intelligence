@@ -1,7 +1,7 @@
 # Rencana Closeout Week 4 — Sequential A → B → C → D
 
-- **Tanggal:** 2026-12-12 (diperbarui 2026-12-15)
-- **Status:** A, B, C, dan D selesai; closeout D dikerjakan di branch `feat/w4-d-closeout` (commit/push/tag menunggu approval).
+- **Tanggal:** 2026-12-12 (diperbarui 2026-12-18)
+- **Status:** A, B, C, dan D selesai; closeout D sudah merged via PR #7 (`545dd2f`), tag `w4-done`, dan `dev` dipromosikan ke `main`.
 - **Branch acuan:** `dev` (`31fbffd`, setelah PR #2/#3/#5); closeout C di
   `feat/w4-c2-closeout`; tag `w4-c-done` @ `1a6b55f`.
 - **Scope:** seluruh pekerjaan yang belum selesai di Week 4
@@ -554,7 +554,7 @@ Update `docs/contribution_matrix.md`:
 - Cek config B4/B5/B6 tidak berubah.
 - Tulis `docs/handoff/w4-d.md`.
 - Update `docs/handoff_log.md`.
-- Tag `w4-done` setelah approval (opsional).
+- Tag `w4-done` dibuat di `545dd2f` (merge PR #7).
 - Jangan membuat `docs/laporan.md`.
 
 **Acceptance D5:** semua DoD di §1 terpenuhi kecuali laporan; handoff lengkap; working tree bersih.
@@ -679,7 +679,7 @@ git push origin dev
 
 ## 11. Open decisions yang perlu diputuskan saat eksekusi
 
-1. **Promosikan `dev` → `main`?** Default branch repo adalah `main`; tanpa ini, pekerjaan terbaru tidak terlihat di halaman utama.
+1. **Promosikan `dev` → `main`?** Default branch repo adalah `main`; tanpa ini, pekerjaan terbaru tidak terlihat di halaman utama. **Selesai:** dipromosikan 18 Desember 2026 setelah closeout D.
 2. **Timeout default API:** 120 detik (spec) vs 360 detik (kebutuhan B6). Rekomendasi: API default 120, UI eksplisit 360, dokumentasikan.
 3. **Correctness rubric:** 0/1/2 dengan definisi ketat; D mengisi 30/config.
 4. **Adjudikasi hallucination:** D sebagai adjudikator tunggal dengan guideline, atau A sebagai pihak ketiga setelah D (melanggar urutan sequential). Rekomendasi: D adjudikasi dengan guideline, catat semua konflik.

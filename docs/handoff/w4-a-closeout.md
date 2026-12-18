@@ -13,7 +13,7 @@
 - `dev` setelah merge A: `464787d` (`Merge PR #3: W4 A closeout`).
 - Commit closeout A: `fe952b2` + `7a45986` di `feat/w4-a-closeout`; PR #3 sudah **MERGED**.
 - Tag `w4-c-done` = `1a6b55f`; sudah diverifikasi di remote dan sudah di-fetch lokal.
-- `main` masih tertinggal dari `dev`; promosi `dev` -> `main` belum dilakukan dan menunggu izin.
+- `main` dipromosikan dari `dev` pada 18 Desember 2026 setelah closeout D (sebelumnya tertinggal sejak Week 1; lihat riwayat PR #7).
 
 ## 2. Artefak
 

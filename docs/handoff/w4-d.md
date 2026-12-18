@@ -3,7 +3,7 @@
 - **Tanggal:** 2026-12-16
 - **Owner:** D (Lois)
 - **Branch:** `feat/w4-d-closeout` (basis `origin/dev` `b595c5a` / tag `w4-c2-done`)
-- **Status:** D1-D5 selesai di working tree; commit/push belum dilakukan pada sesi ini. Laporan akhir dan slide dikecualikan.
+- **Status:** D1-D5 selesai; merged ke `dev` via PR #7 (`545dd2f`) dan tag `w4-done`. Laporan akhir dan slide dikecualikan.
 - **Input dari B:** `hallucination_blind.jsonl`, `answer_scores_template.jsonl`, `final-test50.zip`, `hallucination_pass1_b.jsonl`, `hallucination_review_b_corrected.csv` (disimpan di folder lokal `dari B`, lalu disalin ke `artifacts/audit/` untuk yang relevan).
 
 ## 1. Gate C -> D dan artefak B yang dipakai
@@ -80,7 +80,7 @@ Laporan: `reports/blind_output_review.md`; tabel correctness di `reports/final_t
 - Config beku tidak berubah terhadap `w4-c2-done`: `configs/b4.yaml`, `configs/b5_final.yaml`, `configs/b6_redteam.yaml`, `configs/b6.yaml` (`git diff` kosong); SHA-256 B4 `744ea676…`, B5 final `2ea650ff…`, B6 redteam `a2a5dece…`, B6 `2b13eab7…`.
 - `PROJECT_OVERVIEW.md`, `README.md`, `docs/compliance_matrix.md`, `docs/contribution_matrix.md`, `docs/README.md`, `reports/README.md`, `reports/final_test50.md` diperbarui.
 - `docs/laporan.md` dan slide **tidak** dibuat (dikecualikan).
-- Belum dilakukan: commit/push branch, PR ke `dev`, tag `w4-done` (menunggu approval); working tree berisi perubahan docs/reports/screenshots + artefak lokal gitignored/untracked.
+- Commit/push branch, PR ke `dev`, dan tag `w4-done` selesai: PR #7 merged (`545dd2f`), tag `w4-done` @ `545dd2f`; artefak lokal tetap gitignored.
 
 ## 7. Deviasi dan batasan
 
@@ -101,4 +101,4 @@ Laporan: `reports/blind_output_review.md`; tabel correctness di `reports/final_t
 - [x] `pytest` + `ruff` lulus; config beku tidak berubah.
 - [x] Handoff `docs/handoff/w4-d.md`, `docs/handoff_log.md`, compliance/README sync.
 - [x] Laporan akhir tidak dibuat.
-- [ ] Commit/push branch dan PR ke `dev` / tag `w4-done` (menunggu approval).
+- [x] Commit/push branch dan PR ke `dev` / tag `w4-done` (PR #7, `545dd2f`).

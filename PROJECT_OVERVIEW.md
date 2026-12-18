@@ -5,11 +5,11 @@
 closeout A (GitHub, protokol, reproducibility), closeout B (metrik, final
 test-50, A7 test-50, audit pass 1), closeout C (variance, fairness final,
 serving gaps), dan closeout D (audit pass 2 + adjudikasi, blind review
-correctness, demo live UI→API, handoff D) selesai per 16 Desember 2026. Laporan
-akhir `docs/laporan.md` dan slide dikecualikan. Commit/push branch D dan tag
-`w4-done` menunggu approval.
-**Basis kode terbaru:** `dev` @ `9bd8c06` (merge PR #6 closeout C); tag
-`w4-c2-done` menunjuk commit dokumentasi setelah merge
+correctness, demo live UI → API, handoff D) selesai per 16 Desember 2026 dan
+sudah merged ke `dev`/`main` via PR #7 (`545dd2f`) serta tag `w4-done`. Laporan
+akhir `docs/laporan.md` dan slide dikecualikan.
+**Basis kode terbaru:** `dev`/`main` setelah merge PR #7 (`545dd2f`, closeout D);
+tag `w4-done` menunjuk commit merge tersebut, `w4-c2-done` @ `b595c5a`
 **Tag akhir Week 3:** `w3-test-s1` dan `w3-gate3` @ `fe9ccd6`  
 **Tag Week 4 B:** `w4-b-frozen` @ `9f4bb06`  
 **Tag Week 4 C:** `w4-c-done` @ `1a6b55f`  
@@ -1004,16 +1004,18 @@ lokal/gitignored. Yang masuk Git adalah kode, config, laporan, hash, dan handoff
 17. **Serving sudah punya request log JSONL dan `/runs/{run_id}`**, tetapi
     belum ada autentikasi/rate limit; log menyimpan SHA-256 pertanyaan, bukan
     teks mentah.
-18. **Referensi waktu:** dokumen ini diperbarui 16 Desember 2026 setelah
-    closeout D; commit/push dan tag `w4-done` menunggu approval.
+18. **Referensi waktu:** dokumen ini diperbarui 18 Desember 2026 setelah
+    closeout D merged via PR #7 (`545dd2f`), tag `w4-done`, dan `dev` dipromosikan
+    ke `main`.
 
 ---
 
 ## 10. Closeout D selesai dan tindak lanjut
 
 Blok A, B, C, closeout A, closeout B, closeout C, dan closeout D sudah selesai
-di working tree. `dev` memuat PR #2 (C), PR #3 (A), PR #5 (B), dan PR #6
-(closeout C). Closeout D mencakup:
+dan merged. `dev` memuat PR #2 (C), PR #3 (A), PR #5 (B), PR #6 (closeout C),
+dan PR #7 (closeout D, merge commit `545dd2f`, tag `w4-done`). Closeout D
+mencakup:
 
 1. **Hallucination audit pass 2 + adjudikasi** — 120 klaim, κ B–D 0,9157,
    4 konflik diadjudikasi, NLI P/R/F1 dilaporkan (`reports/hallucination_audit.md`).
@@ -1027,8 +1029,8 @@ di working tree. `dev` memuat PR #2 (C), PR #3 (A), PR #5 (B), dan PR #6
 5. **Verifikasi closeout D** — 382 test lulus, ruff bersih, config B4/B5/B6
    tidak berubah.
 
-Yang belum/tindak lanjut: commit & push `feat/w4-d-closeout`, PR ke `dev`, dan
-tag `w4-done` menunggu approval. Laporan akhir `docs/laporan.md` dan slide
+Closeout D sudah merged via PR #7 (`545dd2f`) dan diberi tag `w4-done`; tidak
+ada pekerjaan closeout yang tertunda. Laporan akhir `docs/laporan.md` dan slide
 **dikecualikan** dari closeout ini. Deviasi metode: pass 2 D dan blind review
 bersifat AI-assisted, tanpa double scoring/penilai manusia independen.
 
@@ -1038,7 +1040,7 @@ Isu terbuka yang perlu keputusan:
 - kebijakan `keep_refuted` untuk fact-checking,
 - apakah B5 dilanjutkan atau cukup dilaporkan sebagai negative result,
 - apakah latent error temporal B5 (`q062`) diperbaiki sebelum final,
-- apakah `dev` juga dipromosikan ke `main` (default branch repo).
+- ~~apakah `dev` dipromosikan ke `main` (default branch repo)~~ — sudah dipromosikan pada 18 Desember 2026 setelah closeout D.
 
 ---
 
